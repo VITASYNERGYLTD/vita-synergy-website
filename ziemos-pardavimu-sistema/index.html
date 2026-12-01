@@ -391,6 +391,56 @@
             margin-bottom: 0;
         }
 
+        .myth-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .myth-mascot {
+            flex-shrink: 0;
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--line-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+        }
+
+        .myth-mascot svg {
+            width: 72px;
+            height: 72px;
+            display: block;
+        }
+
+        .myth-card:hover .myth-mascot {
+            transform: rotate(-4deg) scale(1.06);
+        }
+
+        .myth-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        @media (max-width: 520px) {
+            .myth-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+            .myth-mascot {
+                width: 70px;
+                height: 70px;
+            }
+            .myth-mascot svg {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
         .example-box {
             background-color: var(--surface-2);
             border-left: 3px solid var(--pink);
@@ -760,17 +810,88 @@
         <p><strong>Kas yra pardavimo trigeris iš tikrųjų?</strong> Tai ne manipuliacija ir ne kalėdinis cirkas. Tai konkretus loginis arba emocinis katalizatorius, padedantis klientui priimti sprendimą dabar, o ne „kada nors po švenčių“. Žmogus jau nori pokyčio, bet jo smegenys gruodį taupo energiją dovanoms ir poilsiui. Tavo užduotis – sąžiningai susieti savo paslaugą ar produktą su tuo, ką žmogus tuo metu išgyvena.</p>
 
         <h3>3 rinkos mitai, kuriuos daužo žiema</h3>
-        <div class="card">
-            <div class="card-title">Mitas Nr. 1: „Gruodį ir sausį niekas neperka, visi švenčia“</div>
-            <p>Realybė priešinga: kai 80 % tavo konkurentų sustabdo veiklą, nes „visi pjausto mišraines“, socialiniuose tinkluose sumažėja konkurencija dėl dėmesio. Tie, kurie tuo metu kalba su auditorija (nebūtinai gyvai – tam puikiai tinka iš anksto suplanuotas turinys), susirenka visą dėmesį ir pirkimus.</p>
+        <div class="card myth-card">
+            <div class="myth-mascot" aria-hidden="true">
+                <!-- Poza 1: Klastingai šypsosi sukryžiavęs rankas -->
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 52C22 43 30 39 40 39C50 39 58 43 58 52V68C58 70 56 72 54 72H26C24 72 22 70 22 68V52Z" fill="#6BBF3B"/>
+                    <path d="M24 54C28 57 34 59 40 59C46 59 52 57 56 54" stroke="#3D7A1E" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M24 59L54 55" stroke="#4D9625" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M56 59L26 55" stroke="#5EB12E" stroke-width="6" stroke-linecap="round"/>
+                    <ellipse cx="40" cy="30" rx="16" ry="15" fill="#77CC44"/>
+                    <path d="M24 27C21 27 20 31 23 32M56 27C59 27 60 31 57 32" stroke="#6BBF3B" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M26 22C29 14 37 11 45 12C51 13 55 18 55 23L26 22Z" fill="#D90F6A"/>
+                    <path d="M47 13C53 10 61 12 63 18C60 19 56 19 54 20Z" fill="#B80D59"/>
+                    <circle cx="64" cy="19" r="4.5" fill="#FFF7FA" stroke="#EADBE1" stroke-width="1"/>
+                    <rect x="24" y="20" width="32" height="5.5" rx="2.75" fill="#FFF7FA"/>
+                    <path d="M30 28L37 30.5M50 28L43 30.5" stroke="#244C10" stroke-width="2.4" stroke-linecap="round"/>
+                    <ellipse cx="34" cy="32" rx="3.2" ry="2.2" fill="#FFF275"/>
+                    <ellipse cx="46" cy="32" rx="3.2" ry="2.2" fill="#FFF275"/>
+                    <circle cx="34.5" cy="32" r="1.2" fill="#1F3B0D"/>
+                    <circle cx="45.5" cy="32" r="1.2" fill="#1F3B0D"/>
+                    <path d="M38.5 34.5L40 36L41.5 34.5" stroke="#244C10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M31 38.5C35 42 46 41.5 49 36.5" stroke="#244C10" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="myth-body">
+                <div class="card-title">Mitas Nr. 1: „Gruodį ir sausį niekas neperka, visi švenčia“</div>
+                <p>Realybė priešinga: kai 80 % tavo konkurentų sustabdo veiklą, nes „visi pjausto mišraines“, socialiniuose tinkluose sumažėja konkurencija dėl dėmesio. Tie, kurie tuo metu kalba su auditorija (nebūtinai gyvai – tam puikiai tinka iš anksto suplanuotas turinys), susirenka visą dėmesį ir pirkimus.</p>
+            </div>
         </div>
-        <div class="card">
-            <div class="card-title">Mitas Nr. 2: „Naujus sekėjus reikia ilgai šildyti“</div>
-            <p>Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti iki pavasario, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
+        <div class="card myth-card">
+            <div class="myth-mascot" aria-hidden="true">
+                <!-- Poza 2: Nekantriai žiūri į laikrodį -->
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23 53C23 44 30 40 40 40C50 40 57 44 57 53V68C57 70 55 72 53 72H27C25 72 23 70 23 68V53Z" fill="#6BBF3B"/>
+                    <ellipse cx="40" cy="30" rx="15.5" ry="14.5" fill="#77CC44"/>
+                    <path d="M26 22C28 14 36 11 44 12C50 13 54 17 55 22L26 22Z" fill="#D90F6A"/>
+                    <path d="M46 13C52 10 59 12 61 17C58 18 55 18 53 19Z" fill="#B80D59"/>
+                    <circle cx="62" cy="18" r="4" fill="#FFF7FA" stroke="#EADBE1" stroke-width="1"/>
+                    <rect x="24.5" y="20" width="31" height="5" rx="2.5" fill="#FFF7FA"/>
+                    <path d="M30 28.5H37M43 27.5L49.5 29.5" stroke="#244C10" stroke-width="2.3" stroke-linecap="round"/>
+                    <ellipse cx="34" cy="31.5" rx="3" ry="2.4" fill="#FFF275"/>
+                    <ellipse cx="46" cy="31.5" rx="3" ry="2.4" fill="#FFF275"/>
+                    <circle cx="35" cy="31.8" r="1.2" fill="#1F3B0D"/>
+                    <circle cx="47" cy="31.8" r="1.2" fill="#1F3B0D"/>
+                    <path d="M35 39H44" stroke="#244C10" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M26 51L20 58L28 60" stroke="#5EB12E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M53 50L60 54L56 59" stroke="#5EB12E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="61" cy="56" r="8.5" fill="#FFFFFF" stroke="#5C0E26" stroke-width="2.2"/>
+                    <path d="M61 51.5V56L64.5 57.5" stroke="#D90F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="myth-body">
+                <div class="card-title">Mitas Nr. 2: „Naujus sekėjus reikia ilgai šildyti“</div>
+                <p>Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti iki pavasario, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
+            </div>
         </div>
-        <div class="card">
-            <div class="card-title">Mitas Nr. 3: „Nebrangūs produktai nuvertina ekspertą“</div>
-            <p>Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša šventinį informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
+        <div class="card myth-card">
+            <div class="myth-mascot" aria-hidden="true">
+                <!-- Poza 3: Nustebęs laiko mažą dovanėlę -->
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23 53C23 44 30 40 40 40C50 40 57 44 57 53V68C57 70 55 72 53 72H27C25 72 23 70 23 68V53Z" fill="#6BBF3B"/>
+                    <ellipse cx="40" cy="29" rx="15.5" ry="14.5" fill="#77CC44"/>
+                    <path d="M26 21C28 13 36 10 44 11C50 12 54 16 55 21L26 21Z" fill="#D90F6A"/>
+                    <path d="M46 12C52 9 59 11 61 16C58 17 55 17 53 18Z" fill="#B80D59"/>
+                    <circle cx="62" cy="17" r="4" fill="#FFF7FA" stroke="#EADBE1" stroke-width="1"/>
+                    <rect x="24.5" y="19" width="31" height="5" rx="2.5" fill="#FFF7FA"/>
+                    <path d="M30 25.5C32 24 35 24 37 25.5M43 25.5C45 24 48 24 50 25.5" stroke="#244C10" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="34" cy="30" r="3.4" fill="#FFF275"/>
+                    <circle cx="46" cy="30" r="3.4" fill="#FFF275"/>
+                    <circle cx="34" cy="30" r="1.4" fill="#1F3B0D"/>
+                    <circle cx="46" cy="30" r="1.4" fill="#1F3B0D"/>
+                    <ellipse cx="40" cy="37.5" rx="2.8" ry="3.2" fill="#244C10"/>
+                    <path d="M24 51L30 57M56 51L50 57" stroke="#5EB12E" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="30" y="53" width="20" height="16" rx="3" fill="#D90F6A"/>
+                    <rect x="38" y="53" width="4" height="16" fill="#FAF6F4"/>
+                    <rect x="30" y="59" width="20" height="3.5" fill="#FAF6F4"/>
+                    <path d="M40 53C37 49 33 50 35 53M40 53C43 49 47 50 45 53" stroke="#FAF6F4" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="myth-body">
+                <div class="card-title">Mitas Nr. 3: „Nebrangūs produktai nuvertina ekspertą“</div>
+                <p>Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša šventinį informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
+            </div>
         </div>
 
         <h3>3 auksinės sisteminių pardavimų taisyklės</h3>
