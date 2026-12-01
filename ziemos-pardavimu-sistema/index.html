@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Žiemos pardavimų sistema | Erika Karta</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Praktinis gidas ekspertams: konkretūs pardavimo trigeriai, sezono žemėlapis gruodžiui–vasariui ir paruošti DI įrankių šablonai (Claude / Gemini).">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Erika Karta">
+    <link rel="canonical" href="https://www.vita-synergy.com/ziemos-pardavimu-sistema/">
+    <meta property="og:title" content="Žiemos pardavimų sistema | Erika Karta">
+    <meta property="og:description" content="Kaip parduoti gruodį ir sausį, kai auditorija pavargusi nuo akcijų: trigeriai, sezono žemėlapis ir paruošti DI promptai.">
+    <meta property="og:image" content="https://www.vita-synergy.com/erika-karta.jpg">
+    <meta property="og:type" content="article">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0E0E10;
+            --bg-card: #16161A;
+            --bg-card-alt: #1E1E24;
+            --accent-fuchsia: #E4007C;
+            --accent-fuchsia-hover: #FF008C;
+            --accent-burgundy: #3A001E;
+            --text-cream: #F7F1E3;
+            --text-muted: #B8B2A6;
+            --border-subtle: rgba(247, 241, 227, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-cream);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero */
+        header {
+            background: radial-gradient(circle at top right, var(--accent-burgundy) 0%, var(--bg-dark) 65%);
+            padding: 64px 0 48px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(228, 0, 124, 0.15);
+            border: 1px solid var(--accent-fuchsia);
+            color: var(--accent-fuchsia);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(28px, 5vw, 44px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+            color: #FFFFFF;
+        }
+
+        h1 span {
+            color: var(--accent-fuchsia);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin-bottom: 28px;
+        }
+
+        .author-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .author-dot {
+            width: 10px;
+            height: 10px;
+            flex-shrink: 0;
+            background-color: var(--accent-fuchsia);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Sections */
+        section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(22px, 3.5vw, 30px);
+            margin-bottom: 20px;
+            color: #FFFFFF;
+            line-height: 1.25;
+        }
+
+        h2 .part-label {
+            display: block;
+            font-size: 13px;
+            color: var(--accent-fuchsia);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 19px;
+            margin: 28px 0 12px;
+            color: #FFFFFF;
+        }
+
+        p {
+            margin-bottom: 16px;
+        }
+
+        strong {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        /* Cards & Grids */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .card-highlight {
+            background: linear-gradient(145deg, var(--bg-card) 0%, rgba(58, 0, 30, 0.45) 100%);
+            border: 1px solid rgba(228, 0, 124, 0.4);
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--accent-fuchsia);
+            margin-bottom: 8px;
+        }
+
+        .example-box {
+            background-color: var(--bg-card-alt);
+            border-left: 3px solid var(--accent-fuchsia);
+            padding: 14px 16px;
+            margin-top: 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 15px;
+            color: var(--text-cream);
+        }
+
+        .example-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        /* Rules & Steps */
+        .step-list {
+            list-style: none;
+            counter-reset: steps;
+        }
+
+        .step-list li {
+            counter-increment: steps;
+            position: relative;
+            padding-left: 44px;
+            margin-bottom: 18px;
+        }
+
+        .step-list li::before {
+            content: counter(steps);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 28px;
+            height: 28px;
+            background-color: var(--accent-fuchsia);
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Stage Header */
+        .stage-header {
+            background-color: var(--accent-burgundy);
+            border: 1px solid rgba(228, 0, 124, 0.35);
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin: 32px 0 20px;
+        }
+
+        .stage-dates {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-fuchsia);
+        }
+
+        .stage-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            color: #FFFFFF;
+            margin: 4px 0 8px;
+        }
+
+        .stage-mindset {
+            font-size: 14px;
+            color: var(--text-cream);
+            margin-bottom: 0;
+        }
+
+        /* Prompt Box with Copy Button */
+        .prompt-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .prompt-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: #FFFFFF;
+        }
+
+        .copy-btn {
+            background-color: rgba(228, 0, 124, 0.15);
+            color: var(--accent-fuchsia);
+            border: 1.5px solid var(--accent-fuchsia);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--accent-fuchsia);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .copy-btn:focus-visible {
+            outline: 2px solid var(--accent-fuchsia);
+            outline-offset: 3px;
+        }
+
+        .copy-btn.copied {
+            background-color: #10B981;
+            border-color: #10B981;
+            color: #FFFFFF;
+        }
+
+        .prompt-text {
+            background-color: #09090B;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-cream);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            white-space: pre-wrap;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--accent-burgundy) 100%);
+            padding: 60px 0;
+            border-bottom: none;
+        }
+
+        .offer-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(228, 0, 124, 0.5);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .offer-tag {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-fuchsia);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-fuchsia);
+            color: #FFFFFF;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 99px;
+            margin-top: 12px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-fuchsia-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--accent-fuchsia);
+            outline-offset: 3px;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: transparent;
+            color: #FAF9F6;
+            border: 1.5px solid #A4133C;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 99px;
+            margin-top: 12px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: #A4133C;
+            border-color: #A4133C;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary:focus-visible {
+            outline: 2px solid var(--accent-fuchsia);
+            outline-offset: 3px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        footer a {
+            color: var(--accent-fuchsia);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 44px 0 36px; }
+            section { padding: 36px 0; }
+            .card, .offer-card { padding: 20px; }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                padding: 14px 18px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <span class="badge">Praktinis gidas ekspertams</span>
+        <h1>ŽIEMOS PARDAVIMŲ SISTEMA: <span>kaip parduoti gruodį ir sausį</span>, kai auditorija pavargusi nuo akcijų</h1>
+        <p class="subtitle">Konkretūs pardavimo trigeriai, sezono žemėlapis ir paruošti DI įrankių šablonai (Claude / Gemini), kad tavo turinys generuotų užklausas be agresyvaus spaudimo ir perdegimo.</p>
+        <div class="author-bar">
+            <span class="author-dot"></span>
+            <span><strong>Erika Karta</strong> &middot; Sisteminis marketingas ir DI sprendimai (@erika.marketingas)</span>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- PRIEŠ PRADEDANT -->
+    <section>
+        <h2><span class="part-label">Įvadas</span>Kodėl senos pardavimų schemos šiandien nebeveikia</h2>
+        <p>Jei jauti, kad įprasti raginimai „pirk dabar, nes liko 3 vietos“ sukelia tik tylą arba atsisakymą sekti – tu neklysti. Rinka persisotinusi. Tavo klientai kasdien mato dešimtis vienodų pasiūlymų, dirbtinių laikmačių ir agresyvaus spaudimo.</p>
+        <p><strong>Kas yra pardavimo trigeris iš tikrųjų?</strong> Tai ne manipuliacija. Tai konkretus loginis arba emocinis katalizatorius, padedantis klientui priimti sprendimą dabar, o ne „kada nors po švenčių“. Žmogus jau nori pokyčio, bet jo smegenys taupo energiją. Tavo užduotis – sąžiningai susieti savo paslaugą ar produktą su tuo, ką žmogus tuo metu išgyvena.</p>
+
+        <h3>3 rinkos mitai, kuriuos daužo žiema</h3>
+        <div class="card">
+            <div class="card-title">Mitas Nr. 1: „Gruodį ir sausį niekas neperka, visi švenčia“</div>
+            <p style="margin-bottom:0;">Realybė priešinga: kai 80 % tavo konkurentų sustabdo veiklą, nes „visi pjausto mišraines“, socialiniuose tinkluose sumažėja konkurencija dėl dėmesio. Tie, kurie tuo metu kalba su auditorija (nebūtinai gyvai – tam puikiai tinka iš anksto suplanuotas turinys), susirenka visą dėmesį ir pirkimus.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Mitas Nr. 2: „Naujus sekėjus reikia ilgai šildyti“</div>
+            <p style="margin-bottom:0;">Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti mėnesį, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Mitas Nr. 3: „Nebrangūs produktai nuvertina ekspertą“</div>
+            <p style="margin-bottom:0;">Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
+        </div>
+
+        <h3>3 auksinės sisteminių pardavimų taisyklės</h3>
+        <ul class="step-list">
+            <li><strong>Tik skaudi tiesa.</strong> Jei sakai, kad kaina kils po vidurnakčio, o rytoj palieki tą pačią nuorodą – tavo autoritetas baigiasi. Pasitikėjimas šiandien yra pagrindinė valiuta.</li>
+            <li><strong>Vienas įrašas – vienas akcentas.</strong> Nemaišyk metų suvestinės, kliento atsiliepimo ir griežto termino viename tekste. Tai sukuria informacinį triukšmą.</li>
+            <li><strong>Kaitaliok spaudimą ir vertę.</strong> Po įrašo su kvietimu pirkti privalo eiti naudingas įrašas arba kliento istorija. Auditorija, kurią tik spaudžia, tiesiog išeina.</li>
+        </ul>
+
+        <div class="card card-highlight" style="margin-top: 28px;">
+            <div class="card-title">4 žingsnių pardavimo įrašo formulė (be rėkimo)</div>
+            <p>Užuot rašiusi „Pirk mano kursą / konsultaciją“, dėliok tekstą taip:</p>
+            <ul class="step-list" style="margin-bottom: 0;">
+                <li><strong>Veidrodis (Kontekstas):</strong> Kas dabar vyksta rinkoje ar tavo kliento galvoje.</li>
+                <li><strong>Lūžio taškas:</strong> Kodėl senas būdas (chaosas, darbas „iš jėgos“, laukimas) nebeveikia.</li>
+                <li><strong>Sprendimo mechanika:</strong> Kaip tavo sistema ar paslauga sutrumpina kelią iki rezultato.</li>
+                <li style="margin-bottom: 0;"><strong>Konkretus filtras:</strong> Kvietimas veikti su aiškiu terminu arba vietų skaičiumi.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- I DALIS: BAZINIAI TRIGERIAI -->
+    <section>
+        <h2><span class="part-label">I dalis</span>6 baziniai trigeriai, kurie veikia visą žiemą</h2>
+        <p>Šie trigeriai yra pamatas. Keičiasi tik sezoninis pretekstas, prie kurio juos pririši:</p>
+
+        <div class="card">
+            <div class="card-title">1. Sąžiningas skubumas</div>
+            <p style="margin-bottom:0;">Žmogus atidėlioja, kol egzistuoja „vėliau“. Konkretus laikas („iki sekmadienio 23:59“) panaikina „vėliau“. Nenaudok neapibrėžtų frazių „greitai“ ar „šią savaitę“.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">2. Realus deficitas</div>
+            <p style="margin-bottom:0;">Riboti gali tik savo laiką – vietas asmeninei mentorystei, gyviems auditams ar grupei su tavo grįžtamuoju ryšiu. Įrašytas kursas nėra ribotas, ir auditorija tai puikiai supranta.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">3. Kainos kontrastas (Inkaras)</div>
+            <p style="margin-bottom:0;">Kaina atrodo didelė arba maža tik lyginant. Pirmiausia parodyk, kiek kainuoja klaida arba vienas asmeninis darbas su tavimi, ir tik tada įvardyk paketo kainą.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">4. Abipusiškumas (Pirmiausia duok)</div>
+            <p style="margin-bottom:0;">Prieš parduodama duok realų, praktišką įrankį be jokių sąlygų. Kai žmogus pamato tavo metodikos vertę praktikoje, pirkimas tampa natūraliu kitu žingsniu.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">5. Socialinis įrodymas realiu laiku</div>
+            <p style="margin-bottom:0;">Pamiršk nugludintus atsiliepimus. Geriausiai veikia gyvi skaičiai, ekrano nuotraukos iš susirašinėjimų ir trumpi klientų žingsniai („per 3 dienas susidėliojo pasiūlymą ir gavo 2 užklausas“).</p>
+        </div>
+        <div class="card">
+            <div class="card-title">6. Tylus autoritetas</div>
+            <p style="margin-bottom:0;">Užuot kartojusi „aš esu ekspertas“, parodyk savo darbo virtuvę: skaičius, klaidas, sistemas, kurias naudoji pati.</p>
+        </div>
+    </section>
+
+    <!-- II DALIS: SEZONINIS ŽEMĖLAPIS -->
+    <section>
+        <h2><span class="part-label">II dalis</span>Sezoninis žemėlapis: ką ir kada publikuoti (Gruodis – Vasaris)</h2>
+
+        <!-- 1 ETAPAS -->
+        <div class="stage-header">
+            <div class="stage-dates">Gruodžio 1 – 30 d.</div>
+            <div class="stage-title">1 etapas: Uodegų uždarymas ir išankstinė pozicija</div>
+            <p class="stage-mindset"><strong>Kas vyksta kliento galvoje:</strong> Nuovargis, informacinis triukšmas, noras užbaigti nebaigtus darbus ir susidėlioti pamatus kitiems metams, kad sausį nereikėtų startuoti nuo nulio.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 1: Užbaigtumo efektas</div>
+            <p>Smegenys nemėgsta nebaigtų procesų. Pasiūlyk trumpą auditą, strateginę sesiją ar mini produktą, kuris leidžia išspręsti vieną konkretų klausimą dar iki Kalėdų.</p>
+            <div class="example-box">
+                <span class="example-label">Pavyzdys įrašui</span>
+                „Kokia idėja tavo užrašuose kabo jau nuo pavasario? Nevilk jos į 2027-uosius. Per 2 valandų strateginę sesiją sudėliosime konkretų planą, kad sausio 2 d. žinotum tikslų pirmą žingsnį.“
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 2: Sausio kaina šiandien</div>
+            <p>Žmonės gruodį dar turi biudžetą, o dirbti nori pradėti pailsėję. Parduok vietą sausio programoje dabar už gruodžio kainą – startas po švenčių.</p>
+            <div class="example-box">
+                <span class="example-label">Pavyzdys įrašui</span>
+                „Pradedame sausio 12 d. Užsiregistravus iki gruodžio 30 d., galioja senoji kaina – nuo sausio 1 d. ji kyla. Dabar užfiksuoji vietą, o mokytis pradedi pailsėjusi po švenčių.“
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 3: Investicija į save vietoj dar vieno daikto</div>
+            <p style="margin-bottom:0;">Puikiai tinka paslaugoms ir mokymams gruodžio viduryje, kai visi perka dovanas kitiems, bet pamiršta save. Primink, kad žinios ir sistema atsiperka pirmąjį ketvirtį.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 4: Metų suvestinės veidrodis</div>
+            <p>Interaktyvi apklausa tavo kanale: <em>„Ką iš 2026-ųjų planų taip ir atidėjai? (Savo produktas / Reguliarus turinys / Pardavimų sistema / Pradėjau, bet mečiau)“</em>.</p>
+            <p style="margin-bottom:0;">Apklausa parodo atotrūkį tarp „norėjau“ ir „padariau“, o tavo produktas tampa tiltu tam atotrūkiui uždaryti.</p>
+        </div>
+
+        <!-- 2 ETAPAS -->
+        <div class="stage-header">
+            <div class="stage-dates">Gruodžio 31 d. – Sausio 10 d.</div>
+            <div class="stage-title">2 etapas: Švaraus lapo langas</div>
+            <p class="stage-mindset"><strong>Kas vyksta kliento galvoje:</strong> Pirmą kartą per metus sustoja bėgimas. Daug laiko telefone, mažai reklaminio triukšmo (nes dauguma ekspertų ilsisi) ir stiprus noras „šįkart daryti sistemingai“.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 5: Dovana be kabliuko (Gruodžio 31 d. – Sausio 1 d.)</div>
+            <p style="margin-bottom:0;">Šiomis dienomis nieko neparduok. Duok vertingą įrankį (pvz., metų planavimo šabloną ar uždaros transliacijos įrašą) tiesiog kaip padėką auditorijai. Tai sukuria stiprų pasitikėjimo kreditą sausio viduriui.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 6: Tapatybės pokytis (Nauja pradžia)</div>
+            <p style="margin-bottom:0;">Kalbėk ne apie savo paslaugos valandas ar kurso modulius, o apie tai, kuo žmogus taps 2027-aisiais (pvz., iš „amžino vykdytojo“ į „sistemos valdytoją“).</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 7: Laisvo laiko išnaudojimas (Sausio 2–8 d.)</div>
+            <p>Idealu trumpam įvadiniam produktui arba praktiniam mini kursui.</p>
+            <div class="example-box">
+                <span class="example-label">Pavyzdys įrašui</span>
+                „Turi kelias laisvas dienas tarp švenčių. Gali jas praleisti prie serialų, o gali skirti po 20 minučių per dieną ir į darbą grįžti su paruošta pardavimo sistema.“
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 8: Viešas įsipareigojimas</div>
+            <p style="margin-bottom:0;">Pakviesk sekėjus komentaruose įvardyti vieną pagrindinį 2027 m. tikslą. Po savaitės tavo pasiūlymas tampa logišku įrankiu jų pačių duotam pažadui įgyvendinti.</p>
+        </div>
+
+        <!-- 3 ETAPAS -->
+        <div class="stage-header">
+            <div class="stage-dates">Sausio 11 d. – Vasario 28 d.</div>
+            <div class="stage-title">3 etapas: Racionalus sprendimas ir atranka</div>
+            <p class="stage-mindset"><strong>Kas vyksta kliento galvoje:</strong> Šventinė euforija baigėsi, grįžo realybė. Piniginės po švenčių tuštesnės, todėl sprendimai priimami racionaliai, skaičiuojant atsiperkamumą.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 9: Neveiklumo kaina (Skaičiai)</div>
+            <p>Parodyk konkrečiai, kiek klientui kainuoja dar vienas ketvirtis be sistemos.</p>
+            <div class="example-box">
+                <span class="example-label">Pavyzdys įrašui</span>
+                „Kiekvienas mėnuo, kai tavo ekspertizė lieka neįpakuota į aiškų produktą, kainuoja tau mažiausiai 500–1 000 € negautų pajamų. Per metus tai – naujas automobilis.“
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 10: Antras šansas sau (Po nesėkmingų bandymų)</div>
+            <p style="margin-bottom:0;">Dauguma ekspertų jau bandė parduoti per turinį ir nudegė. Sausį žmonės psichologiškai linkę duoti sau dar vieną šansą, bet bijo didelių įsipareigojimų. Pasiūlyk pradėti nuo trumpo, aiškaus žingsnio (pvz., praktinio kurso ar diagnostikos), kad pamatytų pirmą rezultatą be didelės rizikos.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 11: Minkštas įėjimas</div>
+            <p style="margin-bottom:0;">Sausį nuimk finansinį barjerą: pasiūlyk mokėjimą dalimis arba galimybę pradėti nuo mažo žingsnio, kurio kaina vėliau įskaitoma į pagrindinę tavo programą.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 12: Motyvacijos langas (Iki vasario vidurio)</div>
+            <p>Naujametinė energija pasiekia piką sausio viduryje, o jau vasario viduryje pradeda blėsti – prasideda rutina ir atidėliojimas „iki rudens“.</p>
+            <div class="example-box">
+                <span class="example-label">Pavyzdys įrašui</span>
+                „Turite tiksliai 4 savaites, kol sausio energija dar neišblėso. Jei neįdiegsite pardavimo sistemos dabar, vasario pabaigoje vėl grįšite į seną chaosą.“
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Trigeris Nr. 13: Neigiama atranka (Filtras)</div>
+            <p>Aiškiai įvardyk, kam tavo pasiūlymas <em>netinka</em>. Tai išskiria tave iš visų, kurie bando įsiūlyti bet kam.</p>
+            <div class="example-box">
+                <span class="example-label">Pavyzdys įrašui</span>
+                „Neik į šią programą, jei ieškai stebuklingos tabletės ir tikiesi, kad sistema pasidarys pati, kol tu nieko nedarysi.“
+            </div>
+        </div>
+    </section>
+
+    <!-- III DALIS: DI PROMPTAI -->
+    <section>
+        <h2><span class="part-label">III dalis</span>Kaip tai įgyvendinti su DI per 15 minučių</h2>
+        <p>Teorija neveikia, jei neturi jėgų jos pritaikyti. Štai 3 paruoštos užklausos (<em>promptai</em>), kurias gali nukopijuoti į <strong>Claude</strong> arba <strong>Gemini</strong>, kad sugeneruotum pardavimo tekstus be banalių klišių:</p>
+
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <span class="prompt-title">1. Auditorijos tikrųjų norų ir stabdžių išgryninimas</span>
+                <button class="copy-btn" onclick="copyPrompt('prompt1', this)">Kopijuoti promptą</button>
+            </div>
+            <div class="prompt-text" id="prompt1">Elkis kaip vyresnysis rinkos strategas. Mano niša yra [įrašyk savo sritį], mano klientai yra [įrašyk auditoriją]. Surašyk 5 konkrečias mintis, kurios sukasi jų galvoje šių metų gruodžio–sausio sandūroje. Atskirk: 1) ko jie bijo prarasti, jei nieko nekeis, ir 2) kokio konkretaus rezultato ar jausmo jie nori pasiekti pirmąjį ketvirtį. Venk banalių frazių apie „sėkmę“ ir „svajones“, rašyk paprasta, kasdiene kalba.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <span class="prompt-title">2. Pardavimo įrašas pagal 4 žingsnių sisteminę formulę</span>
+                <button class="copy-btn" onclick="copyPrompt('prompt2', this)">Kopijuoti promptą</button>
+            </div>
+            <div class="prompt-text" id="prompt2">Parašyk įrašą mano Telegram / Instagram kanalui apie [tavo produktas / paslauga]. Naudok [įrašyk trigerį, pvz., Neveiklumo kaina arba Užbaigtumo efektas]. Struktūra: 1) Kas dabar vyksta kliento galvoje (veidrodis); 2) Kodėl senas būdas (chaosas ir darbas be sistemos) nebeveikia; 3) Kaip mano sprendimas sutrumpina kelią; 4) Kvietimas veikti iki [data/laikas]. Tonas: dalykiškas, tiesus, be dirbtinio entuziazmo ir perteklinių būdvardžių.</div>
+        </div>
+
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <span class="prompt-title">3. 4 įrašų grandinės (Warm-up &rarr; Pardavimas) planas</span>
+                <button class="copy-btn" onclick="copyPrompt('prompt3', this)">Kopijuoti promptą</button>
+            </div>
+            <div class="prompt-text" id="prompt3">Sudėliok 4 įrašų planą vienai savaitei, vedantį į [tavo pasiūlymas]. 1 įrašas – problema/veidrodis be pardavimo; 2 įrašas – praktinė nauda arba kliento pavyzdys; 3 įrašas – tiesioginis pasiūlymas su trigeriu [trigerio pavadinimas]; 4 įrašas – atsakymas į dažniausią kliento abejonę [įrašyk abejonę] ir paskutinis priminimas prieš uždarant registraciją.</div>
+        </div>
+    </section>
+
+</main>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Nori, kad tavo turinys parduotų sistemingai visus metus?</h2>
+        <p style="color: var(--text-cream); margin-bottom: 32px;">Šis gidas duoda tau konkrečius instrumentus žiemai. Bet jei matai, kad pavieniai trigeriai neduoda stabilių pajamų, nes trūksta bendros sistemos – rinkis kitą žingsnį:</p>
+
+        <div class="offer-card">
+            <span class="offer-tag">Praktinis 7 pamokų kursas</span>
+            <h3 style="margin-top: 0;">„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
+            <p>Koncentruota sistema ekspertams ir paslaugų specialistams: kaip išsiskirti triukšmingoje rinkoje, susidėlioti parduodančio turinio architektūrą ir paversti sekėjus klientais be kasdienio perdegimo.</p>
+            <a href="https://www.vita-synergy.com/turinio-kvadrantas/#formatas" target="_blank" rel="noopener noreferrer" class="btn-primary">Sužinoti daugiau apie kursą&nbsp;&rarr;</a>
+        </div>
+
+        <div class="offer-card" style="border-color: var(--border-subtle);">
+            <span class="offer-tag">Asmeninis darbas</span>
+            <h3 style="margin-top: 0;">Strateginė augimo diagnostika (2 sesijos)</h3>
+            <p>Jei nori, kad kartu išardytume tavo dabartinę situaciją, produktų matricą ir susidėliotume konkretų veiksmų planą 2027-iesiems – registruokis į asmeninę diagnostiką.</p>
+            <a href="https://t.me/ErikaKarta" target="_blank" rel="noopener noreferrer" class="btn-secondary">Registruotis į diagnostiką&nbsp;&rarr;</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p style="margin-bottom: 6px;">&copy; 2026 Vita Synergy LTD &middot; Visos teisės saugomos</p>
+        <p style="margin-bottom: 0;">Daugiau praktinių įrankių ir sistemų: <a href="https://t.me/ErikaKarta" target="_blank">Telegram @ErikaKarta</a> &middot; <a href="https://instagram.com/erika.marketingas" target="_blank">Instagram @erika.marketingas</a></p>
+    </div>
+</footer>
+
+<script>
+    function copyPrompt(elementId, button) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = button.innerText;
+            button.innerText = 'Nukopijuota!';
+            button.classList.add('copied');
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.classList.remove('copied');
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
