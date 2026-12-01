@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Žiemos pardavimų sistema | Erika Karta</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="description" content="Praktinis gidas ekspertams: konkretūs pardavimo trigeriai, sezono žemėlapis gruodžiui–vasariui ir paruošti DI įrankių šablonai (Claude / Gemini).">
+    <meta name="description" content="Praktinis šventinis gidas ekspertams: konkretūs pardavimo trigeriai, sezono žemėlapis gruodžiui–vasariui ir paruošti DI įrankių šablonai (Claude / Gemini).">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Erika Karta">
     <link rel="canonical" href="https://www.vita-synergy.com/ziemos-pardavimu-sistema/">
     <meta property="og:title" content="Žiemos pardavimų sistema | Erika Karta">
     <meta property="og:description" content="Kaip parduoti gruodį ir sausį, kai auditorija pavargusi nuo akcijų: trigeriai, sezono žemėlapis ir paruošti DI promptai.">
-    <meta property="og:image" content="https://www.vita-synergy.com/erika-karta.jpg">
+    <meta property="og:image" content="https://www.vita-synergy.com/ziemos-pardavimu-sistema/img/kaledu-suo.webp">
     <meta property="og:type" content="article">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Layout: Erika Karta light editorial reading style (Playfair Display + Inter), matching instagram-algoritmas.html */
+        /* Layout: Erika Karta light editorial reading style + festive winter visuals */
         :root {
             --bg: #FBF6F8;
             --surface: #FFFFFF;
@@ -81,11 +81,66 @@
             padding: 0 22px;
         }
 
-        /* Top bar + Hero */
+        /* Top bar + Hero with subtle snowfall */
         .hero-band {
-            background: radial-gradient(circle at top right, #3A001E 0%, #120A0E 70%);
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at top right, #4A0826 0%, #120A0E 72%);
             color: var(--ink);
             border-bottom: 1px solid var(--line);
+        }
+
+        .hero-band .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .snow-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .flake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 240, 248, 0.48);
+            font-size: 14px;
+            user-select: none;
+            animation: snowfall linear infinite;
+        }
+
+        .flake:nth-child(1) { left: 8%; animation-duration: 11s; animation-delay: -2s; font-size: 12px; }
+        .flake:nth-child(2) { left: 19%; animation-duration: 14s; animation-delay: -6s; font-size: 16px; opacity: 0.35; }
+        .flake:nth-child(3) { left: 32%; animation-duration: 10s; animation-delay: -4s; font-size: 11px; }
+        .flake:nth-child(4) { left: 48%; animation-duration: 15s; animation-delay: -9s; font-size: 15px; opacity: 0.32; }
+        .flake:nth-child(5) { left: 63%; animation-duration: 12s; animation-delay: -1s; font-size: 13px; }
+        .flake:nth-child(6) { left: 76%; animation-duration: 13s; animation-delay: -7s; font-size: 16px; opacity: 0.4; }
+        .flake:nth-child(7) { left: 88%; animation-duration: 10.5s; animation-delay: -3s; font-size: 12px; }
+        .flake:nth-child(8) { left: 94%; animation-duration: 14.5s; animation-delay: -5s; font-size: 14px; opacity: 0.3; }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.75;
+            }
+            88% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(720px) translateX(24px) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flake { display: none; }
+            * { transition: none !important; }
         }
 
         .top-bar {
@@ -145,7 +200,7 @@
         }
 
         header {
-            padding: 52px 0 48px;
+            padding: 48px 0 44px;
         }
 
         .badge {
@@ -156,7 +211,7 @@
             font-family: var(--sans);
             font-weight: 600;
             font-size: 12px;
-            letter-spacing: 1.8px;
+            letter-spacing: 1.6px;
             text-transform: uppercase;
             padding: 6px 14px;
             border-radius: 99px;
@@ -183,7 +238,7 @@
             line-height: 1.65;
             color: #E2D5DC;
             max-width: 650px;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .author-bar {
@@ -203,6 +258,33 @@
             background-color: #E8458B;
             border-radius: 50%;
             display: inline-block;
+        }
+
+        /* Hero video */
+        .hero-video-wrap {
+            margin-top: 28px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(232, 69, 139, 0.35);
+            background: #1A0E14;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-video-wrap video {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 360px;
+            object-fit: cover;
+        }
+
+        .hero-video-caption {
+            padding: 13px 18px;
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: #F4DCE6;
+            background: rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(250, 246, 244, 0.1);
         }
 
         /* Main reading sections */
@@ -248,6 +330,37 @@
         strong {
             color: var(--ink);
             font-weight: 600;
+        }
+
+        /* Media figures */
+        .media-figure {
+            margin: 26px 0 30px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(92, 14, 38, 0.06);
+        }
+
+        .media-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 440px;
+            object-fit: cover;
+        }
+
+        .media-caption {
+            padding: 14px 20px;
+            font-size: 14.5px;
+            line-height: 1.55;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            background: var(--surface-2);
+        }
+
+        .media-caption strong {
+            color: var(--burgundy);
         }
 
         /* Cards */
@@ -576,9 +689,11 @@
         @media (max-width: 600px) {
             body { font-size: 16.5px; }
             .back-link { display: none; }
-            header { padding: 38px 0 34px; }
+            header { padding: 34px 0 32px; }
             section { padding: 38px 0; }
             .card, .offer-card, .prompt-card, .stage-header { padding: 20px; }
+            .hero-video-wrap video { max-height: 240px; }
+            .media-figure img { max-height: 290px; }
             .btn-primary, .btn-secondary {
                 width: 100%;
                 padding: 14px 18px;
@@ -590,21 +705,39 @@
 <body>
 
 <div class="hero-band dark">
+    <div class="snow-layer" aria-hidden="true">
+        <span class="flake">&#10052;</span>
+        <span class="flake">&#10053;</span>
+        <span class="flake">&#10052;</span>
+        <span class="flake">&#10053;</span>
+        <span class="flake">&#10052;</span>
+        <span class="flake">&#10053;</span>
+        <span class="flake">&#10052;</span>
+        <span class="flake">&#10053;</span>
+    </div>
     <div class="container">
         <div class="top-bar">
             <a class="logo" href="/">ERIKA <i>KARTA</i></a>
             <div class="top-links">
-                <a class="back-link" href="/#blogas">← Visi straipsniai</a>
+                <a class="back-link" href="/#blogas">&larr; Visi straipsniai</a>
                 <a class="top-mini" href="https://www.vita-synergy.com/turinio-kvadrantas/#formatas" target="_blank" rel="noopener noreferrer">7 pamokų kursas</a>
             </div>
         </div>
         <header>
-            <span class="badge">Praktinis gidas ekspertams</span>
+            <span class="badge">Šventinis gidas ekspertams &middot; 2026–2027</span>
             <h1>Žiemos pardavimų sistema: <span>kaip parduoti gruodį ir sausį</span>, kai auditorija pavargusi nuo akcijų</h1>
-            <p class="subtitle">Konkretūs pardavimo trigeriai, sezono žemėlapis ir paruošti DI įrankių šablonai (Claude / Gemini), kad tavo turinys generuotų užklausas be agresyvaus spaudimo ir perdegimo.</p>
+            <p class="subtitle">Konkretūs pardavimo trigeriai, sezono žemėlapis ir paruošti DI įrankių šablonai (Claude / Gemini), kad tavo turinys generuotų užklausas net tada, kai kiti puošia eglutę – be agresyvaus spaudimo ir perdegimo.</p>
             <div class="author-bar">
                 <span class="author-dot"></span>
                 <span><strong style="color: #FAF6F4;">Erika Karta</strong> &middot; Sisteminis marketingas ir DI sprendimai (@erika.marketingas)</span>
+            </div>
+            <div class="hero-video-wrap">
+                <video autoplay loop muted playsinline preload="metadata" aria-label="Šventinė žiemos nuotaika su garuojančia arbata ir lemputėmis">
+                    <source src="img/kaledu-nuotaika.mp4" type="video/mp4">
+                </video>
+                <div class="hero-video-caption">
+                    <strong>Šventinė taisyklė:</strong> gruodį laimi ne tas, kuris garsiausiai rėkia apie nuolaidas, o tas, kuris ateina su šilta arbata, žmogišku tonu ir aiškia sistema.
+                </div>
             </div>
         </header>
     </div>
@@ -615,8 +748,16 @@
     <!-- PRIEŠ PRADEDANT -->
     <section>
         <h2><span class="part-label">Įvadas</span>Kodėl senos pardavimų schemos šiandien nebeveikia</h2>
-        <p>Jei jauti, kad įprasti raginimai „pirk dabar, nes liko 3 vietos“ sukelia tik tylą arba atsisakymą sekti – tu neklysti. Rinka persisotinusi. Tavo klientai kasdien mato dešimtis vienodų pasiūlymų, dirbtinių laikmačių ir agresyvaus spaudimo.</p>
-        <p><strong>Kas yra pardavimo trigeris iš tikrųjų?</strong> Tai ne manipuliacija. Tai konkretus loginis arba emocinis katalizatorius, padedantis klientui priimti sprendimą dabar, o ne „kada nors po švenčių“. Žmogus jau nori pokyčio, bet jo smegenys taupo energiją. Tavo užduotis – sąžiningai susieti savo paslaugą ar produktą su tuo, ką žmogus tuo metu išgyvena.</p>
+        <p>Kai prieš Kalėdas visur mirga „PASKUTINĖ GALIMYBĖ!“, „TIK IKI VIDURNAKČIO!“ ir „Liko 3 vietos po eglute!“, tavo klientai tiesiog nusižiovauja ir užverčia telefoną. Rinka persisotinusi. Tavo auditorija kasdien mato dešimtis vienodų pasiūlymų, dirbtinių laikmačių ir agresyvaus spaudimo.</p>
+
+        <figure class="media-figure">
+            <img src="img/kaledu-suo.webp" width="1200" height="750" alt="Žiovaujantis šuo su Kalėdų Senelio kepure" loading="lazy">
+            <figcaption class="media-caption">
+                <strong>Štai tikra tavo auditorijos reakcija,</strong> kai gruodį ji pamato dar vieną šablonišką „Pirk dabar, nes liko tik 2 valandos!“ pranešimą.
+            </figcaption>
+        </figure>
+
+        <p><strong>Kas yra pardavimo trigeris iš tikrųjų?</strong> Tai ne manipuliacija ir ne kalėdinis cirkas. Tai konkretus loginis arba emocinis katalizatorius, padedantis klientui priimti sprendimą dabar, o ne „kada nors po švenčių“. Žmogus jau nori pokyčio, bet jo smegenys gruodį taupo energiją dovanoms ir poilsiui. Tavo užduotis – sąžiningai susieti savo paslaugą ar produktą su tuo, ką žmogus tuo metu išgyvena.</p>
 
         <h3>3 rinkos mitai, kuriuos daužo žiema</h3>
         <div class="card">
@@ -625,17 +766,17 @@
         </div>
         <div class="card">
             <div class="card-title">Mitas Nr. 2: „Naujus sekėjus reikia ilgai šildyti“</div>
-            <p>Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti mėnesį, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
+            <p>Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti iki pavasario, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
         </div>
         <div class="card">
             <div class="card-title">Mitas Nr. 3: „Nebrangūs produktai nuvertina ekspertą“</div>
-            <p>Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
+            <p>Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša šventinį informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
         </div>
 
         <h3>3 auksinės sisteminių pardavimų taisyklės</h3>
         <ul class="step-list">
             <li><strong>Tik skaudi tiesa.</strong> Jei sakai, kad kaina kils po vidurnakčio, o rytoj palieki tą pačią nuorodą – tavo autoritetas baigiasi. Pasitikėjimas šiandien yra pagrindinė valiuta.</li>
-            <li><strong>Vienas įrašas – vienas akcentas.</strong> Nemaišyk metų suvestinės, kliento atsiliepimo ir griežto termino viename tekste. Tai sukuria informacinį triukšmą.</li>
+            <li><strong>Vienas įrašas – vienas akcentas.</strong> Nemaišyk metų suvestinės, kalėdinio palinkėjimo, kliento atsiliepimo ir griežto termino viename tekste. Tai sukuria informacinį triukšmą.</li>
             <li><strong>Kaitaliok spaudimą ir vertę.</strong> Po įrašo su kvietimu pirkti privalo eiti naudingas įrašas arba kliento istorija. Auditorija, kurią tik spaudžia, tiesiog išeina.</li>
         </ul>
 
@@ -690,7 +831,7 @@
         <div class="stage-header">
             <div class="stage-dates">Gruodžio 1 – 30 d.</div>
             <div class="stage-title">1 etapas: Uodegų uždarymas ir išankstinė pozicija</div>
-            <p class="stage-mindset"><strong>Kas vyksta kliento galvoje:</strong> Nuovargis, informacinis triukšmas, noras užbaigti nebaigtus darbus ir susidėlioti pamatus kitiems metams, kad sausį nereikėtų startuoti nuo nulio.</p>
+            <p class="stage-mindset"><strong>Kas vyksta kliento galvoje:</strong> Nuovargis, dovanų pirkimo maratonas, noras užbaigti nebaigtus darbus ir susidėlioti pamatus kitiems metams, kad sausį nereikėtų startuoti nuo nulio.</p>
         </div>
 
         <div class="card">
@@ -713,7 +854,7 @@
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 3: Investicija į save vietoj dar vieno daikto</div>
-            <p>Puikiai tinka paslaugoms ir mokymams gruodžio viduryje, kai visi perka dovanas kitiems, bet pamiršta save. Primink, kad žinios ir sistema atsiperka pirmąjį ketvirtį.</p>
+            <p>Puikiai tinka paslaugoms ir mokymams gruodžio viduryje, kai visi perka dovanas kitiems (dar vieną žvakę ar megztinį), bet pamiršta save. Primink, kad žinios ir sistema atsiperka pirmąjį ketvirtį.</p>
         </div>
 
         <div class="card">
@@ -728,6 +869,13 @@
             <div class="stage-title">2 etapas: Švaraus lapo langas</div>
             <p class="stage-mindset"><strong>Kas vyksta kliento galvoje:</strong> Pirmą kartą per metus sustoja bėgimas. Daug laiko telefone, mažai reklaminio triukšmo (nes dauguma ekspertų ilsisi) ir stiprus noras „šįkart daryti sistemingai“.</p>
         </div>
+
+        <figure class="media-figure">
+            <img src="img/nauji-metai.webp" width="1200" height="801" alt="Šventinės bengališkos ugnelės Naujųjų metų vakarą" loading="lazy">
+            <figcaption class="media-caption">
+                <strong>Naujametinis langas:</strong> kol pusė rinkos dar skaičiuoja fejerverkus ir ieško poilsio, tu tyliai susikrauni didžiausią metų pasitikėjimo kreditą.
+            </figcaption>
+        </figure>
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 5: Dovana be kabliuko (Gruodžio 31 d. – Sausio 1 d.)</div>
@@ -744,7 +892,7 @@
             <p>Idealu trumpam įvadiniam produktui arba praktiniam mini kursui.</p>
             <div class="example-box">
                 <span class="example-label">Pavyzdys įrašui</span>
-                „Turi kelias laisvas dienas tarp švenčių. Gali jas praleisti prie serialų, o gali skirti po 20 minučių per dieną ir į darbą grįžti su paruošta pardavimo sistema.“
+                „Turi kelias laisvas dienas tarp švenčių. Gali jas praleisti prie serialų ir mandarinų, o gali skirti po 20 minučių per dieną ir į darbą grįžti su paruošta pardavimo sistema.“
             </div>
         </div>
 
@@ -801,7 +949,14 @@
     <!-- III DALIS: DI PROMPTAI -->
     <section style="border-bottom: none;">
         <h2><span class="part-label">III dalis</span>Kaip tai įgyvendinti su DI per 15 minučių</h2>
-        <p>Teorija neveikia, jei neturi jėgų jos pritaikyti. Štai 3 paruoštos užklausos (<em>promptai</em>), kurias gali nukopijuoti į <strong>Claude</strong> arba <strong>Gemini</strong>, kad sugeneruotum pardavimo tekstus be banalių klišių:</p>
+        <p>Teorija neveikia, jei neturi jėgų jos pritaikyti – ypač tarp šventinių reikalų ir eglutės puošimo. Štai 3 paruoštos užklausos (<em>promptai</em>), kurias gali nukopijuoti į <strong>Claude</strong> arba <strong>Gemini</strong>, kad sugeneruotum pardavimo tekstus be banalių klišių:</p>
+
+        <figure class="media-figure">
+            <img src="img/kaledu-darbas.webp" width="1200" height="800" alt="Šventinis puodelis su besmegeniu, lemputės ir kompiuteris su eglute ekrane" loading="lazy">
+            <figcaption class="media-caption">
+                <strong>Šventinis produktyvumas be streso:</strong> karštas gėrimas, lemputės ir 15 minučių su paruoštais DI šablonais – visos savaitės turinys tavo kišenėje.
+            </figcaption>
+        </figure>
 
         <div class="prompt-card">
             <div class="prompt-header">
@@ -834,7 +989,7 @@
 <section class="cta-section dark">
     <div class="container">
         <h2>Nori, kad tavo turinys parduotų sistemingai visus metus?</h2>
-        <p class="cta-lead">Šis gidas duoda tau konkrečius instrumentus žiemai. Bet jei matai, kad pavieniai trigeriai neduoda stabilių pajamų, nes trūksta bendros sistemos – rinkis kitą žingsnį:</p>
+        <p class="cta-lead">Šis gidas duoda tau konkrečius instrumentus žiemai. O geriausia kalėdinė dovana savo verslui – sistema, kuri veikia ne tik per šventes, bet visus 12 mėnesių. Rinkis kitą žingsnį:</p>
 
         <div class="offer-card">
             <span class="offer-tag">Praktinis 7 pamokų kursas</span>
