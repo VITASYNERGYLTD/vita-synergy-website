@@ -2,7 +2,7 @@
 <html lang="lt">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Žiemos pardavimų sistema | Erika Karta</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <meta name="description" content="Praktinis gidas ekspertams: konkretūs pardavimo trigeriai, sezono žemėlapis gruodžiui–vasariui ir paruošti DI įrankių šablonai (Claude / Gemini).">
@@ -15,18 +15,39 @@
     <meta property="og:type" content="article">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Layout: Erika Karta light editorial reading style (Playfair Display + Inter), matching instagram-algoritmas.html */
         :root {
-            --bg-dark: #0E0E10;
-            --bg-card: #16161A;
-            --bg-card-alt: #1E1E24;
-            --accent-fuchsia: #E4007C;
-            --accent-fuchsia-hover: #FF008C;
-            --accent-burgundy: #3A001E;
-            --text-cream: #F7F1E3;
-            --text-muted: #B8B2A6;
-            --border-subtle: rgba(247, 241, 227, 0.12);
+            --bg: #FBF6F8;
+            --surface: #FFFFFF;
+            --surface-2: #F7E8EE;
+            --burgundy: #5C0E26;
+            --ruby: #A4133C;
+            --pink: #C2185B;
+            --magenta: #A3124B;
+            --ink: #24101A;
+            --muted: #5A4550;
+            --line: #EADBE1;
+            --line-pink: rgba(194, 24, 91, 0.28);
+            --btn-pink: #D90F6A;
+            --btn-pink-hover: #b80d59;
+            --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+            --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+            --radius: 16px;
+            color-scheme: light;
+        }
+
+        .dark {
+            --bg: #120A0E;
+            --surface: #1E1218;
+            --surface-2: #2A1720;
+            --pink: #E8458B;
+            --ink: #FAF6F4;
+            --muted: #D2C3CA;
+            --line: rgba(250, 246, 244, 0.14);
+            --line-pink: rgba(232, 69, 139, 0.4);
+            color-scheme: dark;
         }
 
         * {
@@ -35,60 +56,133 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-cream);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.65;
-            font-size: 16px;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            font-weight: 400;
+            line-height: 1.75;
+            font-size: 17px;
             -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            padding: 0 20px;
+        ::selection {
+            background: var(--pink);
+            color: #FFFFFF;
         }
 
-        /* Header / Hero */
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Top bar + Hero */
+        .hero-band {
+            background: radial-gradient(circle at top right, #3A001E 0%, #120A0E 70%);
+            color: var(--ink);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(250, 246, 244, 0.12);
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            letter-spacing: 0.05em;
+            color: #FAF6F4;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-style: italic;
+            color: #E8458B;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-link {
+            font-size: 0.88rem;
+            color: #D2C3CA;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #E8458B;
+        }
+
+        .top-mini {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            background: var(--btn-pink);
+            padding: 8px 16px;
+            border-radius: 99px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .top-mini:hover {
+            background: var(--btn-pink-hover);
+            transform: translateY(-1px);
+        }
+
         header {
-            background: radial-gradient(circle at top right, var(--accent-burgundy) 0%, var(--bg-dark) 65%);
-            padding: 64px 0 48px;
-            border-bottom: 1px solid var(--border-subtle);
+            padding: 52px 0 48px;
         }
 
         .badge {
             display: inline-block;
-            background: rgba(228, 0, 124, 0.15);
-            border: 1px solid var(--accent-fuchsia);
-            color: var(--accent-fuchsia);
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
+            background: rgba(232, 69, 139, 0.14);
+            border: 1px solid rgba(232, 69, 139, 0.55);
+            color: #FF8FBF;
+            font-family: var(--sans);
+            font-weight: 600;
             font-size: 12px;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
             padding: 6px 14px;
-            border-radius: 50px;
+            border-radius: 99px;
             margin-bottom: 20px;
         }
 
         h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: clamp(28px, 5vw, 44px);
-            line-height: 1.15;
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(32px, 5.5vw, 48px);
+            line-height: 1.14;
             margin-bottom: 18px;
-            color: #FFFFFF;
+            color: #FAF6F4;
+            letter-spacing: -0.01em;
         }
 
         h1 span {
-            color: var(--accent-fuchsia);
+            font-style: italic;
+            color: #FF8FBF;
         }
 
         .subtitle {
             font-size: 18px;
-            color: var(--text-muted);
-            max-width: 680px;
+            line-height: 1.65;
+            color: #E2D5DC;
+            max-width: 650px;
             margin-bottom: 28px;
         }
 
@@ -97,100 +191,111 @@
             align-items: center;
             gap: 12px;
             font-size: 14px;
-            color: var(--text-muted);
-            padding-top: 16px;
-            border-top: 1px solid var(--border-subtle);
+            color: #D2C3CA;
+            padding-top: 18px;
+            border-top: 1px solid rgba(250, 246, 244, 0.12);
         }
 
         .author-dot {
             width: 10px;
             height: 10px;
             flex-shrink: 0;
-            background-color: var(--accent-fuchsia);
+            background-color: #E8458B;
             border-radius: 50%;
             display: inline-block;
         }
 
-        /* Sections */
+        /* Main reading sections */
         section {
-            padding: 48px 0;
-            border-bottom: 1px solid var(--border-subtle);
+            padding: 52px 0;
+            border-bottom: 1px solid var(--line);
         }
 
         h2 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: clamp(22px, 3.5vw, 30px);
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: clamp(26px, 4vw, 34px);
             margin-bottom: 20px;
-            color: #FFFFFF;
-            line-height: 1.25;
+            color: var(--ink);
+            line-height: 1.2;
         }
 
         h2 .part-label {
             display: block;
-            font-size: 13px;
-            color: var(--accent-fuchsia);
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--pink);
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 6px;
-        }
-
-        h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 19px;
-            margin: 28px 0 12px;
-            color: #FFFFFF;
-        }
-
-        p {
-            margin-bottom: 16px;
-        }
-
-        strong {
-            color: #FFFFFF;
-            font-weight: 600;
-        }
-
-        /* Cards & Grids */
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 18px;
-        }
-
-        .card-highlight {
-            background: linear-gradient(145deg, var(--bg-card) 0%, rgba(58, 0, 30, 0.45) 100%);
-            border: 1px solid rgba(228, 0, 124, 0.4);
-        }
-
-        .card-title {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 17px;
-            color: var(--accent-fuchsia);
+            letter-spacing: 2px;
             margin-bottom: 8px;
         }
 
+        h3 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 22px;
+            margin: 34px 0 16px;
+            color: var(--burgundy);
+            line-height: 1.3;
+        }
+
+        p {
+            margin-bottom: 18px;
+            color: var(--ink);
+        }
+
+        strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px 26px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 18px rgba(92, 14, 38, 0.04);
+        }
+
+        .card-highlight {
+            background-color: var(--surface-2);
+            border: 1px solid var(--line-pink);
+        }
+
+        .card-title {
+            font-family: var(--sans);
+            font-weight: 700;
+            font-size: 17px;
+            line-height: 1.4;
+            color: var(--burgundy);
+            margin-bottom: 10px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
         .example-box {
-            background-color: var(--bg-card-alt);
-            border-left: 3px solid var(--accent-fuchsia);
-            padding: 14px 16px;
-            margin-top: 12px;
-            border-radius: 0 8px 8px 0;
-            font-size: 15px;
-            color: var(--text-cream);
+            background-color: var(--surface-2);
+            border-left: 3px solid var(--pink);
+            padding: 15px 18px;
+            margin-top: 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 16px;
+            line-height: 1.68;
+            color: var(--ink);
         }
 
         .example-label {
             font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
+            letter-spacing: 1.4px;
+            color: var(--pink);
             display: block;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             font-weight: 700;
         }
 
@@ -198,25 +303,26 @@
         .step-list {
             list-style: none;
             counter-reset: steps;
+            margin-top: 8px;
         }
 
         .step-list li {
             counter-increment: steps;
             position: relative;
-            padding-left: 44px;
-            margin-bottom: 18px;
+            padding-left: 46px;
+            margin-bottom: 20px;
         }
 
         .step-list li::before {
             content: counter(steps);
             position: absolute;
             left: 0;
-            top: 2px;
-            width: 28px;
-            height: 28px;
-            background-color: var(--accent-fuchsia);
+            top: 3px;
+            width: 30px;
+            height: 30px;
+            background-color: var(--burgundy);
             color: #FFFFFF;
-            font-family: 'Montserrat', sans-serif;
+            font-family: var(--sans);
             font-weight: 700;
             font-size: 14px;
             border-radius: 50%;
@@ -227,42 +333,49 @@
 
         /* Stage Header */
         .stage-header {
-            background-color: var(--accent-burgundy);
-            border: 1px solid rgba(228, 0, 124, 0.35);
-            padding: 18px 22px;
-            border-radius: 10px;
-            margin: 32px 0 20px;
+            background-color: var(--burgundy);
+            color: #FFF4F8;
+            padding: 24px 26px;
+            border-radius: var(--radius);
+            margin: 36px 0 22px;
         }
 
         .stage-dates {
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--accent-fuchsia);
+            letter-spacing: 1.6px;
+            color: #FF8FBF;
         }
 
         .stage-title {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 20px;
+            font-family: var(--serif);
+            font-weight: 500;
+            font-size: 23px;
+            line-height: 1.25;
             color: #FFFFFF;
-            margin: 4px 0 8px;
+            margin: 6px 0 10px;
         }
 
         .stage-mindset {
-            font-size: 14px;
-            color: var(--text-cream);
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #F4DCE6;
             margin-bottom: 0;
+        }
+
+        .stage-mindset strong {
+            color: #FFFFFF;
         }
 
         /* Prompt Box with Copy Button */
         .prompt-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 18px rgba(92, 14, 38, 0.04);
         }
 
         .prompt-header {
@@ -270,24 +383,24 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
 
         .prompt-title {
-            font-family: 'Montserrat', sans-serif;
+            font-family: var(--sans);
             font-weight: 700;
-            font-size: 16px;
-            color: #FFFFFF;
+            font-size: 16.5px;
+            color: var(--burgundy);
         }
 
         .copy-btn {
-            background-color: rgba(228, 0, 124, 0.15);
-            color: var(--accent-fuchsia);
-            border: 1.5px solid var(--accent-fuchsia);
+            background-color: var(--surface-2);
+            color: var(--pink);
+            border: 1.5px solid var(--pink);
             padding: 8px 16px;
             border-radius: 99px;
-            font-family: 'Inter', sans-serif;
+            font-family: var(--sans);
             font-weight: 600;
             font-size: 13px;
             cursor: pointer;
@@ -295,7 +408,7 @@
         }
 
         .copy-btn:hover {
-            background-color: var(--accent-fuchsia);
+            background-color: var(--pink);
             color: #FFFFFF;
             transform: translateY(-1px);
         }
@@ -305,68 +418,94 @@
         }
 
         .copy-btn:focus-visible {
-            outline: 2px solid var(--accent-fuchsia);
+            outline: 2px solid var(--pink);
             outline-offset: 3px;
         }
 
         .copy-btn.copied {
-            background-color: #10B981;
-            border-color: #10B981;
+            background-color: #1D7A55;
+            border-color: #1D7A55;
             color: #FFFFFF;
         }
 
         .prompt-text {
-            background-color: #09090B;
-            padding: 16px;
-            border-radius: 8px;
-            font-size: 14px;
-            color: var(--text-cream);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background-color: var(--surface-2);
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: var(--ink);
+            border: 1px solid var(--line-pink);
             white-space: pre-wrap;
+            overflow-wrap: anywhere;
         }
 
         /* CTA Section */
         .cta-section {
-            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--accent-burgundy) 100%);
-            padding: 60px 0;
+            background: linear-gradient(180deg, #1E1218 0%, #120A0E 100%);
+            padding: 64px 0;
             border-bottom: none;
         }
 
+        .cta-section h2 {
+            color: #FAF6F4;
+        }
+
+        .cta-lead {
+            color: #D2C3CA;
+            margin-bottom: 32px;
+        }
+
         .offer-card {
-            background-color: var(--bg-card);
-            border: 1px solid rgba(228, 0, 124, 0.5);
-            border-radius: 14px;
+            background-color: var(--surface);
+            border: 1px solid var(--line-pink);
+            border-radius: var(--radius);
             padding: 28px;
             margin-bottom: 24px;
+        }
+
+        .offer-card.secondary-offer {
+            border-color: var(--line);
+        }
+
+        .offer-card h3 {
+            color: #FAF6F4;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .offer-card p {
+            color: #E2D5DC;
         }
 
         .offer-tag {
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent-fuchsia);
+            letter-spacing: 1.4px;
+            color: #FF8FBF;
             margin-bottom: 8px;
             display: block;
         }
 
         .btn-primary {
             display: inline-block;
-            background-color: var(--accent-fuchsia);
+            background-color: var(--btn-pink);
             color: #FFFFFF;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 15.5px;
             text-decoration: none;
             padding: 15px 30px;
             border-radius: 99px;
-            margin-top: 12px;
+            margin-top: 10px;
             transition: background-color 0.2s ease, transform 0.2s ease;
             text-align: center;
         }
 
         .btn-primary:hover {
-            background-color: var(--accent-fuchsia-hover);
+            background-color: var(--btn-pink-hover);
             transform: translateY(-2px);
         }
 
@@ -375,22 +514,22 @@
         }
 
         .btn-primary:focus-visible {
-            outline: 2px solid var(--accent-fuchsia);
+            outline: 2px solid #E8458B;
             outline-offset: 3px;
         }
 
         .btn-secondary {
             display: inline-block;
             background-color: transparent;
-            color: #FAF9F6;
+            color: #FAF6F4;
             border: 1.5px solid #A4133C;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 15px;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 15.5px;
             text-decoration: none;
             padding: 14px 28px;
             border-radius: 99px;
-            margin-top: 12px;
+            margin-top: 10px;
             transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
             text-align: center;
         }
@@ -407,49 +546,69 @@
         }
 
         .btn-secondary:focus-visible {
-            outline: 2px solid var(--accent-fuchsia);
+            outline: 2px solid #E8458B;
             outline-offset: 3px;
         }
 
         footer {
+            background-color: #120A0E;
             text-align: center;
-            padding: 32px 20px;
-            font-size: 13px;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-subtle);
+            padding: 34px 20px;
+            font-size: 13.5px;
+            color: #D2C3CA;
+            border-top: 1px solid rgba(250, 246, 244, 0.12);
+        }
+
+        footer p {
+            color: #D2C3CA;
         }
 
         footer a {
-            color: var(--accent-fuchsia);
+            color: #FF8FBF;
             text-decoration: none;
             white-space: nowrap;
         }
 
+        footer a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 600px) {
-            header { padding: 44px 0 36px; }
-            section { padding: 36px 0; }
-            .card, .offer-card { padding: 20px; }
+            body { font-size: 16.5px; }
+            .back-link { display: none; }
+            header { padding: 38px 0 34px; }
+            section { padding: 38px 0; }
+            .card, .offer-card, .prompt-card, .stage-header { padding: 20px; }
             .btn-primary, .btn-secondary {
                 width: 100%;
                 padding: 14px 18px;
-                font-size: 14px;
+                font-size: 14.5px;
             }
         }
     </style>
 </head>
 <body>
 
-<header>
+<div class="hero-band dark">
     <div class="container">
-        <span class="badge">Praktinis gidas ekspertams</span>
-        <h1>ŽIEMOS PARDAVIMŲ SISTEMA: <span>kaip parduoti gruodį ir sausį</span>, kai auditorija pavargusi nuo akcijų</h1>
-        <p class="subtitle">Konkretūs pardavimo trigeriai, sezono žemėlapis ir paruošti DI įrankių šablonai (Claude / Gemini), kad tavo turinys generuotų užklausas be agresyvaus spaudimo ir perdegimo.</p>
-        <div class="author-bar">
-            <span class="author-dot"></span>
-            <span><strong>Erika Karta</strong> &middot; Sisteminis marketingas ir DI sprendimai (@erika.marketingas)</span>
+        <div class="top-bar">
+            <a class="logo" href="/">ERIKA <i>KARTA</i></a>
+            <div class="top-links">
+                <a class="back-link" href="/#blogas">← Visi straipsniai</a>
+                <a class="top-mini" href="https://www.vita-synergy.com/turinio-kvadrantas/#formatas" target="_blank" rel="noopener noreferrer">7 pamokų kursas</a>
+            </div>
         </div>
+        <header>
+            <span class="badge">Praktinis gidas ekspertams</span>
+            <h1>Žiemos pardavimų sistema: <span>kaip parduoti gruodį ir sausį</span>, kai auditorija pavargusi nuo akcijų</h1>
+            <p class="subtitle">Konkretūs pardavimo trigeriai, sezono žemėlapis ir paruošti DI įrankių šablonai (Claude / Gemini), kad tavo turinys generuotų užklausas be agresyvaus spaudimo ir perdegimo.</p>
+            <div class="author-bar">
+                <span class="author-dot"></span>
+                <span><strong style="color: #FAF6F4;">Erika Karta</strong> &middot; Sisteminis marketingas ir DI sprendimai (@erika.marketingas)</span>
+            </div>
+        </header>
     </div>
-</header>
+</div>
 
 <main class="container">
 
@@ -462,15 +621,15 @@
         <h3>3 rinkos mitai, kuriuos daužo žiema</h3>
         <div class="card">
             <div class="card-title">Mitas Nr. 1: „Gruodį ir sausį niekas neperka, visi švenčia“</div>
-            <p style="margin-bottom:0;">Realybė priešinga: kai 80 % tavo konkurentų sustabdo veiklą, nes „visi pjausto mišraines“, socialiniuose tinkluose sumažėja konkurencija dėl dėmesio. Tie, kurie tuo metu kalba su auditorija (nebūtinai gyvai – tam puikiai tinka iš anksto suplanuotas turinys), susirenka visą dėmesį ir pirkimus.</p>
+            <p>Realybė priešinga: kai 80 % tavo konkurentų sustabdo veiklą, nes „visi pjausto mišraines“, socialiniuose tinkluose sumažėja konkurencija dėl dėmesio. Tie, kurie tuo metu kalba su auditorija (nebūtinai gyvai – tam puikiai tinka iš anksto suplanuotas turinys), susirenka visą dėmesį ir pirkimus.</p>
         </div>
         <div class="card">
             <div class="card-title">Mitas Nr. 2: „Naujus sekėjus reikia ilgai šildyti“</div>
-            <p style="margin-bottom:0;">Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti mėnesį, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
+            <p>Jei pas tave ateina nauji žmonės iš <em>Reels</em> ar <em>Threads</em>, jie jau užsikabino už tavo temos. Neversk jų laukti mėnesį, kol pradėsi pardavinėti. Tarp jų visada yra dalis pasiruošusių veikti dabar. Duok jiems greitą kontakto tašką (trumpą gyvą susitikimą, praktinį įrankį ar aiškų pasiūlymą) iškart.</p>
         </div>
         <div class="card">
             <div class="card-title">Mitas Nr. 3: „Nebrangūs produktai nuvertina ekspertą“</div>
-            <p style="margin-bottom:0;">Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
+            <p>Trumpas, praktiškas mini produktas (už 9–29 €) nėra skirtas uždirbti pagrindinį pelną. Tai – <strong>marketingo filtras</strong>. Nemokamų renginių žmonės dažnai net neatsidaro, nes už juos nesumokėjo. Net simbolinis mokestis pramuša informacinį triukšmą, parodo tavo darbo kokybę ir natūraliai atveda klientus į pagrindinę tavo programą ar mentorystę.</p>
         </div>
 
         <h3>3 auksinės sisteminių pardavimų taisyklės</h3>
@@ -499,27 +658,27 @@
 
         <div class="card">
             <div class="card-title">1. Sąžiningas skubumas</div>
-            <p style="margin-bottom:0;">Žmogus atidėlioja, kol egzistuoja „vėliau“. Konkretus laikas („iki sekmadienio 23:59“) panaikina „vėliau“. Nenaudok neapibrėžtų frazių „greitai“ ar „šią savaitę“.</p>
+            <p>Žmogus atidėlioja, kol egzistuoja „vėliau“. Konkretus laikas („iki sekmadienio 23:59“) panaikina „vėliau“. Nenaudok neapibrėžtų frazių „greitai“ ar „šią savaitę“.</p>
         </div>
         <div class="card">
             <div class="card-title">2. Realus deficitas</div>
-            <p style="margin-bottom:0;">Riboti gali tik savo laiką – vietas asmeninei mentorystei, gyviems auditams ar grupei su tavo grįžtamuoju ryšiu. Įrašytas kursas nėra ribotas, ir auditorija tai puikiai supranta.</p>
+            <p>Riboti gali tik savo laiką – vietas asmeninei mentorystei, gyviems auditams ar grupei su tavo grįžtamuoju ryšiu. Įrašytas kursas nėra ribotas, ir auditorija tai puikiai supranta.</p>
         </div>
         <div class="card">
             <div class="card-title">3. Kainos kontrastas (Inkaras)</div>
-            <p style="margin-bottom:0;">Kaina atrodo didelė arba maža tik lyginant. Pirmiausia parodyk, kiek kainuoja klaida arba vienas asmeninis darbas su tavimi, ir tik tada įvardyk paketo kainą.</p>
+            <p>Kaina atrodo didelė arba maža tik lyginant. Pirmiausia parodyk, kiek kainuoja klaida arba vienas asmeninis darbas su tavimi, ir tik tada įvardyk paketo kainą.</p>
         </div>
         <div class="card">
             <div class="card-title">4. Abipusiškumas (Pirmiausia duok)</div>
-            <p style="margin-bottom:0;">Prieš parduodama duok realų, praktišką įrankį be jokių sąlygų. Kai žmogus pamato tavo metodikos vertę praktikoje, pirkimas tampa natūraliu kitu žingsniu.</p>
+            <p>Prieš parduodama duok realų, praktišką įrankį be jokių sąlygų. Kai žmogus pamato tavo metodikos vertę praktikoje, pirkimas tampa natūraliu kitu žingsniu.</p>
         </div>
         <div class="card">
             <div class="card-title">5. Socialinis įrodymas realiu laiku</div>
-            <p style="margin-bottom:0;">Pamiršk nugludintus atsiliepimus. Geriausiai veikia gyvi skaičiai, ekrano nuotraukos iš susirašinėjimų ir trumpi klientų žingsniai („per 3 dienas susidėliojo pasiūlymą ir gavo 2 užklausas“).</p>
+            <p>Pamiršk nugludintus atsiliepimus. Geriausiai veikia gyvi skaičiai, ekrano nuotraukos iš susirašinėjimų ir trumpi klientų žingsniai („per 3 dienas susidėliojo pasiūlymą ir gavo 2 užklausas“).</p>
         </div>
         <div class="card">
             <div class="card-title">6. Tylus autoritetas</div>
-            <p style="margin-bottom:0;">Užuot kartojusi „aš esu ekspertas“, parodyk savo darbo virtuvę: skaičius, klaidas, sistemas, kurias naudoji pati.</p>
+            <p>Užuot kartojusi „aš esu ekspertas“, parodyk savo darbo virtuvę: skaičius, klaidas, sistemas, kurias naudoji pati.</p>
         </div>
     </section>
 
@@ -554,13 +713,13 @@
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 3: Investicija į save vietoj dar vieno daikto</div>
-            <p style="margin-bottom:0;">Puikiai tinka paslaugoms ir mokymams gruodžio viduryje, kai visi perka dovanas kitiems, bet pamiršta save. Primink, kad žinios ir sistema atsiperka pirmąjį ketvirtį.</p>
+            <p>Puikiai tinka paslaugoms ir mokymams gruodžio viduryje, kai visi perka dovanas kitiems, bet pamiršta save. Primink, kad žinios ir sistema atsiperka pirmąjį ketvirtį.</p>
         </div>
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 4: Metų suvestinės veidrodis</div>
             <p>Interaktyvi apklausa tavo kanale: <em>„Ką iš 2026-ųjų planų taip ir atidėjai? (Savo produktas / Reguliarus turinys / Pardavimų sistema / Pradėjau, bet mečiau)“</em>.</p>
-            <p style="margin-bottom:0;">Apklausa parodo atotrūkį tarp „norėjau“ ir „padariau“, o tavo produktas tampa tiltu tam atotrūkiui uždaryti.</p>
+            <p>Apklausa parodo atotrūkį tarp „norėjau“ ir „padariau“, o tavo produktas tampa tiltu tam atotrūkiui uždaryti.</p>
         </div>
 
         <!-- 2 ETAPAS -->
@@ -572,12 +731,12 @@
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 5: Dovana be kabliuko (Gruodžio 31 d. – Sausio 1 d.)</div>
-            <p style="margin-bottom:0;">Šiomis dienomis nieko neparduok. Duok vertingą įrankį (pvz., metų planavimo šabloną ar uždaros transliacijos įrašą) tiesiog kaip padėką auditorijai. Tai sukuria stiprų pasitikėjimo kreditą sausio viduriui.</p>
+            <p>Šiomis dienomis nieko neparduok. Duok vertingą įrankį (pvz., metų planavimo šabloną ar uždaros transliacijos įrašą) tiesiog kaip padėką auditorijai. Tai sukuria stiprų pasitikėjimo kreditą sausio viduriui.</p>
         </div>
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 6: Tapatybės pokytis (Nauja pradžia)</div>
-            <p style="margin-bottom:0;">Kalbėk ne apie savo paslaugos valandas ar kurso modulius, o apie tai, kuo žmogus taps 2027-aisiais (pvz., iš „amžino vykdytojo“ į „sistemos valdytoją“).</p>
+            <p>Kalbėk ne apie savo paslaugos valandas ar kurso modulius, o apie tai, kuo žmogus taps 2027-aisiais (pvz., iš „amžino vykdytojo“ į „sistemos valdytoją“).</p>
         </div>
 
         <div class="card">
@@ -591,7 +750,7 @@
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 8: Viešas įsipareigojimas</div>
-            <p style="margin-bottom:0;">Pakviesk sekėjus komentaruose įvardyti vieną pagrindinį 2027 m. tikslą. Po savaitės tavo pasiūlymas tampa logišku įrankiu jų pačių duotam pažadui įgyvendinti.</p>
+            <p>Pakviesk sekėjus komentaruose įvardyti vieną pagrindinį 2027 m. tikslą. Po savaitės tavo pasiūlymas tampa logišku įrankiu jų pačių duotam pažadui įgyvendinti.</p>
         </div>
 
         <!-- 3 ETAPAS -->
@@ -612,12 +771,12 @@
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 10: Antras šansas sau (Po nesėkmingų bandymų)</div>
-            <p style="margin-bottom:0;">Dauguma ekspertų jau bandė parduoti per turinį ir nudegė. Sausį žmonės psichologiškai linkę duoti sau dar vieną šansą, bet bijo didelių įsipareigojimų. Pasiūlyk pradėti nuo trumpo, aiškaus žingsnio (pvz., praktinio kurso ar diagnostikos), kad pamatytų pirmą rezultatą be didelės rizikos.</p>
+            <p>Dauguma ekspertų jau bandė parduoti per turinį ir nudegė. Sausį žmonės psichologiškai linkę duoti sau dar vieną šansą, bet bijo didelių įsipareigojimų. Pasiūlyk pradėti nuo trumpo, aiškaus žingsnio (pvz., praktinio kurso ar diagnostikos), kad pamatytų pirmą rezultatą be didelės rizikos.</p>
         </div>
 
         <div class="card">
             <div class="card-title">Trigeris Nr. 11: Minkštas įėjimas</div>
-            <p style="margin-bottom:0;">Sausį nuimk finansinį barjerą: pasiūlyk mokėjimą dalimis arba galimybę pradėti nuo mažo žingsnio, kurio kaina vėliau įskaitoma į pagrindinę tavo programą.</p>
+            <p>Sausį nuimk finansinį barjerą: pasiūlyk mokėjimą dalimis arba galimybę pradėti nuo mažo žingsnio, kurio kaina vėliau įskaitoma į pagrindinę tavo programą.</p>
         </div>
 
         <div class="card">
@@ -640,7 +799,7 @@
     </section>
 
     <!-- III DALIS: DI PROMPTAI -->
-    <section>
+    <section style="border-bottom: none;">
         <h2><span class="part-label">III dalis</span>Kaip tai įgyvendinti su DI per 15 minučių</h2>
         <p>Teorija neveikia, jei neturi jėgų jos pritaikyti. Štai 3 paruoštos užklausos (<em>promptai</em>), kurias gali nukopijuoti į <strong>Claude</strong> arba <strong>Gemini</strong>, kad sugeneruotum pardavimo tekstus be banalių klišių:</p>
 
@@ -672,21 +831,21 @@
 </main>
 
 <!-- CTA SECTION -->
-<section class="cta-section">
+<section class="cta-section dark">
     <div class="container">
         <h2>Nori, kad tavo turinys parduotų sistemingai visus metus?</h2>
-        <p style="color: var(--text-cream); margin-bottom: 32px;">Šis gidas duoda tau konkrečius instrumentus žiemai. Bet jei matai, kad pavieniai trigeriai neduoda stabilių pajamų, nes trūksta bendros sistemos – rinkis kitą žingsnį:</p>
+        <p class="cta-lead">Šis gidas duoda tau konkrečius instrumentus žiemai. Bet jei matai, kad pavieniai trigeriai neduoda stabilių pajamų, nes trūksta bendros sistemos – rinkis kitą žingsnį:</p>
 
         <div class="offer-card">
             <span class="offer-tag">Praktinis 7 pamokų kursas</span>
-            <h3 style="margin-top: 0;">„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
+            <h3>„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
             <p>Koncentruota sistema ekspertams ir paslaugų specialistams: kaip išsiskirti triukšmingoje rinkoje, susidėlioti parduodančio turinio architektūrą ir paversti sekėjus klientais be kasdienio perdegimo.</p>
             <a href="https://www.vita-synergy.com/turinio-kvadrantas/#formatas" target="_blank" rel="noopener noreferrer" class="btn-primary">Sužinoti daugiau apie kursą&nbsp;&rarr;</a>
         </div>
 
-        <div class="offer-card" style="border-color: var(--border-subtle);">
+        <div class="offer-card secondary-offer">
             <span class="offer-tag">Asmeninis darbas</span>
-            <h3 style="margin-top: 0;">Strateginė augimo diagnostika (2 sesijos)</h3>
+            <h3>Strateginė augimo diagnostika (2 sesijos)</h3>
             <p>Jei nori, kad kartu išardytume tavo dabartinę situaciją, produktų matricą ir susidėliotume konkretų veiksmų planą 2027-iesiems – registruokis į asmeninę diagnostiką.</p>
             <a href="https://t.me/ErikaKarta" target="_blank" rel="noopener noreferrer" class="btn-secondary">Registruotis į diagnostiką&nbsp;&rarr;</a>
         </div>
@@ -696,7 +855,7 @@
 <footer>
     <div class="container">
         <p style="margin-bottom: 6px;">&copy; 2026 Vita Synergy LTD &middot; Visos teisės saugomos</p>
-        <p style="margin-bottom: 0;">Daugiau praktinių įrankių ir sistemų: <a href="https://t.me/ErikaKarta" target="_blank">Telegram @ErikaKarta</a> &middot; <a href="https://instagram.com/erika.marketingas" target="_blank">Instagram @erika.marketingas</a></p>
+        <p style="margin-bottom: 0;">Daugiau praktinių įrankių ir sistemų: <a href="https://t.me/ErikaKarta" target="_blank" rel="noopener noreferrer">Telegram @ErikaKarta</a> &middot; <a href="https://instagram.com/erika.marketingas" target="_blank" rel="noopener noreferrer">Instagram @erika.marketingas</a></p>
     </div>
 </footer>
 
