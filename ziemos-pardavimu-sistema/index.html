@@ -394,35 +394,104 @@
         .myth-card {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 22px;
         }
 
         .myth-mascot {
             flex-shrink: 0;
-            width: 84px;
-            height: 84px;
-            border-radius: 16px;
-            background: var(--surface-2);
+            width: 98px;
+            height: 118px;
+            border-radius: 18px;
+            background: radial-gradient(circle at center, var(--surface-2) 0%, rgba(251, 246, 248, 0.4) 100%);
             border: 1px solid var(--line-pink);
+            padding: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: transform 0.25s ease;
         }
 
-        .myth-mascot svg {
-            width: 72px;
-            height: 72px;
+        .myth-mascot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             display: block;
+            filter: drop-shadow(0 6px 10px rgba(36, 16, 26, 0.14));
         }
 
         .myth-card:hover .myth-mascot {
-            transform: rotate(-4deg) scale(1.06);
+            transform: rotate(-3deg) scale(1.06);
         }
 
         .myth-body {
             flex: 1;
             min-width: 0;
+        }
+
+        /* Inline CTA blocks */
+        .inline-cta-card {
+            margin-top: 30px;
+            background: linear-gradient(145deg, var(--burgundy) 0%, #3E0719 100%);
+            color: #FAF6F4;
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            box-shadow: 0 10px 28px rgba(92, 14, 38, 0.16);
+        }
+
+        .inline-cta-card h3 {
+            color: #FFFFFF;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 23px;
+            line-height: 1.3;
+        }
+
+        .inline-cta-card p {
+            color: #F4DCE6;
+            margin-bottom: 18px;
+        }
+
+        .inline-cta-card.soft-cta {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--line-pink);
+            box-shadow: 0 6px 22px rgba(92, 14, 38, 0.06);
+        }
+
+        .inline-cta-card.soft-cta p {
+            color: var(--ink);
+        }
+
+        .inline-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 22px;
+        }
+
+        .inline-cta-actions .btn-primary {
+            margin-top: 0;
+        }
+
+        .inline-text-link {
+            color: #FF8FBF;
+            font-weight: 600;
+            font-size: 15.5px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 0.2s ease;
+        }
+
+        .inline-text-link:hover {
+            color: #FFFFFF;
+        }
+
+        .inline-text-link.dark-ink {
+            color: var(--pink);
+        }
+
+        .inline-text-link.dark-ink:hover {
+            color: var(--burgundy);
         }
 
         @media (max-width: 520px) {
@@ -432,12 +501,18 @@
                 gap: 14px;
             }
             .myth-mascot {
-                width: 70px;
-                height: 70px;
+                width: 84px;
+                height: 100px;
             }
-            .myth-mascot svg {
-                width: 60px;
-                height: 60px;
+            .inline-cta-card {
+                padding: 22px 20px;
+            }
+            .inline-cta-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .inline-text-link {
+                text-align: center;
             }
         }
 
@@ -627,6 +702,56 @@
             margin-bottom: 24px;
         }
 
+        .offer-with-photo {
+            display: grid;
+            grid-template-columns: 225px 1fr;
+            gap: 24px;
+            align-items: stretch;
+            margin-bottom: 24px;
+        }
+
+        .offer-with-photo .offer-card {
+            margin-bottom: 0;
+        }
+
+        .author-photo-card {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--line-pink);
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-photo-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+            flex: 1;
+        }
+
+        .author-photo-note {
+            padding: 10px 14px;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #F4DCE6;
+            background: rgba(92, 14, 38, 0.55);
+            border-top: 1px solid rgba(255, 143, 191, 0.22);
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .offer-with-photo {
+                grid-template-columns: 1fr;
+            }
+            .author-photo-card img {
+                max-height: 360px;
+            }
+        }
+
         .offer-card.secondary-offer {
             border-color: var(--line);
         }
@@ -811,27 +936,8 @@
 
         <h3>3 rinkos mitai, kuriuos daužo žiema</h3>
         <div class="card myth-card">
-            <div class="myth-mascot" aria-hidden="true">
-                <!-- Poza 1: Klastingai šypsosi sukryžiavęs rankas -->
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 52C22 43 30 39 40 39C50 39 58 43 58 52V68C58 70 56 72 54 72H26C24 72 22 70 22 68V52Z" fill="#6BBF3B"/>
-                    <path d="M24 54C28 57 34 59 40 59C46 59 52 57 56 54" stroke="#3D7A1E" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M24 59L54 55" stroke="#4D9625" stroke-width="6" stroke-linecap="round"/>
-                    <path d="M56 59L26 55" stroke="#5EB12E" stroke-width="6" stroke-linecap="round"/>
-                    <ellipse cx="40" cy="30" rx="16" ry="15" fill="#77CC44"/>
-                    <path d="M24 27C21 27 20 31 23 32M56 27C59 27 60 31 57 32" stroke="#6BBF3B" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M26 22C29 14 37 11 45 12C51 13 55 18 55 23L26 22Z" fill="#D90F6A"/>
-                    <path d="M47 13C53 10 61 12 63 18C60 19 56 19 54 20Z" fill="#B80D59"/>
-                    <circle cx="64" cy="19" r="4.5" fill="#FFF7FA" stroke="#EADBE1" stroke-width="1"/>
-                    <rect x="24" y="20" width="32" height="5.5" rx="2.75" fill="#FFF7FA"/>
-                    <path d="M30 28L37 30.5M50 28L43 30.5" stroke="#244C10" stroke-width="2.4" stroke-linecap="round"/>
-                    <ellipse cx="34" cy="32" rx="3.2" ry="2.2" fill="#FFF275"/>
-                    <ellipse cx="46" cy="32" rx="3.2" ry="2.2" fill="#FFF275"/>
-                    <circle cx="34.5" cy="32" r="1.2" fill="#1F3B0D"/>
-                    <circle cx="45.5" cy="32" r="1.2" fill="#1F3B0D"/>
-                    <path d="M38.5 34.5L40 36L41.5 34.5" stroke="#244C10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M31 38.5C35 42 46 41.5 49 36.5" stroke="#244C10" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
+            <div class="myth-mascot">
+                <img src="img/grinch-1.webp" width="211" height="320" alt="Šypsantis žalias šventinis personažas su raudonu šaliku" loading="lazy">
             </div>
             <div class="myth-body">
                 <div class="card-title">Mitas Nr. 1: „Gruodį ir sausį niekas neperka, visi švenčia“</div>
@@ -839,26 +945,8 @@
             </div>
         </div>
         <div class="card myth-card">
-            <div class="myth-mascot" aria-hidden="true">
-                <!-- Poza 2: Nekantriai žiūri į laikrodį -->
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23 53C23 44 30 40 40 40C50 40 57 44 57 53V68C57 70 55 72 53 72H27C25 72 23 70 23 68V53Z" fill="#6BBF3B"/>
-                    <ellipse cx="40" cy="30" rx="15.5" ry="14.5" fill="#77CC44"/>
-                    <path d="M26 22C28 14 36 11 44 12C50 13 54 17 55 22L26 22Z" fill="#D90F6A"/>
-                    <path d="M46 13C52 10 59 12 61 17C58 18 55 18 53 19Z" fill="#B80D59"/>
-                    <circle cx="62" cy="18" r="4" fill="#FFF7FA" stroke="#EADBE1" stroke-width="1"/>
-                    <rect x="24.5" y="20" width="31" height="5" rx="2.5" fill="#FFF7FA"/>
-                    <path d="M30 28.5H37M43 27.5L49.5 29.5" stroke="#244C10" stroke-width="2.3" stroke-linecap="round"/>
-                    <ellipse cx="34" cy="31.5" rx="3" ry="2.4" fill="#FFF275"/>
-                    <ellipse cx="46" cy="31.5" rx="3" ry="2.4" fill="#FFF275"/>
-                    <circle cx="35" cy="31.8" r="1.2" fill="#1F3B0D"/>
-                    <circle cx="47" cy="31.8" r="1.2" fill="#1F3B0D"/>
-                    <path d="M35 39H44" stroke="#244C10" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M26 51L20 58L28 60" stroke="#5EB12E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M53 50L60 54L56 59" stroke="#5EB12E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="61" cy="56" r="8.5" fill="#FFFFFF" stroke="#5C0E26" stroke-width="2.2"/>
-                    <path d="M61 51.5V56L64.5 57.5" stroke="#D90F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+            <div class="myth-mascot">
+                <img src="img/grinch-2.webp" width="195" height="320" alt="Pavargęs žalias šventinis personažas su kavos puodeliu" loading="lazy">
             </div>
             <div class="myth-body">
                 <div class="card-title">Mitas Nr. 2: „Naujus sekėjus reikia ilgai šildyti“</div>
@@ -866,27 +954,8 @@
             </div>
         </div>
         <div class="card myth-card">
-            <div class="myth-mascot" aria-hidden="true">
-                <!-- Poza 3: Nustebęs laiko mažą dovanėlę -->
-                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23 53C23 44 30 40 40 40C50 40 57 44 57 53V68C57 70 55 72 53 72H27C25 72 23 70 23 68V53Z" fill="#6BBF3B"/>
-                    <ellipse cx="40" cy="29" rx="15.5" ry="14.5" fill="#77CC44"/>
-                    <path d="M26 21C28 13 36 10 44 11C50 12 54 16 55 21L26 21Z" fill="#D90F6A"/>
-                    <path d="M46 12C52 9 59 11 61 16C58 17 55 17 53 18Z" fill="#B80D59"/>
-                    <circle cx="62" cy="17" r="4" fill="#FFF7FA" stroke="#EADBE1" stroke-width="1"/>
-                    <rect x="24.5" y="19" width="31" height="5" rx="2.5" fill="#FFF7FA"/>
-                    <path d="M30 25.5C32 24 35 24 37 25.5M43 25.5C45 24 48 24 50 25.5" stroke="#244C10" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="34" cy="30" r="3.4" fill="#FFF275"/>
-                    <circle cx="46" cy="30" r="3.4" fill="#FFF275"/>
-                    <circle cx="34" cy="30" r="1.4" fill="#1F3B0D"/>
-                    <circle cx="46" cy="30" r="1.4" fill="#1F3B0D"/>
-                    <ellipse cx="40" cy="37.5" rx="2.8" ry="3.2" fill="#244C10"/>
-                    <path d="M24 51L30 57M56 51L50 57" stroke="#5EB12E" stroke-width="5" stroke-linecap="round"/>
-                    <rect x="30" y="53" width="20" height="16" rx="3" fill="#D90F6A"/>
-                    <rect x="38" y="53" width="4" height="16" fill="#FAF6F4"/>
-                    <rect x="30" y="59" width="20" height="3.5" fill="#FAF6F4"/>
-                    <path d="M40 53C37 49 33 50 35 53M40 53C43 49 47 50 45 53" stroke="#FAF6F4" stroke-width="2" stroke-linecap="round"/>
-                </svg>
+            <div class="myth-mascot">
+                <img src="img/grinch-3.webp" width="227" height="320" alt="Skeptiškas žalias šventinis personažas susidėjęs rankas ant klubų" loading="lazy">
             </div>
             <div class="myth-body">
                 <div class="card-title">Mitas Nr. 3: „Nebrangūs produktai nuvertina ekspertą“</div>
@@ -910,6 +979,15 @@
                 <li><strong>Sprendimo mechanika:</strong> Kaip tavo sistema ar paslauga sutrumpina kelią iki rezultato.</li>
                 <li style="margin-bottom: 0;"><strong>Konkretus filtras:</strong> Kvietimas veikti su aiškiu terminu arba vietų skaičiumi.</li>
             </ul>
+        </div>
+
+        <div class="inline-cta-card">
+            <h3>Nori susidėlioti visą parduodančio turinio sistemą, o ne tik pavienius žiemos įrašus?</h3>
+            <p>Praktiniame 7 pamokų kurse „Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“ parodau visą sistemą – kaip išsiskirti triukšmingoje rinkoje, susidėlioti turinio grandines ir paversti sekėjus klientais be kasdienio perdegimo.</p>
+            <div class="inline-cta-actions">
+                <a href="https://buy.stripe.com/3cIfZh4b75toawp2JY8og0h" target="_blank" rel="noopener noreferrer" class="btn-primary">Įsigyti kursą dabar (£59)&nbsp;&rarr;</a>
+                <a href="https://www.vita-synergy.com/turinio-kvadrantas/#pamokos" target="_blank" rel="noopener noreferrer" class="inline-text-link">Peržiūrėti 7 pamokų programą</a>
+            </div>
         </div>
     </section>
 
@@ -1102,6 +1180,14 @@
             </div>
             <div class="prompt-text" id="prompt3">Sudėliok 4 įrašų planą vienai savaitei, vedantį į [tavo pasiūlymas]. 1 įrašas – problema/veidrodis be pardavimo; 2 įrašas – praktinė nauda arba kliento pavyzdys; 3 įrašas – tiesioginis pasiūlymas su trigeriu [trigerio pavadinimas]; 4 įrašas – atsakymas į dažniausią kliento abejonę [įrašyk abejonę] ir paskutinis priminimas prieš uždarant registraciją.</div>
         </div>
+
+        <div class="inline-cta-card soft-cta">
+            <p><strong>Svarbu:</strong> DI yra puikus vykdytojas, bet jei neturi aiškios turinio sistemos ir nesupranti, kaip žmogus priima sprendimą pirkti, jis tik pagreitins chaosą. Jei nori susidėlioti parduodančio turinio architektūrą žingsnis po žingsnio:</p>
+            <div class="inline-cta-actions">
+                <a href="https://buy.stripe.com/3cIfZh4b75toawp2JY8og0h" target="_blank" rel="noopener noreferrer" class="btn-primary">Įsigyti 7 pamokų kursą (£59)&nbsp;&rarr;</a>
+                <a href="https://t.me/ErikaKarta" target="_blank" rel="noopener noreferrer" class="inline-text-link dark-ink">Paklausti asmeniškai, ar tiks mano situacijai&nbsp;&rarr;</a>
+            </div>
+        </div>
     </section>
 
 </main>
@@ -1112,11 +1198,20 @@
         <h2>Nori, kad tavo turinys parduotų sistemingai visus metus?</h2>
         <p class="cta-lead">Šis gidas duoda tau konkrečius instrumentus žiemai. O geriausia kalėdinė dovana savo verslui – sistema, kuri veikia ne tik per šventes, bet visus 12 mėnesių. Rinkis kitą žingsnį:</p>
 
-        <div class="offer-card">
-            <span class="offer-tag">Praktinis 7 pamokų kursas</span>
-            <h3>„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
-            <p>Koncentruota sistema ekspertams ir paslaugų specialistams: kaip išsiskirti triukšmingoje rinkoje, susidėlioti parduodančio turinio architektūrą ir paversti sekėjus klientais be kasdienio perdegimo.</p>
-            <a href="https://www.vita-synergy.com/turinio-kvadrantas/#formatas" target="_blank" rel="noopener noreferrer" class="btn-primary">Sužinoti daugiau apie kursą&nbsp;&rarr;</a>
+        <div class="offer-with-photo">
+            <div class="author-photo-card">
+                <img src="img/erika-gyvai.webp" width="900" height="1488" alt="Erika Karta" loading="lazy">
+                <div class="author-photo-note">Erika Karta &middot; gyvai be kaukių</div>
+            </div>
+            <div class="offer-card">
+                <span class="offer-tag">Praktinis 7 pamokų kursas</span>
+                <h3>„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
+                <p>Koncentruota sistema ekspertams ir paslaugų specialistams: kaip išsiskirti triukšmingoje rinkoje, susidėlioti parduodančio turinio architektūrą ir paversti sekėjus klientais be kasdienio perdegimo.</p>
+                <div class="inline-cta-actions" style="margin-top: 14px;">
+                    <a href="https://buy.stripe.com/3cIfZh4b75toawp2JY8og0h" target="_blank" rel="noopener noreferrer" class="btn-primary">Įsigyti kursą dabar (£59)&nbsp;&rarr;</a>
+                    <a href="https://www.vita-synergy.com/turinio-kvadrantas/#pamokos" target="_blank" rel="noopener noreferrer" class="inline-text-link">Peržiūrėti 7 pamokų programą</a>
+                </div>
+            </div>
         </div>
 
         <div class="offer-card secondary-offer">
