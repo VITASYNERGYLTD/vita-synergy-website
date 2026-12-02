@@ -406,6 +406,15 @@
             color: var(--burgundy);
         }
 
+        .dark .media-caption strong {
+            color: #FAF6F4;
+        }
+
+        .cta-section .media-figure {
+            margin: 0 0 24px;
+            border-color: var(--line-pink);
+        }
+
         /* Cards */
         .card {
             background-color: var(--surface);
@@ -1465,8 +1474,20 @@
             </div>
         </div>
 
+        <figure class="media-figure">
+            <div class="hero-video-stage">
+                <video id="grinchPotatoesVideo" autoplay loop muted playsinline preload="metadata" aria-label="Grinčas virtuvėje prie kalėdinių dekoracijų lupa bulves mišrainei">
+                    <source src="img/grincas-misraines.mp4" type="video/mp4">
+                </video>
+                <button class="video-sound-btn" type="button" onclick="toggleVideoSound('grinchPotatoesVideo', this)">&#128266; Įjungti garsą</button>
+            </div>
+            <figcaption class="media-caption">
+                <strong>Grinčui palikime mišraines. Tau – pardavimus.</strong>
+            </figcaption>
+        </figure>
+
         <div class="offer-card secondary-offer">
-            <span class="offer-tag">Asmeninis darbas</span>
+            <span class="offer-tag">Individualus darbas</span>
             <h3>Strateginė augimo diagnostika (2 sesijos)</h3>
             <p>Jei nori, kad kartu išardytume tavo dabartinę situaciją, produktų matricą ir susidėliotume konkretų veiksmų planą 2027-iesiems – registruokis į asmeninę diagnostiką.</p>
             <a href="https://t.me/ErikaKarta" target="_blank" rel="noopener noreferrer" class="btn-secondary">Registruotis į diagnostiką&nbsp;&rarr;</a>
