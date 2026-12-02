@@ -782,9 +782,9 @@
 
         .author-top-row {
             display: grid;
-            grid-template-columns: 168px 1fr;
-            gap: 26px;
-            align-items: start;
+            grid-template-columns: 152px 1fr;
+            gap: 24px;
+            align-items: center;
         }
 
         .author-top-photo {
@@ -796,7 +796,7 @@
 
         .author-top-photo img {
             width: 100%;
-            height: 224px;
+            height: 198px;
             object-fit: cover;
             object-position: center 18%;
             display: block;
@@ -805,26 +805,39 @@
         .author-top-info h3 {
             color: #FAF6F4;
             font-family: var(--serif);
-            font-size: 28px;
-            margin: 0 0 6px;
-            line-height: 1.18;
+            font-size: 30px;
+            margin: 0 0 8px;
+            line-height: 1.15;
         }
 
         .author-role {
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 600;
             color: #FF8FBF;
             margin-bottom: 14px;
+            line-height: 1.45;
         }
 
-        .author-top-info p {
+        .author-lead-line {
+            color: #FAF6F4;
+            font-size: 16.5px;
+            font-weight: 500;
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+
+        .author-story {
+            margin-top: 22px;
+        }
+
+        .author-story p {
             color: #E2D5DC;
             font-size: 15.5px;
-            line-height: 1.65;
-            margin-bottom: 10px;
+            line-height: 1.68;
+            margin-bottom: 12px;
         }
 
-        .author-top-info p:last-child {
+        .author-story p:last-child {
             margin-bottom: 0;
         }
 
@@ -1397,10 +1410,13 @@
                 <div class="author-top-info">
                     <h3>Erika Karta</h3>
                     <div class="author-role">Verslo strategė | Pardavimų ekspertė | Marketingo psichologija ir DI</div>
-                    <p><strong style="color: #FAF6F4;">Mano stiprioji pusė – pardavimai net ir turint labai mažą auditoriją.</strong></p>
-                    <p>Praradusi savo „Facebook“ profilį, puslapius ir grupes, verslą turėjau atkurti beveik nuo nulio. Būtent tada dar kartą įsitikinau, kad didelė auditorija nėra būtina sąlyga didelėms pajamoms.</p>
-                    <p>Šie principai veikia ne tik mano versle, bet ir mano klienčių rezultatuose.</p>
+                    <p class="author-lead-line">Mano stiprioji pusė – pardavimai net ir turint labai mažą auditoriją.</p>
                 </div>
+            </div>
+
+            <div class="author-story">
+                <p>Praradusi savo „Facebook“ profilį, puslapius ir grupes, verslą turėjau atkurti beveik nuo nulio. Būtent tada dar kartą įsitikinau, kad didelė auditorija nėra būtina sąlyga didelėms pajamoms.</p>
+                <p>Šie principai veikia ne tik mano versle, bet ir mano klienčių rezultatuose.</p>
             </div>
 
             <hr class="results-divider">
