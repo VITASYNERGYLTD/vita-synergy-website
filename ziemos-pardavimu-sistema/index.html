@@ -1108,7 +1108,7 @@
             </div>
             <div class="hero-video-wrap">
                 <div class="hero-video-stage">
-                    <video id="heroVideo" autoplay loop muted playsinline preload="metadata" aria-label="Erika Karta ir Grinčas su garuojančiu puodeliu prie kalėdinių lempučių">
+                    <video id="heroVideo" autoplay loop muted playsinline preload="auto" aria-label="Erika Karta ir Grinčas su garuojančiu puodeliu prie kalėdinių lempučių">
                         <source src="img/geru-pardavimu.mp4" type="video/mp4">
                     </video>
                     <button class="video-sound-btn" type="button" onclick="toggleVideoSound('heroVideo', this)">&#128266; Įjungti garsą</button>
@@ -1277,7 +1277,7 @@
 
         <figure class="media-figure">
             <div class="hero-video-stage">
-                <video id="stage2Video" autoplay loop muted playsinline preload="metadata" aria-label="Erika Karta ir Grinčas su bengališkomis ugnelėmis ir fejerverkais">
+                <video id="stage2Video" loop muted playsinline preload="none" aria-label="Erika Karta ir Grinčas su bengališkomis ugnelėmis ir fejerverkais">
                     <source src="img/nauji-metai.mp4" type="video/mp4">
                 </video>
                 <button class="video-sound-btn" type="button" onclick="toggleVideoSound('stage2Video', this)">&#128266; Įjungti garsą</button>
@@ -1363,7 +1363,7 @@
 
         <figure class="media-figure">
             <div class="hero-video-stage">
-                <video id="part3Video" autoplay loop muted playsinline preload="metadata" aria-label="Erika Karta ir Grinčas prie kompiuterio su šventiniu puodeliu">
+                <video id="part3Video" loop muted playsinline preload="none" aria-label="Erika Karta ir Grinčas prie kompiuterio su šventiniu puodeliu">
                     <source src="img/antras-video.mp4" type="video/mp4">
                 </video>
                 <button class="video-sound-btn" type="button" onclick="toggleVideoSound('part3Video', this)">&#128266; Įjungti garsą</button>
@@ -1477,7 +1477,7 @@
 
         <figure class="media-figure">
             <div class="hero-video-stage">
-                <video id="grinchPotatoesVideo" autoplay loop muted playsinline preload="metadata" aria-label="Grinčas virtuvėje prie kalėdinių dekoracijų lupa bulves mišrainei">
+                <video id="grinchPotatoesVideo" loop muted playsinline preload="none" aria-label="Grinčas virtuvėje prie kalėdinių dekoracijų lupa bulves mišrainei">
                     <source src="img/grincas-misraines.mp4" type="video/mp4">
                 </video>
                 <button class="video-sound-btn" type="button" onclick="toggleVideoSound('grinchPotatoesVideo', this)">&#128266; Įjungti garsą</button>
@@ -1503,6 +1503,12 @@
 </footer>
 
 <script>
+    function resetAllSoundButtons() {
+        document.querySelectorAll('.video-sound-btn').forEach((btn) => {
+            btn.innerHTML = '&#128266; Įjungti garsą';
+        });
+    }
+
     function toggleVideoSound(videoId, button) {
         const video = document.getElementById(videoId);
         if (!video) return;
@@ -1512,15 +1518,72 @@
                 v.muted = true;
             }
         });
-        document.querySelectorAll('.video-sound-btn').forEach((btn) => {
-            btn.innerHTML = '&#128266; Įjungti garsą';
-        });
+        resetAllSoundButtons();
+        video.preload = 'auto';
+        video.volume = 1;
         video.muted = !willUnmute;
         if (!video.muted) {
-            video.play().catch(() => {});
             button.innerHTML = '&#128264; Išjungti garsą';
+            if (video.readyState === 0) {
+                video.load();
+            }
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    video.muted = true;
+                    button.innerHTML = '&#128266; Įjungti garsą';
+                });
+            }
+        } else if (video.paused) {
+            video.play().catch(() => {});
         }
     }
+
+    (function setupLazyVideoPlayback() {
+        const videos = Array.from(document.querySelectorAll('video'));
+        if (!videos.length || !('IntersectionObserver' in window)) return;
+
+        const preloadObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const v = entry.target;
+                    if (v.preload === 'none') {
+                        v.preload = 'auto';
+                    }
+                    preloadObserver.unobserve(v);
+                }
+            });
+        }, { rootMargin: '450px 0px' });
+
+        const playObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const v = entry.target;
+                if (entry.isIntersecting) {
+                    if (v.preload === 'none') {
+                        v.preload = 'auto';
+                    }
+                    v.play().catch(() => {});
+                } else {
+                    if (!v.muted) {
+                        v.muted = true;
+                        const stage = v.closest('.hero-video-stage');
+                        const btn = stage && stage.querySelector('.video-sound-btn');
+                        if (btn) {
+                            btn.innerHTML = '&#128266; Įjungti garsą';
+                        }
+                    }
+                    if (!v.paused) {
+                        v.pause();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        videos.forEach((v) => {
+            preloadObserver.observe(v);
+            playObserver.observe(v);
+        });
+    })();
 
     function copyPrompt(elementId, button) {
         const text = document.getElementById(elementId).innerText;
