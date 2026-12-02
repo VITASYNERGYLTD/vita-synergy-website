@@ -127,6 +127,12 @@
         .flake:nth-child(12) { left: 87%; animation-duration: 16.5s; animation-delay: -12s; font-size: 16px; }
         .flake:nth-child(13) { left: 93%; animation-duration: 13s; animation-delay: -2.5s; font-size: 14px; }
         .flake:nth-child(14) { left: 97%; animation-duration: 15s; animation-delay: -10s; font-size: 12px; }
+        .flake:nth-child(15) { left: 7%; animation-duration: 16s; animation-delay: -14s; font-size: 15px; }
+        .flake:nth-child(16) { left: 22%; animation-duration: 13.5s; animation-delay: -0.5s; font-size: 11px; }
+        .flake:nth-child(17) { left: 46%; animation-duration: 15s; animation-delay: -7.5s; font-size: 13px; }
+        .flake:nth-child(18) { left: 62%; animation-duration: 12.5s; animation-delay: -11.5s; font-size: 16px; }
+        .flake:nth-child(19) { left: 77%; animation-duration: 14.5s; animation-delay: -3.5s; font-size: 12px; }
+        .flake:nth-child(20) { left: 90%; animation-duration: 16.5s; animation-delay: -8.5s; font-size: 15px; }
 
         @keyframes snowfall {
             0% {
@@ -277,12 +283,38 @@
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
         }
 
+        .hero-video-stage {
+            position: relative;
+        }
+
         .hero-video-wrap video {
             display: block;
             width: 100%;
             height: auto;
-            max-height: 360px;
-            object-fit: cover;
+        }
+
+        .video-sound-btn {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            z-index: 3;
+            background: rgba(18, 10, 14, 0.78);
+            color: #FAF6F4;
+            border: 1px solid rgba(255, 143, 191, 0.45);
+            border-radius: 99px;
+            padding: 7px 14px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .video-sound-btn:hover {
+            background: var(--btn-pink);
+            border-color: var(--btn-pink);
+            transform: translateY(-1px);
         }
 
         .hero-video-caption {
@@ -911,7 +943,6 @@
             header { padding: 34px 0 32px; }
             section { padding: 38px 0; }
             .card, .offer-card, .prompt-card, .stage-header { padding: 20px; }
-            .hero-video-wrap video { max-height: 240px; }
             .media-figure img { max-height: 290px; }
             .btn-primary, .btn-secondary {
                 width: 100%;
@@ -924,6 +955,12 @@
 <body>
 
 <div class="snow-layer" aria-hidden="true">
+    <span class="flake">&#10052;</span>
+    <span class="flake">&#10053;</span>
+    <span class="flake">&#10052;</span>
+    <span class="flake">&#10053;</span>
+    <span class="flake">&#10052;</span>
+    <span class="flake">&#10053;</span>
     <span class="flake">&#10052;</span>
     <span class="flake">&#10053;</span>
     <span class="flake">&#10052;</span>
@@ -958,9 +995,12 @@
                 <span><strong style="color: #FAF6F4;">Erika Karta</strong> &middot; Sisteminis marketingas ir DI sprendimai (@erika.marketingas)</span>
             </div>
             <div class="hero-video-wrap">
-                <video autoplay loop muted playsinline preload="metadata" aria-label="Šventinė žiemos nuotaika su garuojančia arbata ir lemputėmis">
-                    <source src="img/kaledu-nuotaika.mp4" type="video/mp4">
-                </video>
+                <div class="hero-video-stage">
+                    <video id="heroVideo" autoplay loop muted playsinline preload="metadata" aria-label="Erika Karta ir Grinčas su garuojančiu puodeliu prie kalėdinių lempučių">
+                        <source src="img/geru-pardavimu.mp4" type="video/mp4">
+                    </video>
+                    <button class="video-sound-btn" type="button" onclick="toggleHeroSound(this)">&#128266; Įjungti garsą</button>
+                </div>
                 <div class="hero-video-caption">
                     <strong>Šventinė taisyklė:</strong> gruodį laimi ne tas, kuris garsiausiai rėkia apie nuolaidas, o tas, kuris ateina su šilta arbata, žmogišku tonu ir aiškia sistema.
                 </div>
@@ -1285,6 +1325,18 @@
 </footer>
 
 <script>
+    function toggleHeroSound(button) {
+        const video = document.getElementById('heroVideo');
+        if (!video) return;
+        video.muted = !video.muted;
+        if (!video.muted) {
+            video.play().catch(() => {});
+            button.innerHTML = '&#128264; Išjungti garsą';
+        } else {
+            button.innerHTML = '&#128266; Įjungti garsą';
+        }
+    }
+
     function copyPrompt(elementId, button) {
         const text = document.getElementById(elementId).innerText;
         navigator.clipboard.writeText(text).then(() => {
