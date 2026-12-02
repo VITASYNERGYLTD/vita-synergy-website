@@ -771,53 +771,139 @@
             margin-bottom: 24px;
         }
 
-        .offer-with-photo {
-            display: grid;
-            grid-template-columns: 225px 1fr;
-            gap: 24px;
-            align-items: stretch;
-            margin-bottom: 24px;
-        }
-
-        .offer-with-photo .offer-card {
-            margin-bottom: 0;
-        }
-
-        .author-photo-card {
+        /* Author Bio & 2x2 Results Card */
+        .author-results-card {
+            background-color: var(--surface);
+            border: 1px solid var(--line-pink);
             border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 36px;
+        }
+
+        .author-top-row {
+            display: grid;
+            grid-template-columns: 168px 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .author-top-photo {
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid var(--line-pink);
-            background: var(--surface);
-            display: flex;
-            flex-direction: column;
+            background: #120A0E;
         }
 
-        .author-photo-card img {
+        .author-top-photo img {
             width: 100%;
-            height: 100%;
-            min-height: 260px;
+            height: 224px;
             object-fit: cover;
             object-position: center 18%;
             display: block;
-            flex: 1;
         }
 
-        .author-photo-note {
-            padding: 10px 14px;
-            font-size: 13px;
-            line-height: 1.4;
-            color: #F4DCE6;
-            background: rgba(92, 14, 38, 0.55);
-            border-top: 1px solid rgba(255, 143, 191, 0.22);
+        .author-top-info h3 {
+            color: #FAF6F4;
+            font-family: var(--serif);
+            font-size: 28px;
+            margin: 0 0 6px;
+            line-height: 1.18;
+        }
+
+        .author-role {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #FF8FBF;
+            margin-bottom: 14px;
+        }
+
+        .author-top-info p {
+            color: #E2D5DC;
+            font-size: 15.5px;
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+
+        .author-top-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .results-divider {
+            border: 0;
+            border-top: 1px solid rgba(250, 246, 244, 0.12);
+            margin: 26px 0;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px 34px;
+        }
+
+        .result-item .result-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #D2C3CA;
+            margin-bottom: 6px;
+        }
+
+        .result-item .result-value {
+            display: block;
+            font-family: var(--sans);
+            font-weight: 700;
+            font-size: clamp(28px, 4.2vw, 36px);
+            line-height: 1.15;
+            color: #E8458B;
+            margin-bottom: 8px;
+        }
+
+        .result-item p {
+            color: #E2D5DC;
+            font-size: 15px;
+            line-height: 1.55;
+            margin-bottom: 0;
+        }
+
+        .author-closing {
             text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .author-closing p {
+            color: #E2D5DC;
+            font-size: 15.5px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .author-closing .goal-line {
+            color: #FAF6F4;
+            font-weight: 600;
+            font-size: 17px;
+            margin-bottom: 0;
         }
 
         @media (max-width: 640px) {
-            .offer-with-photo {
-                grid-template-columns: 1fr;
+            .author-results-card {
+                padding: 22px 20px;
             }
-            .author-photo-card img {
-                max-height: 360px;
+            .author-top-row {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .author-top-photo img {
+                height: 300px;
+            }
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+            .author-closing {
+                text-align: left;
             }
         }
 
@@ -1303,22 +1389,63 @@
 <!-- CTA SECTION -->
 <section class="cta-section dark">
     <div class="container">
+        <div class="author-results-card">
+            <div class="author-top-row">
+                <div class="author-top-photo">
+                    <img src="img/erika-kaledos.webp" width="900" height="1600" alt="Erika Karta su Kalėdų kostiumu prie eglutės" loading="lazy">
+                </div>
+                <div class="author-top-info">
+                    <h3>Erika Karta</h3>
+                    <div class="author-role">Verslo strategė | Pardavimų ekspertė | Marketingo psichologija ir DI</div>
+                    <p><strong style="color: #FAF6F4;">Mano stiprioji pusė – pardavimai net ir turint labai mažą auditoriją.</strong></p>
+                    <p>Praradusi savo „Facebook“ profilį, puslapius ir grupes, verslą turėjau atkurti beveik nuo nulio. Būtent tada dar kartą įsitikinau, kad didelė auditorija nėra būtina sąlyga didelėms pajamoms.</p>
+                    <p>Šie principai veikia ne tik mano versle, bet ir mano klienčių rezultatuose.</p>
+                </div>
+            </div>
+
+            <hr class="results-divider">
+
+            <div class="results-grid">
+                <div class="result-item">
+                    <span class="result-label">Mano rezultatas</span>
+                    <span class="result-value">£16 000</span>
+                    <p>Uždirbau turėdama vos 45 žmonių auditoriją.</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Mano rezultatas</span>
+                    <span class="result-value">£40 000+</span>
+                    <p>Uždirbau auditorijai išaugus iki 79 žmonių.</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Klientės rezultatas</span>
+                    <span class="result-value">7 000 €</span>
+                    <p>Klientė uždirbo per kelis mėnesius, turėdama mažiau nei 500 sekėjų.</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Klientės rezultatas</span>
+                    <span class="result-value">3 000 €/mėn.</span>
+                    <p>SMM specialistė per tris mėnesius pasiekė stabilias mėnesines pajamas, net nevesdama savo socialinių tinklų.</p>
+                </div>
+            </div>
+
+            <hr class="results-divider">
+
+            <div class="author-closing">
+                <p>Daugiau nei 10 metų dirbu pardavimų srityje. Jungiu pirkėjų psichologiją, strateginį marketingą ir dirbtinį intelektą, kad ekspertai ir smulkūs verslai galėtų didinti pajamas nedidindami savo darbo krūvio.</p>
+                <p class="goal-line">Mano tikslas – padėti tau sukurti ne populiarų profilį, o pelningą verslą.</p>
+            </div>
+        </div>
+
         <h2>Nori, kad tavo turinys parduotų sistemingai visus metus?</h2>
         <p class="cta-lead">Šis gidas duoda tau konkrečius instrumentus žiemai. O geriausia kalėdinė dovana savo verslui – sistema, kuri veikia ne tik per šventes, bet visus 12 mėnesių. Rinkis kitą žingsnį:</p>
 
-        <div class="offer-with-photo">
-            <div class="author-photo-card">
-                <img src="img/erika-kaledos.webp" width="900" height="1600" alt="Erika Karta su Kalėdų kostiumu prie eglutės" loading="lazy">
-                <div class="author-photo-note">Erika Karta &middot; gyvai be kaukių</div>
-            </div>
-            <div class="offer-card">
-                <span class="offer-tag">Praktinis 7 pamokų kursas</span>
-                <h3>„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
-                <p>Koncentruota sistema ekspertams ir paslaugų specialistams: kaip išsiskirti triukšmingoje rinkoje, susidėlioti parduodančio turinio architektūrą ir paversti sekėjus klientais be kasdienio perdegimo.</p>
-                <div class="inline-cta-actions" style="margin-top: 14px;">
-                    <a href="https://buy.stripe.com/3cIfZh4b75toawp2JY8og0h" target="_blank" rel="noopener noreferrer" class="btn-primary">Įsigyti kursą dabar <span class="price-wrap">(<span class="price-old">£159</span> £59)&nbsp;&rarr;</span></a>
-                    <a href="https://www.vita-synergy.com/turinio-kvadrantas/#pamokos" target="_blank" rel="noopener noreferrer" class="inline-text-link">Peržiūrėti 7 pamokų programą</a>
-                </div>
+        <div class="offer-card">
+            <span class="offer-tag">Praktinis 7 pamokų kursas</span>
+            <h3>„Kaip parduoti šiandien, kai visi persisotinę ir tavęs nebemato?“</h3>
+            <p>Koncentruota sistema ekspertams ir paslaugų specialistams: kaip išsiskirti triukšmingoje rinkoje, susidėlioti parduodančio turinio architektūrą ir paversti sekėjus klientais be kasdienio perdegimo.</p>
+            <div class="inline-cta-actions" style="margin-top: 14px;">
+                <a href="https://buy.stripe.com/3cIfZh4b75toawp2JY8og0h" target="_blank" rel="noopener noreferrer" class="btn-primary">Įsigyti kursą dabar <span class="price-wrap">(<span class="price-old">£159</span> £59)&nbsp;&rarr;</span></a>
+                <a href="https://www.vita-synergy.com/turinio-kvadrantas/#pamokos" target="_blank" rel="noopener noreferrer" class="inline-text-link">Peržiūrėti 7 pamokų programą</a>
             </div>
         </div>
 
