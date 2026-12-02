@@ -381,10 +381,14 @@
             box-shadow: 0 6px 22px rgba(92, 14, 38, 0.06);
         }
 
-        .media-figure img {
+        .media-figure img,
+        .media-figure video {
             display: block;
             width: 100%;
             height: auto;
+        }
+
+        .media-figure img {
             max-height: 440px;
             object-fit: cover;
         }
@@ -999,7 +1003,7 @@
                     <video id="heroVideo" autoplay loop muted playsinline preload="metadata" aria-label="Erika Karta ir Grinčas su garuojančiu puodeliu prie kalėdinių lempučių">
                         <source src="img/geru-pardavimu.mp4" type="video/mp4">
                     </video>
-                    <button class="video-sound-btn" type="button" onclick="toggleHeroSound(this)">&#128266; Įjungti garsą</button>
+                    <button class="video-sound-btn" type="button" onclick="toggleVideoSound('heroVideo', this)">&#128266; Įjungti garsą</button>
                 </div>
                 <div class="hero-video-caption">
                     <strong>Šventinė taisyklė:</strong> gruodį laimi ne tas, kuris garsiausiai rėkia apie nuolaidas, o tas, kuris ateina su šilta arbata, žmogišku tonu ir aiškia sistema.
@@ -1245,7 +1249,12 @@
         <p>Teorija neveikia, jei neturi jėgų jos pritaikyti – ypač tarp šventinių reikalų ir eglutės puošimo. Štai 3 paruoštos užklausos (<em>promptai</em>), kurias gali nukopijuoti į <strong>Claude</strong> arba <strong>Gemini</strong>, kad sugeneruotum pardavimo tekstus be banalių klišių:</p>
 
         <figure class="media-figure">
-            <img src="img/kaledu-darbas.webp" width="1200" height="800" alt="Šventinis puodelis su besmegeniu, lemputės ir kompiuteris su eglute ekrane" loading="lazy">
+            <div class="hero-video-stage">
+                <video id="part3Video" autoplay loop muted playsinline preload="metadata" aria-label="Erika Karta ir Grinčas prie kompiuterio su šventiniu puodeliu">
+                    <source src="img/antras-video.mp4" type="video/mp4">
+                </video>
+                <button class="video-sound-btn" type="button" onclick="toggleVideoSound('part3Video', this)">&#128266; Įjungti garsą</button>
+            </div>
             <figcaption class="media-caption">
                 <strong>Šventinis produktyvumas be streso:</strong> karštas gėrimas, lemputės ir 15 minučių su paruoštais DI šablonais – visos savaitės turinys tavo kišenėje.
             </figcaption>
@@ -1325,15 +1334,22 @@
 </footer>
 
 <script>
-    function toggleHeroSound(button) {
-        const video = document.getElementById('heroVideo');
+    function toggleVideoSound(videoId, button) {
+        const video = document.getElementById(videoId);
         if (!video) return;
-        video.muted = !video.muted;
+        const willUnmute = video.muted;
+        document.querySelectorAll('video').forEach((v) => {
+            if (v !== video) {
+                v.muted = true;
+            }
+        });
+        document.querySelectorAll('.video-sound-btn').forEach((btn) => {
+            btn.innerHTML = '&#128266; Įjungti garsą';
+        });
+        video.muted = !willUnmute;
         if (!video.muted) {
             video.play().catch(() => {});
             button.innerHTML = '&#128264; Išjungti garsą';
-        } else {
-            button.innerHTML = '&#128266; Įjungti garsą';
         }
     }
 
