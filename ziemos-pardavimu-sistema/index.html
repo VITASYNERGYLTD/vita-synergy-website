@@ -547,7 +547,7 @@
             padding: 18px 20px;
             border-radius: 12px;
             font-size: 15.5px;
-            line-height: 1.7;
+            line-height: 1.6;
             color: var(--ink);
             border: 1px solid var(--line-pink);
             white-space: pre-wrap;
@@ -996,7 +996,29 @@
                 <span class="prompt-title">1. Šilto rato žinutės (be pardavimo spaudimo)</span>
                 <button class="copy-btn" onclick="copyPrompt('prompt1', this)">Kopijuoti promptą</button>
             </div>
-            <div class="prompt-text" id="prompt1">Tu esi mano asistentė pardavimams. Aš esu [tavo sritis], dirbu su [auditorija]. Štai trumpas aprašymas 5 žmonių, kurie man rašė ar atsakė į mano klausimą prieš šventes: [vardas + apie ką kalbėjome / kokią problemą įvardijo]. Kiekvienam parašyk po trumpą, žmogišką žinutę lietuviškai: prisimink mūsų pokalbį ir pasidalink viena trumpa praktine įžvalga ar nuoroda į mano įrašą apie [tema], kuri gali padėti jo situacijoje. Jokio klausimo „ar dar aktualu?“, jokių nuolaidų ir jokių pardavimo frazių – žinutė turi tiesiog duoti vertę be lūkesčių.</div>
+            <div class="prompt-text" id="prompt1">Tu esi mano asistentė pardavimams.
+
+Apie mane:
+• Mano sritis: [tavo sritis]
+• Dirbu su: [auditorija]
+
+5 žmonės, kurie man rašė ar atsakė į mano klausimą prieš šventes:
+1. [vardas] – [apie ką kalbėjome / kokią problemą įvardijo]
+2. [vardas] – [...]
+3. [vardas] – [...]
+4. [vardas] – [...]
+5. [vardas] – [...]
+
+Užduotis – kiekvienam parašyk trumpą, žmogišką žinutę lietuviškai:
+1. Prisimink mūsų pokalbį.
+2. Pasidalink viena trumpa praktine įžvalga arba nuoroda į mano įrašą apie [tema], kuri gali padėti jo situacijoje.
+
+Ko nedaryti:
+• jokio klausimo „ar dar aktualu?“
+• jokių nuolaidų
+• jokių pardavimo frazių
+
+Žinutė turi tiesiog duoti vertę be lūkesčių.</div>
         </div>
 
         <div class="prompt-card">
@@ -1004,7 +1026,17 @@
                 <span class="prompt-title">2. Įrašas pagal 3 žingsnių formulę</span>
                 <button class="copy-btn" onclick="copyPrompt('prompt2', this)">Kopijuoti promptą</button>
             </div>
-            <div class="prompt-text" id="prompt2">Parašyk įrašą mano Instagram / Telegram kanalui apie [produktas ar paslauga]. Naudok trigerį [pavadinimas, pvz., „Kad nereikėtų temptis į sausį“ arba „Prarasto laiko kaina“]. Struktūra: 1) stebėjimas – konkreti scena iš mano klientų savaitės; 2) įrodymas – vienas tikras atvejis: [aprašyk]; 3) kvietimas su priežastimi – [kodinis žodis / nuoroda] ir kodėl būtent dabar: [priežastis]. Rašyk vienam žmogui, paprastai, be dirbtinio entuziazmo ir klišių.</div>
+            <div class="prompt-text" id="prompt2">Parašyk įrašą mano Instagram / Telegram kanalui.
+
+Tema: [produktas ar paslauga]
+Trigeris: [pavadinimas, pvz., „Kad nereikėtų temptis į sausį“ arba „Prarasto laiko kaina“]
+
+Struktūra:
+1. Stebėjimas – konkreti scena iš mano klientų savaitės.
+2. Įrodymas – vienas tikras atvejis: [aprašyk].
+3. Kvietimas su priežastimi – [kodinis žodis / nuoroda] ir kodėl būtent dabar: [priežastis].
+
+Tonas: rašyk vienam žmogui, paprastai, be dirbtinio entuziazmo ir klišių.</div>
         </div>
 
         <div class="prompt-card">
@@ -1012,7 +1044,19 @@
                 <span class="prompt-title">3. Savaitės grandinė</span>
                 <button class="copy-btn" onclick="copyPrompt('prompt3', this)">Kopijuoti promptą</button>
             </div>
-            <div class="prompt-text" id="prompt3">Sudėliok 5 įrašų planą vienai savaitei, kuris veda į [pasiūlymas]. Tvarka: 1) stebėjimas be pardavimo; 2) mano asmeninė patirtis ar klaida; 3) kliento istorija su skaičiais; 4) pasiūlymas su trigeriu [pavadinimas]; 5) atviras filtras (kam šis sprendimas netinka) ir aiškios sąlygos naujam mėnesiui. Kiekvienam įrašui pateik huką, pagrindinę mintį ir kvietimą.</div>
+            <div class="prompt-text" id="prompt3">Sudėliok 5 įrašų planą vienai savaitei, kuris veda į [pasiūlymas].
+
+Įrašų tvarka:
+1. Stebėjimas be pardavimo.
+2. Mano asmeninė patirtis ar klaida.
+3. Kliento istorija su skaičiais.
+4. Pasiūlymas su trigeriu [pavadinimas].
+5. Atviras filtras (kam šis sprendimas netinka) ir aiškios sąlygos naujam mėnesiui.
+
+Kiekvienam įrašui pateik:
+• huką,
+• pagrindinę mintį,
+• kvietimą.</div>
         </div>
     </section>
 
