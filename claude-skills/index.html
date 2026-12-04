@@ -7,6 +7,7 @@
 <meta name="description" content="Pasirink, ką nori, kad Claude tau paruoštų: skaidres, gidą, lentelę, plakatą ar laišką. Aiškūs žingsniai, kaip įjungti įgūdį claude.ai.">
 <link rel="icon" href="https://www.vita-synergy.com/favicon.svg" type="image/svg+xml">
 <meta name="author" content="Erika Karta">
+<meta property="og:image" content="https://www.vita-synergy.com/erika-karta.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -24,8 +25,10 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-wei
 p{margin:0}
 a{color:var(--pink-text);font-weight:600}
 .wrap{max-width:720px;margin:0 auto;padding:20px 18px 64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--muted);padding:6px 0 18px}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.author{display:flex;align-items:center;gap:14px;padding:6px 0 20px}
+.author img{width:72px;height:72px;border-radius:14px;object-fit:cover;object-position:center 18%;display:block;border:1px solid var(--line);background:#120A0E}
+.author .name{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2;margin:0 0 4px;color:var(--ink)}
+.author .role{font-size:14px;color:var(--muted);line-height:1.4}
 .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
 .hero h1{font-size:clamp(28px,7.4vw,42px);margin-bottom:14px}
 .hero .lead{font-size:18px;color:var(--ink);margin-bottom:22px}
@@ -63,7 +66,13 @@ a{color:var(--pink-text);font-weight:600}
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><i></i> Erika Karta</div>
+  <div class="author">
+    <img src="https://www.vita-synergy.com/erika-karta.jpg" width="72" height="72" alt="Erika Karta" >
+    <div>
+      <p class="name">Erika Karta</p>
+      <p class="role">Sisteminis marketingas ir DI sprendimai</p>
+    </div>
+  </div>
 
   <section class="hero">
     <div class="eyebrow">Claude įgūdžiai</div>
