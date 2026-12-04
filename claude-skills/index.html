@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 įgūdžių, kurie sutaupo laiko | Erika Karta</title>
+<meta name="description" content="Pasirink, ką nori, kad Claude tau paruoštų: skaidres, gidą, lentelę, plakatą ar laišką. Aiškūs žingsniai, kaip įjungti įgūdį claude.ai.">
+<link rel="icon" href="https://www.vita-synergy.com/favicon.svg" type="image/svg+xml">
+<meta name="author" content="Erika Karta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6F8; --card:#ffffff; --ink:#24101A; --muted:#5A4550; --line:#EADBE1;
+  --pink:#D90F6A; --pink-hover:#b80d59; --pink-text:#C2185B; --accent:#C2185B; --accent-soft:#F7E8EE;
+  --ruby:#A4133C; --burgundy:#5C0E26; --dark:#1E1218; --dark-2:#120A0E;
+  --radius:18px; --shadow:0 8px 26px rgba(217,15,106,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--pink-text);font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--muted);padding:6px 0 18px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,7.4vw,42px);margin-bottom:14px}
+.hero .lead{font-size:18px;color:var(--ink);margin-bottom:22px}
+.hero .lead p+p{margin-top:10px}
+.sec{margin:8px 0 28px}
+.sec h2{font-size:clamp(22px,5.6vw,28px);margin:0 0 14px}
+.note{background:var(--accent-soft);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.note h3{font-size:19px;margin-bottom:10px}
+.note ol{margin:0;padding-left:1.35em}
+.note li{margin:10px 0;padding-left:.45em}
+.note li b{font-weight:700}
+.group{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:22px 0 10px}
+.list{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:start}
+.num{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--pink);font-size:18px;line-height:1.2;padding-top:2px}
+.item h3{font-size:18px;margin:0 0 8px}
+.item .use,.item .say{font-size:15.5px;color:var(--ink);margin:0 0 8px}
+.item .use b,.item .say b{font-weight:700}
+.item .prompt{background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:15px;color:var(--ink)}
+.item .dl{display:inline-block;font-size:13.5px;font-weight:600;color:var(--pink-text);text-decoration:underline;text-underline-offset:2px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:99px;padding:15px 30px;background:var(--pink);color:#fff;font-size:17px;display:inline-block;text-align:center;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--pink-hover)}
+.btn:active{transform:scale(.98)}
+.btn.block{display:block;width:100%}
+.actions{margin:26px 0 8px}
+.cta{background:linear-gradient(180deg,#1E1218 0%,#120A0E 100%);color:#fff;border-radius:24px;padding:28px 22px;margin-top:30px}
+.cta .eyebrow{color:#F4DCE6}
+.cta h2{font-size:clamp(25px,6.4vw,34px);margin-bottom:12px}
+.cta p{color:#D2C3CA;margin-bottom:20px}
+.cta .btn{background:var(--pink);color:#fff}
+.cta .btn:hover{background:var(--pink-hover)}
+.fine{font-size:13px;color:var(--muted);margin-top:18px}
+.sign{margin-top:18px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i></i> Erika Karta</div>
+
+  <section class="hero">
+    <div class="eyebrow">Claude įgūdžiai</div>
+    <h1>10 įgūdžių, kurie sutaupo laiko</h1>
+    <div class="lead">
+      <p>Įgūdis yra paruošta instrukcija Claude. Ją įjungus, Claude žino, kaip tau paruošti konkretų darbą, pavyzdžiui skaidres ar gidą.</p>
+      <p>Pasirink, ko tau reikia. Įjunk. Parašyk, ką nori gauti.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Kaip pradėti</h2>
+    <p style="margin-bottom:14px;color:var(--ink)">Dirbsi naršyklėje, puslapyje claude.ai. Užtenka šių žingsnių.</p>
+    <div class="note">
+      <ol>
+        <li>Atsidaryk <b>claude.ai</b>. Paspausk <b>Settings</b>, tada <b>Capabilities</b>. Įjunk <b>Create and edit files</b>. Tai reiškia: Claude gali tau paruošti failą ir jį atiduoti. Kai kur šis punktas vadinasi <b>Code execution and file creation</b>. Tai tas pats.</li>
+        <li>Eik į <b>Customize</b>, tada <b>Skills</b>. Įjunk tuos įgūdžius, kurių tau reikia. Dalį Claude jau turi, pavyzdžiui skaidrėms ir dokumentams. Gali ir paspausti <b>+</b>, tada <b>Browse skills</b>, ir pasirinkti iš sąrašo. Tada tiesiog parašyk, ką nori gauti.</li>
+        <li>Jei sąraše nėra to, ko ieškai, imk iš bibliotekos. GitHub vieno aplanko atsisiųsti neleidžia. Todėl atsisiųsk visą biblioteką: paspausk mygtuką žemiau, tada žalią mygtuką <b>Code</b>, tada <b>Download ZIP</b>. ZIP čia reiškia suspaustą aplanką. Išpakuok gautą failą. Surask reikiamą aplanką. Tą vieną aplanką vėl suspausk į ZIP. Grįžk į <b>Customize</b>, <b>Skills</b>, paspausk <b>+</b>, tada <b>Create skill</b>, tada <b>Upload a skill</b> ir įkelk tą ZIP. Sąraše jį įjunk.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Pasirink, ko tau reikia</h2>
+    <p style="margin-bottom:16px;color:var(--ink)">Prie kiekvieno įgūdžio yra paruošta frazė, kurią gali įklijuoti Claude. Nuoroda „Atsisiųsti“ parodo, kuris aplankas tau reikalingas, kai jau atsisiuntei visą biblioteką.</p>
+
+    <div class="list">
+      <article class="item">
+        <div class="num">01</div>
+        <div>
+          <h3>Skaidrės prezentacijai</h3>
+          <p class="use"><b>Kam tau:</b> kai rytoj vedi mokymus ar pristatai programą ir dar neturi skaidrių.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Paruošk 8 skaidrių prezentaciją apie žiemos pardavimus šiltam ratui. Paprasta kalba, be reklaminių šūkių. Pabaigoje vienas aiškus kvietimas parašyti žinutę.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/pptx" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">02</div>
+        <div>
+          <h3>Gidas, laiškas ar ataskaita</h3>
+          <p class="use"><b>Kam tau:</b> kai nori žmonėms išsiųsti gidą, pasiūlymą ar ataskaitą kaip tvarkingą dokumentą.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Paruošk trumpą gidą specialistams, kaip per savaitę sudėlioti turinio planą. Su antraštėmis, sąrašais ir vienu pavyzdžiu.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/docx" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">03</div>
+        <div>
+          <h3>Failas, kurį gali iškart siųsti</h3>
+          <p class="use"><b>Kam tau:</b> kai nori atsiųsti žmogui atmintinę ar gidą, kurį jis atsidarys telefone ar kompiuteryje.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Iš šio teksto padaryk tvarkingą gidą siuntimui. Trumpi sakiniai, aiškios antraštės, vienas puslapis pradžiai.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/pdf" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">04</div>
+        <div>
+          <h3>Lentelė su skaičiais</h3>
+          <p class="use"><b>Kam tau:</b> kai nori sudėti pardavimus, klientus ar turinio planą į lentelę ir pamatyti skaičius.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Sudaryk lentelę: mėnuo, kiek žmonių parašė, kiek nusipirko ir kokia suma. Pridėk paprastą grafiką.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/xlsx" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">05</div>
+        <div>
+          <h3>Plakatas ar vizualas</h3>
+          <p class="use"><b>Kam tau:</b> kai reikia viršelio įrašui, kvietimo į eterį ar paprasto plakato.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Paruošk vertikalų plakatą eteriui Metų planas ekspertams. Mažai teksto, aiškus pavadinimas ir data.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/canvas-design" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">06</div>
+        <div>
+          <h3>Vienodas stilius visiems failams</h3>
+          <p class="use"><b>Kam tau:</b> kai skaidrės, gidas ir puslapis turi atrodyti kaip tavo, ne kaip atsitiktinis šablonas.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Pritaikyk šiam dokumentui ramų, švarų stilių: šviesus fonas, tamsus tekstas, viena akcento spalva.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/theme-factory" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">07</div>
+        <div>
+          <h3>Gražesnis puslapio vaizdas</h3>
+          <p class="use"><b>Kam tau:</b> kai darai nukreipimo puslapį ar testą ir nori, kad jis neatrodytų kaip visiems tas pats šablonas.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Peržiūrėk šio puslapio vaizdą ir pasiūlyk, kaip pakeisti šriftus ir išdėstymą, kad atrodytų ramiau ir labiau kaip mano svetainė.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">08</div>
+        <div>
+          <h3>Pasiūlymas, rašomas kartu</h3>
+          <p class="use"><b>Kam tau:</b> kai rašai mentorystės pasiūlymą ar programos aprašymą ir nori, kad Claude klaustų, o ne spėliotų.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Padėk man parašyti mentorystės pasiūlymą. Pirmiausia užduok man kelis klausimus, tada dėliokime tekstą kartu.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">09</div>
+        <div>
+          <h3>Naujienlaiškis, DUK ar atnaujinimas</h3>
+          <p class="use"><b>Kam tau:</b> kai reikia laiško klientėms, atsakymų į dažnus klausimus ar trumpos savaitės suvestinės.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Parašyk trumpą laišką klientėms apie naują gidą. Šilta, tiesiai, be pagyrų ir be spaudimo pirkti.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/internal-comms" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="num">10</div>
+        <div>
+          <h3>Savo darbo tvarka Claude</h3>
+          <p class="use"><b>Kam tau:</b> kai vis kartojai Claude tuos pačius nurodymus ir nori, kad jis jau žinotų, kaip tu dirbi.</p>
+          <p class="say"><b>Ką parašyti Claude:</b></p>
+          <p class="prompt">„Padėk man sukurti įgūdį, kuris rašo įrašus mano tonu: trumpai, be pagyrų, su aiškiu kvietimu parašyti žinutę.“</p>
+          <a class="dl" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener">Atsisiųsti</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <a class="btn block" href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Atsisiųsti įgūdžių biblioteką</a>
+    </div>
+    <p class="fine">Pirmiausia pažiūrėk, ar įgūdis jau yra sąraše claude.ai. Jei nėra, atsisiųsk visą biblioteką ir imk reikiamą aplanką, kaip aprašyta aukščiau. Prieš svarbų darbą išbandyk pas save.</p>
+  </section>
+
+  <section class="cta">
+    <div class="eyebrow">Pagalba</div>
+    <h2>Klausimai? Rašyk man Telegram</h2>
+    <p>Jei stringa įjungimas arba neaišku, kurį įgūdį imti pirmą, parašyk. Pažiūrėsiu kartu.</p>
+    <a class="btn block" href="https://t.me/ErikaKarta" target="_blank" rel="noopener">Rašyti Erikai Telegram</a>
+  </section>
+
+  <p class="sign">Erika Karta</p>
+</div>
+</body>
+</html>
