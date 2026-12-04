@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pozicionavimas 2027 | Erika Karta</title>
+<meta name="description" content="Aiškus pozicionavimas specialistui, kai klientas gali paklausti DI. Penkiolika žingsnių ir 18 paruoštų promptų Claude ar Gemini.">
+<link rel="icon" href="https://www.vita-synergy.com/favicon.svg" type="image/svg+xml">
+<meta name="author" content="Erika Karta">
+<meta property="og:title" content="Pozicionavimas 2027 | Erika Karta">
+<meta property="og:image" content="https://www.vita-synergy.com/erika-karta.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6F8; --card:#ffffff; --ink:#24101A; --muted:#5A4550; --line:#EADBE1;
+  --pink:#D90F6A; --pink-hover:#b80d59; --pink-text:#C2185B; --accent:#C2185B; --accent-soft:#F7E8EE;
+  --ruby:#A4133C; --burgundy:#5C0E26; --dark:#1E1218; --dark-2:#120A0E;
+  --radius:18px; --shadow:0 8px 26px rgba(217,15,106,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--pink-text);font-weight:600}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+.author{display:flex;align-items:center;gap:14px;padding:6px 0 20px}
+.author img{width:72px;height:72px;border-radius:14px;object-fit:cover;object-position:center 18%;display:block;border:1px solid var(--line);background:#120A0E}
+.author .name{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px;line-height:1.2;margin:0 0 4px;color:var(--ink)}
+.author .role{font-size:14px;color:var(--muted);line-height:1.4}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,8vw,46px);margin-bottom:14px}
+.hero .lead{font-size:18px;color:var(--ink);margin-bottom:18px}
+.hero .lead p+p{margin-top:10px}
+.sec{margin:8px 0 30px}
+.sec h2{font-size:clamp(22px,5.6vw,28px);margin:0 0 14px}
+.sec>p{margin-bottom:12px}
+.note{background:var(--accent-soft);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.note h3{font-size:19px;margin-bottom:10px}
+.note ul,.note ol{margin:0;padding-left:1.3em}
+.note li{margin:9px 0;padding-left:.35em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.chips a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--pink);font-family:"Playfair Display",Georgia,serif;font-weight:600;text-decoration:none;box-shadow:var(--shadow)}
+.chips a:hover{background:var(--accent-soft)}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;border-radius:99px;padding:15px 26px;background:var(--pink);color:#fff;font-size:16.5px;display:inline-block;text-align:center;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--pink-hover)}
+.btn.block{display:block;width:100%}
+.btn.done{background:var(--ruby)}
+.steps{display:grid;gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow);scroll-margin-top:14px}
+.step-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-bottom:14px}
+.num{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--pink);font-size:30px;line-height:1}
+.step h3{font-size:21px}
+.time{font-size:13px;color:var(--muted);margin-top:4px}
+.pains-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}
+.pains{margin:0 0 14px;padding:0;list-style:none}
+.pains li{background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:15.5px}
+.why{margin-bottom:14px}
+.label{font-weight:600;margin-bottom:8px;font-size:15.5px}
+.qs{margin:0 0 12px;padding-left:1.3em;font-size:15.5px}
+.qs li{margin:6px 0;padding-left:.3em}
+.ans{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;min-height:130px}
+.ans:focus{outline:2px solid var(--pink);outline-offset:1px;background:#fff}
+.btnrow{margin:12px 0 6px}
+.btnrow .btn{width:100%}
+.hint{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+details.pr{margin:6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.pr summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--pink-text);font-size:15px}
+.ptxt{margin:0;padding:0 14px 14px;white-space:pre-wrap;word-break:break-word;font-family:"Inter",system-ui,sans-serif;font-size:14px;line-height:1.5;color:var(--ink)}
+.out,.err{font-size:15px;margin-top:8px}
+.err{color:var(--muted)}
+.cta{background:linear-gradient(180deg,#1E1218 0%,#120A0E 100%);color:#fff;border-radius:24px;padding:28px 22px;margin-top:34px}
+.cta .eyebrow{color:#F4DCE6}
+.cta h2{font-size:clamp(25px,6.4vw,34px);margin-bottom:12px}
+.cta p{color:#D2C3CA;margin-bottom:16px}
+.cta .kw{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 14px;font-weight:700;letter-spacing:.06em;color:#fff}
+.cta .btn{background:var(--pink);color:#fff}
+.cta .btn:hover{background:var(--pink-hover)}
+.fine{font-size:13px;color:var(--muted);margin-top:14px}
+.sign{margin-top:18px;font-weight:600}
+@media(min-width:640px){.btnrow .btn{width:auto}.step{padding:26px 26px}}
+
+.map{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.map li a{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:400;box-shadow:var(--shadow)}
+.map li a:hover{background:var(--accent-soft)}
+.mn{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--pink);font-size:20px;line-height:1.2;min-width:28px}
+.mt{display:block}.mt b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.ms{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+.group{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:20px 0 10px}
+.maplinks{margin:20px 0 10px}
+.partbar{margin:22px 0 2px;scroll-margin-top:14px}
+.partbar span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.partbar h2{font-size:clamp(22px,5.6vw,28px);margin-top:4px}
+.qb{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;scroll-margin-top:14px}
+.why+.qb{border-top:0;margin-top:6px;padding-top:0}
+.blabel{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:18px;margin:0 0 10px;color:var(--ink)}
+.back{font-size:14px;margin-top:14px;color:var(--muted)}
+.plist{display:grid;gap:12px}
+.pitem{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px;box-shadow:var(--shadow);scroll-margin-top:14px}
+.ph{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-bottom:8px}
+.pnum{font-family:"Playfair Display",Georgia,serif;font-weight:600;color:var(--pink);font-size:20px;line-height:1.2}
+.pitem h3{font-size:17px}
+.pst{font-size:13.5px;color:var(--muted);margin-top:3px}
+.pitem .btn{width:100%;padding:12px 20px;font-size:15.5px}
+.tools{display:grid;gap:10px}
+.btn.alt{background:var(--card);color:var(--pink-text);border:1.5px solid var(--pink)}
+.btn.alt:hover{background:var(--accent-soft)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--accent-soft)}
+@media(min-width:640px){.tools{display:flex;flex-wrap:wrap}.pitem .btn{width:auto}}
+@media print{.btn,.chips,.cta,.back,details summary,.hint,.maplinks,.tools,.pitem button{display:none!important}.step,.pitem{box-shadow:none;break-inside:avoid}details.pr .ptxt{display:block}body{background:#fff}.ans{border:1px solid #ccc;min-height:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="author">
+    <img src="https://www.vita-synergy.com/erika-karta.jpg" width="72" height="72" alt="Erika Karta">
+    <div>
+      <p class="name">Erika Karta</p>
+      <p class="role">Sisteminis marketingas ir DI sprendimai</p>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">Darbo sąsiuvinis specialistams</div>
+    <h1>Pozicionavimas 2027</h1>
+    <div class="lead">
+      <p>Klientas atsidaro DI ir paklausia tą patį, ką anksčiau klausė tavęs. Tada užeina į tavo puslapį ir bando suprasti, kuo tu geresnis.</p>
+      <p>Šiame sąsiuvinyje penkiolika žingsnių ir 18 paruoštų promptų. Kiekviename atsakai į kelis klausimus, o Claude ar Gemini iš tavo atsakymų sudeda aiškią poziciją: kam padedi, kuo skiriesi ir ką siūlai.</p>
+    </div>
+  </section>
+
+
+  <section class="sec" id="zemelapis">
+    <h2>Darbo sąsiuvinio žemėlapis</h2>
+    <p>Du etapai. Pirma sutvarkai paslaugą ir pasiūlymą, paskui save kaip ekspertą. Paspausk žingsnį, ir pateksi tiesiai į jį.</p>
+    <div class="group">1 dalis. Paslauga naujai rinkai</div><ol class="map" start="1"><li><a href="#zingsnis-1"><span class="mn">01</span><span class="mt"><b>Kas tavo darbe pigsta, o kas brangsta</b><span class="ms">Kurios tavo paslaugos pigsta, o kurios stiprėja</span></span></a></li><li><a href="#zingsnis-2"><span class="mn">02</span><span class="mt"><b>Ką klientas gali daryti vietoj to, kad pirktų iš tavęs</b><span class="ms">Visi būdai, kuriais klientas išsprendžia užduotį be tavęs</span></span></a></li><li><a href="#zingsnis-3"><span class="mn">03</span><span class="mt"><b>Ar tavo paslauga laimi prieš kitus būdus</b><span class="ms">Vertės balas iš 20: rezultatas, tikimybė, greitis, lengvumas</span></span></a></li><li><a href="#zingsnis-4"><span class="mn">04</span><span class="mt"><b>Vertės drobė: ko nori klientas ir ką jam duodi</b><span class="ms">Klientas vienoje pusėje, tavo paslauga kitoje, ir kur jos nesutampa</span></span></a></li><li><a href="#zingsnis-5"><span class="mn">05</span><span class="mt"><b>Skirtumas: kuo tu iš tikrųjų išsiskiri</b><span class="ms">Septynios vietos, kur gali skirtis, ir dvi, kuriose tikrai skiriesi</span></span></a></li><li><a href="#zingsnis-6"><span class="mn">06</span><span class="mt"><b>Pasiūlymas vienu sakiniu</b><span class="ms">Penkių dalių formulė: kam, kada, ką gaus, per kiek, kaip</span></span></a></li><li><a href="#zingsnis-7"><span class="mn">07</span><span class="mt"><b>Pozicionavimo drobė: viso pasiūlymo patikra</b><span class="ms">Paslauga ir ekspertas lapuose, kad pamatytum silpnas vietas</span></span></a></li></ol><div class="group">2 dalis. Tu kaip ekspertas</div><ol class="map" start="8"><li><a href="#zingsnis-8"><span class="mn">08</span><span class="mt"><b>Niša ir subniša: tavo vieta rinkoje</b><span class="ms">Kam tiksliai ir kokią užduotį sprendi, kad tilptum į vieną sakinį</span></span></a></li><li><a href="#zingsnis-9"><span class="mn">09</span><span class="mt"><b>Dvi sritys: tavo profesija ir DI</b><span class="ms">Kaip sujungti savo sritį su DI nekeičiant profesijos</span></span></a></li><li><a href="#zingsnis-10"><span class="mn">10</span><span class="mt"><b>Pozicija ir manifestas: prieš ką esi ir kuo tiki</b><span class="ms">Nuomonė, kuri atrenka tinkamus klientus</span></span></a></li><li><a href="#zingsnis-11"><span class="mn">11</span><span class="mt"><b>Tavo kelias: kodėl tu</b><span class="ms">Tikra situacija, kuri paaiškina, kodėl tu to imiesi</span></span></a></li><li><a href="#zingsnis-12"><span class="mn">12</span><span class="mt"><b>Vertė ir įvaizdis: kaip skamba ir atrodo tavo turinys</b><span class="ms">Dvi vertybės, balso žodžiai ir vizualinė kryptis</span></span></a></li><li><a href="#zingsnis-13"><span class="mn">13</span><span class="mt"><b>Piramidė ir metodas: tavo darbo būdas žingsniais</b><span class="ms">Penki sluoksniai ir paprastas metodas, kuris sutampa su realiu darbu</span></span></a></li><li><a href="#zingsnis-14"><span class="mn">14</span><span class="mt"><b>Asmens prekės ženklo drobė: viskas viename lape</b><span class="ms">Devyni laukeliai, kad matytum visą poziciją iš karto</span></span></a></li><li><a href="#zingsnis-15"><span class="mn">15</span><span class="mt"><b>Suvestinė: sakinys, profilis ir „Apie mane“</b><span class="ms">Trys tekstai, kuriuos naudosi kasdien</span></span></a></li></ol>
+    <p class="maplinks"><a class="btn block" href="#promptai">Visų promptų sąrašas</a></p>
+    <p class="fine">Jau perėjai sąsiuvinį ir tau reikia tik prompto? Eik į sąrašą. Atsakymus gali atsisiųsti vienu failu: <a href="#atsakymai">Mano atsakymai</a>.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Ar tau tai pažįstama</h2>
+    <div class="note">
+      <ul>
+        <li>Klientai vis dažniau sako: „Paklausiau DI, ir man jau viską paaiškino.“</li>
+        <li>Žmonės mato tavo kainą, sako „brangu“ ir išeina.</li>
+        <li>Nepavyksta paaiškinti, kuo skiriesi nuo kitų, kai klausia tiesiai.</li>
+        <li>Skyrius „Apie mane“ jau seniai nebeatitinka to, ką darai dabar.</li>
+      </ul>
+    </div>
+    <p>Dažnai priežastis ta pati. Pozicija per plati, o pasiūlymas sudėtas iš visko po truputį. Žingsniai žemiau tai sutvarko iš eilės.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Kaip dirbti</h2>
+    <div class="note">
+      <ol>
+        <li><b>Eik iš eilės.</b> Kiekvienas žingsnis naudoja ankstesnio rezultatą. Vienam žingsniui reikia 15 iki 25 minučių, visam sąsiuviniui apie 5 valandas. Patogiausia per tris vakarus: 1 dalis, 2 dalis, suvestinė.</li>
+        <li><b>Atsakyk savais žodžiais.</b> Gali rašyti čia arba pasakyti balsu telefone ir nukopijuoti tekstą. Atsakymai išsisaugo tik tavo naršyklėje ir niekur nesiunčiami.</li>
+        <li><b>Paspausk „Kopijuoti“.</b> Mygtukas sujungia paruoštą promptą su tavo atsakymais. Įklijuok į naują pokalbį su Claude arba Gemini. Jei įrankis turi paiešką internete, įjunk ją.</li>
+        <li><b>Neįrašyk klientų pavardžių ir asmeninių duomenų.</b> Rašyk apibendrintai: „moteris, 40 metų, vadovė“.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="steps"><div class="partbar" id="dalis-1"><span>1 dalis</span><h2>Paslauga naujai rinkai</h2></div>
+
+    <article class="step" id="zingsnis-1">
+      <div class="step-head"><div class="num">01</div><div><h3>Kas tavo darbe pigsta, o kas brangsta</h3><p class="time">Apie 45 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Klientai ima klausti DI to, ko anksčiau klausdavo tavęs.</li><li>Dalis tavo paslaugų skamba kaip kažkas, ką žmogus gali padaryti pats per vakarą.</li><li>Nežinai, ar problema tavo paslaugoje, ar rinkoje.</li></ul>
+      <p class="why">Pirma pažiūrėk į rinką, paskui į paslaugą, paskui į save. Čia trys trumpi tyrimai iš eilės. Kiekvienas turi savo klausimus ir promptą.</p>
+      
+      <div class="qb" data-bid="1a" data-title="1A. Kas pigsta ir kas auga" id="p-1">
+        <h4 class="blabel">1A. Kas pigsta ir kas auga</h4>
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Ką veiki? Vienu sakiniu, kaip pasakytum pažįstamam.</li><li>Ką parduodi dabar ir už kiek?</li><li>Kas pirkosi geriau prieš porą metų nei dabar?</li><li>Ko klientai dabar klausia DI, o ne tavęs?</li><li>Kokioje šalyje ir kokia kalba dirbi?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi rinkos analitikas, dirbantis su ekspertais ir paslaugų specialistais. Pagal mano atsakymus sudaryk lentelę su dviem stulpeliais: „Pigsta“ ir „Auga“.
+Į kiekvieną stulpelį surašyk mano paslaugas ir veiklas. Prie kiekvienos vienu sakiniu paaiškink, kodėl ji ten.
+„Pigsta“ reiškia, kad klientas tą patį jau gali gauti nemokamai arba beveik nemokamai iš DI ar kito įrankio.
+„Auga“ reiškia, kad dėl DI ar rinkos pokyčių šios paslaugos reikia vis daugiau.
+Po lentelės parašyk: 1) kurią paslaugą man reikia keisti pirmiausia, 2) kuri turi daugiausia vietos augti, 3) ko tau trūksta, kad galėtum atsakyti tiksliau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="qb" data-bid="1b" data-title="1B. Ar paslauga tinka rinkai" id="p-2">
+        <h4 class="blabel">1B. Ar paslauga tinka rinkai</h4>
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kokią paslaugą tikrinti? Kas joje yra, kiek kainuoja, koks formatas.</li><li>Kam ji skirta?</li><li>Kokį rezultatą klientas gauna?</li><li>Kiek žmonių ją pirko per paskutinius šešis mėnesius ir kiek prieš metus ar dvejus? Rašyk tik tai, ką žinai.</li><li>Kodėl, tavo nuomone, perka arba nebeperka?</li><li>Ką klientas gali daryti vietoj to, kad ją pirktų?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi paslaugų marketingo patarėjas. Patikrink, ar mano paslauga tinka šiandienos rinkai. Parašyk:
+1) tris ženklus, kad paslauga rinkai tinka, remiantis mano atsakymais,
+2) tris ženklus, kad netinka,
+3) ką klientas jau gali gauti kitur pigiau ar greičiau,
+4) vieną pakeitimą paslaugoje, kuris labiausiai padidintų jos tinkamumą,
+5) ko tau trūksta, kad atsakytum tiksliau.
+Pabaigoje vienu sakiniu pasakyk verdiktą: palikti kaip yra, pakeisti dalį ar keisti iš pagrindų, ir kodėl.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="qb" data-bid="1c" data-title="1C. Kodėl būtent tu" id="p-3">
+        <h4 class="blabel">1C. Kodėl būtent tu</h4>
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kur dirbai ir ką darei savo rankomis? Išvardink viską, net jei atrodo nesusiję.</li><li>Kokių rezultatų pasiekei sau ar klientams? Su skaičiais, jei turi.</li><li>Kokią sudėtingą problemą išsprendei sau?</li><li>Kas tau sekasi lengviau nei kolegoms?</li><li>Kokius DI įrankius naudoji ir kaip gerai?</li><li>Kokios temos tau įdomios, net jei jų dar neparduodi?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi karjeros ir produktų strategas. Surask, į kurias šiandienos rinkos užduotis labiausiai tinka mano patirtis.
+Pateik penkias užduotis. Prie kiekvienos parašyk eilutę „kodėl aš“, paremtą tik mano atsakymais.
+Pabaigoje pasakyk, kurį antrą įgūdį verta pridėti, kad mano pozicija būtų stipresnė, ir kodėl.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Lentelė „Pigsta / Auga“, verdiktas apie paslaugą ir penkios rinkos užduotys, kurioms tinka tavo patirtis.</div>
+      <div class="err"><b>Dažna klaida:</b> Į „Pigsta“ rašyti tik tai, ko bijai. Rašyk tai, ką klientai jau daro be tavęs.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-2">
+      <div class="step-head"><div class="num">02</div><div><h3>Ką klientas gali daryti vietoj to, kad pirktų iš tavęs</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Klientas sako „pagalvosiu“ ir nebegrįžta.</li><li>Tu lygini save su kolegomis, o klientas lygina su nemokamu video ir DI atsakymu.</li></ul>
+      <p class="why">Konkurentas yra bet koks būdas, kuriuo klientas gali išspręsti savo užduotį be tavęs. Kol nematai viso sąrašo, nežinai, su kuo tave lygina.</p>
+      
+      <div class="qb" data-bid="2" data-title="Ką klientas gali daryti vietoj to, kad pirktų iš tavęs" id="p-4">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kokią užduotį klientas nori išspręsti? Jo žodžiais, kaip jis pats pasakytų.</li><li>Kas tavo klientas?</li><li>Ką klientai darė, kol dar nebuvo pas tave?</li><li>Ką iš kolegų laikai konkurentais?</li><li>Ar tavo klientai naudoja DI? Kam?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi rinkos tyrėjas. Sudaryk visų būdų sąrašą, kuriais mano klientas gali išspręsti tą pačią užduotį be manęs.
+Sugrupuok juos: daro pats, naudoja DI, nemokamas turinys, kolega ar agentūra, kursas ar knyga, programa ar įrankis, nedaro nieko.
+Prie kiekvieno būdo parašyk: kodėl klientas jį renkasi ir kur dažniausiai nusivilia.
+Pabaigoje išrink tris vietas, kuriose klientas nusivilia beveik visais būdais. Tai vietos, kur aš galiu būti naudingesnis.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Konkurentų sąrašas pagal grupes ir trys vietos, kur klientas nusivilia visais būdais.</div>
+      <div class="err"><b>Dažna klaida:</b> Į sąrašą įrašyti tik kolegas. DI, nemokamas turinys ir „nedarysiu nieko“ taip pat konkuruoja su tavimi.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-3">
+      <div class="step-head"><div class="num">03</div><div><h3>Ar tavo paslauga laimi prieš kitus būdus</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Žmonės sako „brangu“, nors tavo paslauga duoda daugiau nei pigesnė.</li><li>Nežinai, ką keisti: kainą, turinį ar kaip pristatai.</li></ul>
+      <p class="why">Klientas nesvarsto kainos atskirai. Jis svarsto keturis dalykus: kokį rezultatą gaus, ar tikrai pavyks, kaip greitai ir kiek pastangų jam reikės. Čia pamatysi, kuris iš keturių tavo paslaugoje silpniausias.</p>
+      
+      <div class="qb" data-bid="3" data-title="Ar tavo paslauga laimi prieš kitus būdus" id="p-5">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kurią paslaugą vertiname? Kas joje yra, kiek kainuoja, kiek trunka.</li><li>Kokį rezultatą klientas gauna ir per kiek laiko?</li><li>Ką klientas turi daryti pats?</li><li>Kokie yra tikri patvirtinimai: atsiliepimai, atvejai, tavo patirtis? Rašyk tik tai, kas tikrai buvo.</li><li>Su kuriais 2 ar 3 būdais lyginti? Imk iš 2 žingsnio.</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Elkis kaip mano tipiškas klientas ir kartu kaip nepriklausomas marketingo patarėjas. Įvertink mano paslaugą ir kitus būdus, kuriuos paminėjau.
+Kiekvienam variantui duok keturis balus nuo 1 iki 5:
+Rezultatas: kokį rezultatą klientas gauna.
+Tikimybė: kaip tikėtina, kad pavyks.
+Greitis: kaip greitai matosi rezultatas (5 reiškia labai greitai).
+Lengvumas: kiek mažai pastangų ir kaštų reikia iš kliento (5 reiškia labai lengva).
+Parodyk lentelėje. Sudėk keturis balus ir gauk bendrą balą iš 20. Tai tik apytikslis įvertinimas, tą pasakyk.
+Po lentelės: 1) kuris iš keturių mano paslaugoje silpniausias, 2) trys pakeitimai, kurie pakeltų būtent jį be kainos mažinimo, 3) ko tau trūksta, kad įvertintum teisingiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Lentelė su balais iš 20, vienas silpniausias rodiklis ir trys pakeitimai jam sustiprinti.</div>
+      <div class="err"><b>Dažna klaida:</b> Sau dėti visur po 5. Jei patvirtinimų nėra, rašyk „nėra“ ir tegul DI tai atsižvelgia.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-4">
+      <div class="step-head"><div class="num">04</div><div><h3>Vertės drobė: ko nori klientas ir ką jam duodi</h3><p class="time">Apie 25 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Paslaugoje yra daug dalykų, bet nežinai, kurie klientui tikrai svarbūs.</li><li>Klientas nuolat nori ko nors, ko tavo paslauga nenumato.</li></ul>
+      <p class="why">Vertės drobė yra paprasta schema iš dviejų pusių. Kairėje klientas: ko nori ir kas jam trukdo. Dešinėje tu: ką duodi, kad jam padėtum. Matai, kur sutampa, o kur ne.</p>
+      
+      <div class="qb" data-bid="4" data-title="Vertės drobė: ko nori klientas ir ką jam duodi" id="p-6">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kurią paslaugą nagrinėjam? Jei dar neturi, aprašyk idėją.</li><li>Kas klientas? Apibūdink vieną konkretų žmogų.</li><li>Ko jis nori pasiekti?</li><li>Kas jam trukdo? Ką jau bandė ir kodėl nepavyko?</li><li>Kas jam būtų malonus priedas?</li><li>Kas yra tavo paslaugoje ir kaip ji veikia?</li><li>Kuo ji skiriasi nuo DI ir kitų būdų išspręsti tą užduotį?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi produktų strategas. Sudaryk mano paslaugos vertės drobę iš dviejų pusių.
+Klientas: ko nori pasiekti, kas jam trukdo, kas būtų malonus priedas.
+Mano paslauga: ką daro, kaip padeda pasiekti tikslą, kaip pašalina kliūtis, kaip duoda priedą.
+Parodyk lentelėje, kur kiekvienai kliento kliūčiai priskirta mano paslaugos dalis.
+Po lentelės parašyk: 1) kuri kliūtis neturi atsakymo, 2) kuri paslaugos dalis neatitinka jokio kliento poreikio ir jos galima atsisakyti ar nutylėti, 3) du klausimai man.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Dviejų pusių lentelė, kliūtis be atsakymo ir paslaugos dalis, kurios klientui nereikia.</div>
+      <div class="err"><b>Dažna klaida:</b> Aprašyti visą klientų auditoriją. Imk vieną žmogų. Drobė veikia tik tada, kai klientas konkretus.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-5">
+      <div class="step-head"><div class="num">05</div><div><h3>Skirtumas: kuo tu iš tikrųjų išsiskiri</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Visi savo srityje sako „individualus požiūris“ ir „kokybė“.</li><li>Pats nežinai, kuo skiriesi, nors klientai grįžta.</li></ul>
+      <p class="why">Skirtis galima septyniose vietose: rezultatas, greitis, rizika, patogumas, kam skirta, procesas ir žmogus. Dažniausiai pakanka dviejų stiprių.</p>
+      
+      <div class="qb" data-bid="5" data-title="Skirtumas: kuo tu iš tikrųjų išsiskiri" id="p-7">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kokia paslauga ir kam?</li><li>Kuo jau skiriesi, net jei tai smulkmenos?</li><li>Kokias garantijas gali duoti, o kokių ne?</li><li>Kaip dabar vyksta pirkimas ir apmokėjimas?</li><li>Kur reklamuojiesi: Instagram, Facebook, svetainė, gyvi susitikimai, rekomendacijos?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi pozicionavimo strategas. Peržiūrėk septynias vietas, kuriose galiu skirtis nuo kitų: rezultatas, greitis, rizika (garantijos), patogumas pirkti, siaura auditorija, procesas, žmogus.
+Kiekvienai parašyk ne daugiau kaip du sakinius: ar mano atsakymuose yra pagrindo čia skirtis (taip, ne, galbūt) ir kodėl.
+Išrink dvi stipriausias ir kiekvienai parašyk po vieną sakinį, kaip tą skirtumą pasakyti klientui.
+Nepripažink skirtumo, kuris tėra įprasta visų kolegų savybė.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Septynių vietų įvertinimas ir du skirtumo sakiniai.</div>
+      <div class="err"><b>Dažna klaida:</b> Rašyti tai, ką sako visi: „kokybė“, „dėmesys klientui“. Rašyk tai, ko kolega negalėtų pasakyti apie save.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-6">
+      <div class="step-head"><div class="num">06</div><div><h3>Pasiūlymas vienu sakiniu</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Žmogus paklausia „o ką tu siūlai?“, o tu aiškini penkias minutes.</li><li>Svetainėje parašyta „konsultacijos“, bet niekas nenori konsultacijos. Žmonės nori rezultato.</li></ul>
+      <p class="why">Pasiūlymas yra sakinys, po kurio žmogus supranta, ar tai jam. Formulė paprasta: kam, kokioje situacijoje, ką gaus, per kiek laiko ir kaip tai vyksta.</p>
+      
+      <div class="qb" data-bid="6" data-title="Pasiūlymas vienu sakiniu" id="p-8">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kokią paslaugą siūlai? Gali imti iš 5 žingsnio.</li><li>Kam konkrečiai? Apibūdink vieną žmogų. Gali imti iš 4 žingsnio.</li><li>Po kokios situacijos žmonės nusprendžia pirkti? Išvardink viską, ką prisimeni.</li><li>Koks rezultatas, kurį gali patvirtinti?</li><li>Per kiek laiko jis atsiranda?</li><li>Koks formatas ir kaina?</li><li>Kur šis sakinys bus naudojamas: reklama, svetainė, istorijos, asmeninės žinutės?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų autorius pardavimams, bet nekuri spaudimo. Parašyk 5 mano pasiūlymo sakinio variantus pagal tvarką: kam, kokia situacija, koks rezultatas, per kiek laiko, kaip vyksta.
+Kiekvieną patikrink klausimu: ar tą patį galėtų pasakyti bet kuris mano kolega? Jei taip, perrašyk konkrečiau.
+Nerašyk rezultato, kurio nepatvirtinau.
+Pasirink geriausią ir parašyk tris jo versijas: reklamai (iki 20 žodžių), pirmam svetainės ekranui (2 sakiniai), žinutei pažįstamam žmogui (3 sakiniai, be spaudimo).
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Penki pasiūlymo variantai, vienas išrinktas ir trys jo versijos skirtingoms vietoms.</div>
+      <div class="err"><b>Dažna klaida:</b> Į sakinį sudėti viską, ką moki. Vienas sakinys, viena užduotis, vienas rezultatas.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-7">
+      <div class="step-head"><div class="num">07</div><div><h3>Pozicionavimo drobė: viso pasiūlymo patikra</h3><p class="time">Apie 30 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Atrodo, kad viskas yra, bet nesusideda į vieną aiškią mintį.</li><li>Nežinai, kuri dalis silpniausia ir nuo ko pradėti taisyti.</li></ul>
+      <p class="why">Čia viską sudedi į vieną vietą ir pažiūri, kas laikosi, o kas ne. Pirma tikrini paslaugą, paskui save kaip ekspertą. Antrai daliai užtenka juodraščio, detaliai ją pasidarysi 8 iki 13 žingsniuose.</p>
+      
+      <div class="qb" data-bid="7a" data-title="7A. Paslaugos pozicionavimo drobė" id="p-9">
+        <h4 class="blabel">7A. Paslaugos pozicionavimo drobė</h4>
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kokia paslauga ir kam?</li><li>Kokią užduotį ji sprendžia?</li><li>Ką klientai naudoja vietoj jos?</li><li>Kuo skiriesi? Imk iš 5 žingsnio.</li><li>Kokie yra tikri patvirtinimai: atvejai, atsiliepimai, patirtis?</li><li>Tavo pasiūlymo sakinys iš 6 žingsnio.</li><li>Kur ketini reklamuotis?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi pozicionavimo auditorius. Sudaryk mano paslaugos pozicionavimo lentelę su septyniomis eilutėmis: kam, užduotis, alternatyvos, skirtumas, patvirtinimai, pasiūlymas, kur reklamuojuosi.
+Prie kiekvienos eilutės duok balą nuo 1 iki 5, kaip aiškiai ir konkrečiai tai pasakyta mano atsakymuose, ir vienu sakiniu pagrįsk.
+Sudėk balus ir gauk bendrą balą iš 35. Tai apytikslis įvertinimas.
+Po lentelės: 1) silpniausia eilutė ir ką daryti, 2) ar eilutės tarpusavyje sutampa, 3) du klausimai man.
+Nerašyk jokių patvirtinimų, kurių nepateikiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="qb" data-bid="7b" data-title="7B. Eksperto pozicionavimo drobė" id="p-10">
+        <h4 class="blabel">7B. Eksperto pozicionavimo drobė</h4>
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kuo užsiimi ir kam?</li><li>Kaip atėjai į profesiją? Buvo lūžio taškas?</li><li>Kas tave mokė ar įkvėpė?</li><li>Prieš ką esi savo srityje? Kas tave erzina, kaip dirba kiti?</li><li>Kuo tiki? Kaip, tavo nuomone, turėtų būti?</li><li>Kuo tavo požiūris skiriasi? Koks keisčiausias tavo patirties epizodas?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi pozicionavimo strategas. Pagal mano atsakymus parašyk eksperto pozicijos juodraštį iš keturių dalių:
+1) vieta rinkoje: kam ir kokią užduotį sprendžiu,
+2) pozicija: prieš ką esu ir kuo tikiu,
+3) istorija: trys sakiniai,
+4) įvaizdis: trys žodžiai, kaip skambu ir atrodau.
+Tai juodraštis. Pažymėk tris vietas, kurias reikėtų sustiprinti, ir kuriam iš 8 iki 13 žingsnių jos priklauso.
+Nieko neišgalvok.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Paslaugos lentelė su balu iš 35 ir eksperto juodraštis iš keturių dalių.</div>
+      <div class="err"><b>Dažna klaida:</b> Taisyti viską iš karto. Imk silpniausią eilutę ir pataisyk tik ją.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+<div class="partbar" id="dalis-2"><span>2 dalis</span><h2>Tu kaip ekspertas</h2></div>
+
+    <article class="step" id="zingsnis-8">
+      <div class="step-head"><div class="num">08</div><div><h3>Niša ir subniša: tavo vieta rinkoje</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Sakai „padedu žmonėms“ ir niekas nesupranta, ką tau rašyti.</li><li>Moki daug, bet žmonės prisimena kitą specialistą, nes jo tema aiškesnė.</li></ul>
+      <p class="why">Žmogus tave prisimena tada, kai gali tave įsivaizduoti prie vienos konkrečios užduoties. Čia susiaurinsi savo sritį tiek, kad ji tilptų į vieną sakinį.</p>
+      
+      <div class="qb" data-bid="8" data-title="Niša ir subniša: tavo vieta rinkoje" id="p-11">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kaip dabar vadini savo profesiją?</li><li>Su kokiais klientais dirbti maloniausia ir rezultatai geriausi?</li><li>Kokias užduotis išsprendi geriausiai?</li><li>Ką turi, ko neturi dauguma kolegų: patirtį, antrą profesiją, įgūdį?</li><li>Kur dabar reklamuojiesi?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi pozicionavimo strategas. Pagal mano atsakymus pasiūlyk 5 vis siauresnes pozicijas: nuo plačios srities iki labai konkretaus klientų pogrupio.
+Prie kiekvienos parašyk: kam tiksliai, kokią užduotį sprendžiu, kodėl tai atitinka mano atsakymus, kiek čia maždaug konkurentų ir ką klientas jau gali gauti pigiau.
+Pasirink vieną poziciją, kuri labiausiai atitinka mano atsakymus, ir parašyk ją sakiniu: „Aš padedu [kam], kai [situacija], pasiekti [kas pasikeičia].“
+Patikrink: ar iš šio sakinio galima įsivaizduoti vieną konkretų žmogų? Jei ne, perrašyk konkrečiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Penkios pozicijos, viena išrinkta ir vienas sakinys, iš kurio matyti konkretus klientas.</div>
+      <div class="err"><b>Dažna klaida:</b> Rinktis plačią sritį, nes „nenoriu prarasti klientų“. Siauresnė pozicija nereiškia, kad kitų neaptarnausi.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-9">
+      <div class="step-head"><div class="num">09</div><div><h3>Dvi sritys: tavo profesija ir DI</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Bijai, kad DI padarys tavo darbą pigiau.</li><li>Nenori tapti programuotoju, bet ir likti nuošalyje nenori.</li></ul>
+      <p class="why">Šiuo metu stipriausiai atrodo specialistai, kurie žino savo sritį ir moka ją suderinti su DI. Čia išsirinksi, kaip tą padarysi tu, nekeisdamas profesijos.</p>
+      
+      <div class="qb" data-bid="9" data-title="Dvi sritys: tavo profesija ir DI" id="p-12">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Tavo pagrindinė profesija ir patirtis joje.</li><li>Kaip dabar naudoji DI? Ką jau moki?</li><li>Kurios užduotys tavo darbe suryja daugiausia laiko?</li><li>Ką DI tavo srityje vis dar daro blogai?</li><li>Kiek laiko per artimiausius 3 mėnesius gali skirti mokymuisi?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi karjeros ir produktų strategas. Pasiūlyk 5 būdus, kaip galiu sujungti savo profesiją su DI. Kiekvienas būdas turi būti vienos iš trijų rūšių:
+A) aš savo darbe naudoju DI geriau nei kolegos ir klientas tai mato,
+B) aš sukuriu paruoštą įrankį ar instrukciją savo srities žmonėms,
+C) aš mokau savo srities žmones, kaip naudoti DI savo darbe.
+Prie kiekvieno parašyk: ką konkrečiai darysiu per pirmas 3 savaites, ko tam reikia, ko DI neatims, nes tai priklauso nuo žmogaus.
+Pasirink tą, kuris geriausiai tinka mano laisvam laikui ir patirčiai, ir paaiškink kodėl.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Penki variantai, vienas išrinktas ir konkretūs pirmų trijų savaičių veiksmai.</div>
+      <div class="err"><b>Dažna klaida:</b> Mokytis visko iš karto. Pasirink vieną užduotį savo darbe, kurią DI jau gali palengvinti, ir pradėk nuo jos.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-10">
+      <div class="step-head"><div class="num">10</div><div><h3>Pozicija ir manifestas: prieš ką esi ir kuo tiki</h3><p class="time">Apie 20 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Matai savo srityje patarimų, kurie tau atrodo žalingi, bet tyli.</li><li>Tavo turinys panašus į visų kitų, nes bijai pasakyti savo nuomonę.</li></ul>
+      <p class="why">Aiški nuomonė atrenka tinkamus klientus. Tie, kuriems tavo požiūris tinka, lieka. Kiti išeina, ir tai gerai.</p>
+      
+      <div class="qb" data-bid="10" data-title="Pozicija ir manifestas: prieš ką esi ir kuo tiki" id="p-13">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Ką veiki ir kam?</li><li>Kas tave erzina tame, kaip dirbama tavo srityje?</li><li>Kuriuos populiarius patarimus laikai žalingais ar pasenusiais?</li><li>Kas pasikeitė tavo srityje dėl DI?</li><li>Kuo tiki? Kaip, tavo nuomone, turėtų būti?</li><li>Ką siūlai vietoj to, prieš ką esi?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų redaktorius, kuris padeda ekspertams aiškiai pasakyti savo nuomonę. Pagal mano atsakymus pasiūlyk 3 pozicijas. Kiekviena turi turėti:
+1) patarimą ar įprotį savo srityje, prieš kurį esu (ne prieš konkretų žmogų ar kolegą),
+2) kodėl jis klientui kenkia, remiantis tik mano atsakymais,
+3) ką siūlau vietoj jo,
+4) vieną sakinį, kaip tai pasakyti ramiai, be užgauliojimo.
+Pasirink stipriausią poziciją ir parašyk manifestą: 5 trumpi sakiniai pirmuoju asmeniu, pradedant žodžiais „Aš tikiu, kad“.
+Patikrink: ar kolega galėtų su tuo nesutikti? Jei niekas negalėtų nesutikti, tai ne pozicija. Perrašyk drąsiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Trys pozicijos, viena išrinkta ir manifestas iš penkių sakinių.</div>
+      <div class="err"><b>Dažna klaida:</b> Pulti žmones. Kritikuok patarimą ar įprotį, o ne asmenį.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-11">
+      <div class="step-head"><div class="num">11</div><div><h3>Tavo kelias: kodėl tu</h3><p class="time">Apie 25 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Skyrius „Apie mane“ skamba kaip gyvenimo aprašymas.</li><li>Nežinai, kuo pasidalinti, kad nebūtų nei pasigyrimas, nei nuobodu.</li></ul>
+      <p class="why">Klientas nori suprasti, kodėl pasitikėti būtent tavimi. Tam užtenka vienos tikros situacijos: kas nesisekė, ką supratai ir ką darai dabar.</p>
+      
+      <div class="qb" data-bid="11" data-title="Tavo kelias: kodėl tu" id="p-14">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Ką darei anksčiau?</li><li>Kas nesisekė? Kada kilo problema?</li><li>Ką bandei ir neveikė?</li><li>Kada supratai, kas veikia? Kas tada įvyko?</li><li>Koks rezultatas dabar? Tik tikri faktai.</li><li>Kam dabar padedi eiti tuo pačiu keliu?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų redaktorius. Pagal mano atsakymus parašyk mano istoriją dviem ilgiais:
+1) 3 sakiniai,
+2) apie 120 žodžių.
+Tvarka: kokia buvo situacija, kas nesisekė, ką supratau, ką darau dabar, kam tai padeda.
+Rašyk pirmuoju asmeniu. Nieko nepridėk, ko aš nesakiau: jokių įvykių, skaičių ar jausmų, kurių nepaminėjau.
+Be pasididžiavimo ir be dramatizavimo. Pabaigoje parodyk, kurios vietos per silpnos ir kokią detalę iš manęs dar reikėtų.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Istorija trimis sakiniais ir 120 žodžių versija. Sąrašas detalių, kurių dar trūksta.</div>
+      <div class="err"><b>Dažna klaida:</b> Rašyti, kad „visada svajojai padėti žmonėms“. Rašyk konkretų įvykį.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-12">
+      <div class="step-head"><div class="num">12</div><div><h3>Vertė ir įvaizdis: kaip skamba ir atrodo tavo turinys</h3><p class="time">Apie 25 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Tavo turinys vieną savaitę ramus, kitą garsus, trečią visai kitoks.</li><li>Nežinai, kokių spalvų, kadrų ir tono laikytis.</li></ul>
+      <p class="why">Klientas tave atpažįsta iš pastovumo. Pasirink dvi vertybes, kurias gali parodyti savo pavyzdžiu, tris žodžius savo balsui ir paprastas vizualines taisykles.</p>
+      
+      <div class="qb" data-bid="12" data-title="Vertė ir įvaizdis: kaip skamba ir atrodo tavo turinys" id="p-15">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Kas tau svarbiausia darbe ir gyvenime? Pasirink dvi: ramybė, laisvė, pasiekimai, tvarka, šiluma, kita.</li><li>Ką iš to gali parodyti savo pavyzdžiu? Tik tai, kas tikrai yra tavo gyvenime.</li><li>Kokių specialistų turinį žiūri su malonumu ir kodėl?</li><li>Kokį turinį daryti lengva, o kokį sunku?</li><li>Kas tavo klientams svarbiausia?</li><li>Kaip dabar atrodo tavo profilis: spalvos, kadrai, šriftai?</li><li>Tavo sritis labiau pasakojimo ar vaizdo?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi turinio ir prekės ženklo patarėjas. Pagal mano atsakymus pasiūlyk:
+1) dvi vertybes, kurias turi rodyti mano turinys. Prie kiekvienos parašyk po vieną pavyzdį, kaip tai matosi veiksmu, o ne žodžiais,
+2) tris žodžius, kaip turi skambėti mano tekstai, ir tris žodžius, kokių vengti,
+3) vizualinę kryptį: spalvų kryptis, kadrų tipai, šriftų tipai. Nenurodyk konkrečių prekės ženklų,
+4) penkis pavyzdinius sakinius mano balsu.
+Pabaigoje parašyk, kas mano dabartiniame profilyje neatitinka šio įvaizdžio.
+Nieko neišgalvok.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Dvi vertybės, balso žodžiai, vizualinė kryptis ir penki sakiniai tavo balsu.</div>
+      <div class="err"><b>Dažna klaida:</b> Rinktis vertybes, kurių tavo gyvenime nėra. Klientai tai pastebi greitai.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-13">
+      <div class="step-head"><div class="num">13</div><div><h3>Piramidė ir metodas: tavo darbo būdas žingsniais</h3><p class="time">Apie 25 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Dirbi sistemingai, bet klientui paaiškini chaotiškai.</li><li>Kolegos daro panašiai, o tu nežinai, kaip tai parodyti kaip savo.</li></ul>
+      <p class="why">Penki sluoksniai, nuo apačios į viršų: patirtis, žinios, pozicija, įvaizdis, metodas. Viršuje yra tai, ką mato klientas, apačioje tai, kas leidžia tau tai sakyti.</p>
+      
+      <div class="qb" data-bid="13" data-title="Piramidė ir metodas: tavo darbo būdas žingsniais" id="p-16">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Tavo patirtis ir pagrindiniai rezultatai, kuriuos gali patvirtinti.</li><li>Ką žinai ir moki? Kaip tai taikai?</li><li>Už ką stoji? Gali imti iš 10 žingsnio.</li><li>Kaip tave mato klientai ir kaip nori, kad matytų?</li><li>Kaip atrodai turinyje? Gali imti iš 12 žingsnio.</li><li>Kaip dirbi su klientu žingsniais? Papasakok taip, kaip iš tikrųjų vyksta.</li><li>Ką darai kitaip nei kolegos?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi metodikos redaktorius. Sudėk mano atsakymus į penkis sluoksnius: patirtis ir patvirtinti rezultatai, žinios, pozicija, įvaizdis, metodas. Parašyk po 1 iki 2 sakinius kiekvienam.
+Tada aprašyk mano metodą: paprastas, aprašomas pavadinimas (neišgalvok akronimų), 3 iki 5 žingsnių, o prie kiekvieno: ką daro klientas, ką darau aš ir ką klientas gauna.
+Žingsniai turi sutapti su tuo, kaip iš tikrųjų dirbu pagal mano atsakymus. Nieko nepridėk.
+Pabaigoje pažymėk silpniausią sluoksnį ir ką reikia papildyti.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Penki sluoksniai ir metodas iš 3 iki 5 žingsnių su paprastu pavadinimu.</div>
+      <div class="err"><b>Dažna klaida:</b> Išgalvoti gražų pavadinimą. Paprastas aprašomasis pavadinimas, pavyzdžiui, kas daroma ir kam, veikia geriau.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-14">
+      <div class="step-head"><div class="num">14</div><div><h3>Asmens prekės ženklo drobė: viskas viename lape</h3><p class="time">Apie 25 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Turi daug užrašų ir nebeaišku, kas iš jų svarbiausia.</li><li>Kiekvienoje vietoje apie save sakai šiek tiek kitaip.</li></ul>
+      <p class="why">Drobė yra vienas lapas su devyniais laukeliais. Žiūri, ar jie kalba apie tą patį žmogų. Jei kuris nesutampa, matai tai iš karto.</p>
+      
+      <div class="qb" data-bid="14" data-title="Asmens prekės ženklo drobė: viskas viename lape" id="p-17">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Tavo istorija 3 iki 5 sakinių. Imk iš 11 žingsnio.</li><li>Kas pasikeitė tavo srityje?</li><li>Prieš ką esi ir kuo tiki? Imk iš 10 žingsnio.</li><li>Dvi sritys, kurias jungi. Imk iš 9 žingsnio.</li><li>Tavo metodas. Imk iš 13 žingsnio.</li><li>Kaip tave mato ir kaip atrodai? Imk iš 12 žingsnio.</li><li>Tavo pasiūlymas. Imk iš 6 žingsnio.</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi pozicionavimo redaktorius. Sudėk mano atsakymus į vieną lapą su devyniais laukeliais: kam padedu, užduotis, kas pasikeitė rinkoje, pozicija, dvi sritys, metodas, istorija, įvaizdis, pasiūlymas.
+Kiekvieną laukelį užpildyk vienu ar dviem sakiniais.
+Po lapo pažymėk dvi vietas, kur laukeliai tarpusavyje nesutampa, ir pasiūlyk, kaip tai ištaisyti.
+Pabaigoje parašyk 40 žodžių pastraipą, kaip tai skambėtų, jei pasakočiau gyvai pažįstamam žmogui.
+Nieko neišgalvok.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Lapas su devyniais laukeliais, dvi vietos, kurios nesutampa, ir 40 žodžių pastraipa.</div>
+      <div class="err"><b>Dažna klaida:</b> Rašyti ilgas pastraipas. Vienas ar du sakiniai laukelyje. Jei netelpa, mintis dar neaiški.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+
+    <article class="step" id="zingsnis-15">
+      <div class="step-head"><div class="num">15</div><div><h3>Suvestinė: sakinys, profilis ir „Apie mane“</h3><p class="time">Apie 25 min</p></div></div>
+      <p class="pains-label">Gal pažįsti:</p>
+      <ul class="pains"><li>Žinai, ką nori pasakyti, bet profilyje vis tiek parašyta tai, kas buvo prieš metus.</li><li>Kiekvienoje vietoje apie save sakai kitaip.</li></ul>
+      <p class="why">Iš ankstesnių žingsnių atsakymų čia gausi tris tekstus, kuriuos naudosi kasdien: sakinį apie save, profilio aprašą ir skyrių „Apie mane“.</p>
+      
+      <div class="qb" data-bid="15" data-title="Suvestinė: sakinys, profilis ir „Apie mane“" id="p-18">
+        
+        <p class="label">Atsakyk į klausimus. Gali rašyti arba pasakyti balsu telefone ir nukopijuoti tekstą.</p>
+        <ol class="qs"><li>Įklijuok čia trumpus 8 iki 14 žingsnių rezultatus: vietą rinkoje, dvi sritis, poziciją, istoriją, įvaizdį, metodą ir pasiūlymą.</li><li>Kur rašysi tekstus: Instagram, Facebook, LinkedIn, svetainė?</li><li>Koks vienas veiksmas, kurio nori iš žmogaus: parašyti, užsiregistruoti ar atsisiųsti?</li></ol>
+        <textarea class="ans" rows="6" placeholder="Rašyk atsakymus čia. Jie išsisaugo tik tavo naršyklėje."></textarea>
+        <div class="btnrow"><button class="btn copy" type="button">Kopijuoti promptą su mano atsakymais</button></div>
+        <p class="hint">Atidaryk naują pokalbį su Claude arba Gemini ir įklijuok.</p>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų redaktorius. Iš mano atsakymų paruošk tris tekstus. Kiekvieną pateik dviem variantais.
+1) Vienas sakinys apie mane: kam padedu, kokią užduotį sprendžiu ir kuo mano požiūris skiriasi.
+2) Profilio aprašas iš trijų eilučių (iki 150 ženklų kiekviena): kas aš ir kam, kuo skiriuosi, ką daryti toliau.
+3) Skyrius „Apie mane“ (100 iki 130 žodžių): istorija, požiūris, kam padedu, vienas aiškus kvietimas.
+Tada pasiūlyk 3 temas, apie kurias rašyti artimiausią mėnesį, kad mano pozicija būtų aiški iš turinio.
+Naudok tik tai, ką pasakiau. Jei kažko trūksta, tai pažymėk skliaustuose.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+      </div>
+      <div class="out"><b>Kas turi gautis:</b> Sakinys apie save, profilio aprašas, „Apie mane“ tekstas ir trys temos turiniui.</div>
+      <div class="err"><b>Dažna klaida:</b> Visus tris tekstus iš karto skelbti. Pirma perskaityk garsiai. Jei tau nepatogu taip kalbėti, perrašyk.</div>
+      <p class="back"><a href="#zemelapis">Į žemėlapį</a> · <a href="#promptai">Visų promptų sąrašas</a></p>
+    </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Ką turėsi pabaigoje</h2>
+    <div class="note">
+      <ul>
+        <li>Žinosi, kurios tavo paslaugos pigsta, o kurios stiprėja.</li>
+        <li>Matysi, su kuo klientas tave iš tikrųjų lygina.</li>
+        <li>Turėsi vieną aiškią vietą rinkoje ir sakinį, kuris ją paaiškina.</li>
+        <li>Turėsi nuomonę, istoriją ir pasiūlymą, kuriuos gali naudoti svetainėje, profilyje ir žinutėse.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="promptai">
+    <h2>Visų promptų sąrašas</h2>
+    <p>Visi 18 promptai vienoje vietoje. Naudok, kai jau perėjai sąsiuvinį ir tau reikia tik prompto. Čia kopijuojamas pats promptas be atsakymų. Atsakymus įklijuok po juo.</p>
+    <div class="plist">
+      <article class="pitem" id="prompt-1">
+        <div class="ph"><span class="pnum">01</span><div><h3>Kas pigsta ir kas auga</h3><p class="pst">Žingsnis 1. <a href="#p-1">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi rinkos analitikas, dirbantis su ekspertais ir paslaugų specialistais. Pagal mano atsakymus sudaryk lentelę su dviem stulpeliais: „Pigsta“ ir „Auga“.
+Į kiekvieną stulpelį surašyk mano paslaugas ir veiklas. Prie kiekvienos vienu sakiniu paaiškink, kodėl ji ten.
+„Pigsta“ reiškia, kad klientas tą patį jau gali gauti nemokamai arba beveik nemokamai iš DI ar kito įrankio.
+„Auga“ reiškia, kad dėl DI ar rinkos pokyčių šios paslaugos reikia vis daugiau.
+Po lentelės parašyk: 1) kurią paslaugą man reikia keisti pirmiausia, 2) kuri turi daugiausia vietos augti, 3) ko tau trūksta, kad galėtum atsakyti tiksliau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-2">
+        <div class="ph"><span class="pnum">02</span><div><h3>Ar paslauga tinka rinkai</h3><p class="pst">Žingsnis 1. <a href="#p-2">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi paslaugų marketingo patarėjas. Patikrink, ar mano paslauga tinka šiandienos rinkai. Parašyk:
+1) tris ženklus, kad paslauga rinkai tinka, remiantis mano atsakymais,
+2) tris ženklus, kad netinka,
+3) ką klientas jau gali gauti kitur pigiau ar greičiau,
+4) vieną pakeitimą paslaugoje, kuris labiausiai padidintų jos tinkamumą,
+5) ko tau trūksta, kad atsakytum tiksliau.
+Pabaigoje vienu sakiniu pasakyk verdiktą: palikti kaip yra, pakeisti dalį ar keisti iš pagrindų, ir kodėl.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-3">
+        <div class="ph"><span class="pnum">03</span><div><h3>Kodėl būtent tu</h3><p class="pst">Žingsnis 1. <a href="#p-3">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi karjeros ir produktų strategas. Surask, į kurias šiandienos rinkos užduotis labiausiai tinka mano patirtis.
+Pateik penkias užduotis. Prie kiekvienos parašyk eilutę „kodėl aš“, paremtą tik mano atsakymais.
+Pabaigoje pasakyk, kurį antrą įgūdį verta pridėti, kad mano pozicija būtų stipresnė, ir kodėl.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-4">
+        <div class="ph"><span class="pnum">04</span><div><h3>Ką klientas gali daryti vietoj to, kad pirktų iš tavęs</h3><p class="pst">Žingsnis 2. <a href="#p-4">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi rinkos tyrėjas. Sudaryk visų būdų sąrašą, kuriais mano klientas gali išspręsti tą pačią užduotį be manęs.
+Sugrupuok juos: daro pats, naudoja DI, nemokamas turinys, kolega ar agentūra, kursas ar knyga, programa ar įrankis, nedaro nieko.
+Prie kiekvieno būdo parašyk: kodėl klientas jį renkasi ir kur dažniausiai nusivilia.
+Pabaigoje išrink tris vietas, kuriose klientas nusivilia beveik visais būdais. Tai vietos, kur aš galiu būti naudingesnis.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-5">
+        <div class="ph"><span class="pnum">05</span><div><h3>Vertės balas</h3><p class="pst">Žingsnis 3. <a href="#p-5">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Elkis kaip mano tipiškas klientas ir kartu kaip nepriklausomas marketingo patarėjas. Įvertink mano paslaugą ir kitus būdus, kuriuos paminėjau.
+Kiekvienam variantui duok keturis balus nuo 1 iki 5:
+Rezultatas: kokį rezultatą klientas gauna.
+Tikimybė: kaip tikėtina, kad pavyks.
+Greitis: kaip greitai matosi rezultatas (5 reiškia labai greitai).
+Lengvumas: kiek mažai pastangų ir kaštų reikia iš kliento (5 reiškia labai lengva).
+Parodyk lentelėje. Sudėk keturis balus ir gauk bendrą balą iš 20. Tai tik apytikslis įvertinimas, tą pasakyk.
+Po lentelės: 1) kuris iš keturių mano paslaugoje silpniausias, 2) trys pakeitimai, kurie pakeltų būtent jį be kainos mažinimo, 3) ko tau trūksta, kad įvertintum teisingiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-6">
+        <div class="ph"><span class="pnum">06</span><div><h3>Vertės drobė: ko nori klientas ir ką jam duodi</h3><p class="pst">Žingsnis 4. <a href="#p-6">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi produktų strategas. Sudaryk mano paslaugos vertės drobę iš dviejų pusių.
+Klientas: ko nori pasiekti, kas jam trukdo, kas būtų malonus priedas.
+Mano paslauga: ką daro, kaip padeda pasiekti tikslą, kaip pašalina kliūtis, kaip duoda priedą.
+Parodyk lentelėje, kur kiekvienai kliento kliūčiai priskirta mano paslaugos dalis.
+Po lentelės parašyk: 1) kuri kliūtis neturi atsakymo, 2) kuri paslaugos dalis neatitinka jokio kliento poreikio ir jos galima atsisakyti ar nutylėti, 3) du klausimai man.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-7">
+        <div class="ph"><span class="pnum">07</span><div><h3>Skirtumas: kuo tu iš tikrųjų išsiskiri</h3><p class="pst">Žingsnis 5. <a href="#p-7">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi pozicionavimo strategas. Peržiūrėk septynias vietas, kuriose galiu skirtis nuo kitų: rezultatas, greitis, rizika (garantijos), patogumas pirkti, siaura auditorija, procesas, žmogus.
+Kiekvienai parašyk ne daugiau kaip du sakinius: ar mano atsakymuose yra pagrindo čia skirtis (taip, ne, galbūt) ir kodėl.
+Išrink dvi stipriausias ir kiekvienai parašyk po vieną sakinį, kaip tą skirtumą pasakyti klientui.
+Nepripažink skirtumo, kuris tėra įprasta visų kolegų savybė.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-8">
+        <div class="ph"><span class="pnum">08</span><div><h3>Pasiūlymas vienu sakiniu</h3><p class="pst">Žingsnis 6. <a href="#p-8">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų autorius pardavimams, bet nekuri spaudimo. Parašyk 5 mano pasiūlymo sakinio variantus pagal tvarką: kam, kokia situacija, koks rezultatas, per kiek laiko, kaip vyksta.
+Kiekvieną patikrink klausimu: ar tą patį galėtų pasakyti bet kuris mano kolega? Jei taip, perrašyk konkrečiau.
+Nerašyk rezultato, kurio nepatvirtinau.
+Pasirink geriausią ir parašyk tris jo versijas: reklamai (iki 20 žodžių), pirmam svetainės ekranui (2 sakiniai), žinutei pažįstamam žmogui (3 sakiniai, be spaudimo).
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-9">
+        <div class="ph"><span class="pnum">09</span><div><h3>Paslaugos pozicionavimo drobė</h3><p class="pst">Žingsnis 7. <a href="#p-9">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi pozicionavimo auditorius. Sudaryk mano paslaugos pozicionavimo lentelę su septyniomis eilutėmis: kam, užduotis, alternatyvos, skirtumas, patvirtinimai, pasiūlymas, kur reklamuojuosi.
+Prie kiekvienos eilutės duok balą nuo 1 iki 5, kaip aiškiai ir konkrečiai tai pasakyta mano atsakymuose, ir vienu sakiniu pagrįsk.
+Sudėk balus ir gauk bendrą balą iš 35. Tai apytikslis įvertinimas.
+Po lentelės: 1) silpniausia eilutė ir ką daryti, 2) ar eilutės tarpusavyje sutampa, 3) du klausimai man.
+Nerašyk jokių patvirtinimų, kurių nepateikiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-10">
+        <div class="ph"><span class="pnum">10</span><div><h3>Eksperto pozicionavimo drobė</h3><p class="pst">Žingsnis 7. <a href="#p-10">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi pozicionavimo strategas. Pagal mano atsakymus parašyk eksperto pozicijos juodraštį iš keturių dalių:
+1) vieta rinkoje: kam ir kokią užduotį sprendžiu,
+2) pozicija: prieš ką esu ir kuo tikiu,
+3) istorija: trys sakiniai,
+4) įvaizdis: trys žodžiai, kaip skambu ir atrodau.
+Tai juodraštis. Pažymėk tris vietas, kurias reikėtų sustiprinti, ir kuriam iš 8 iki 13 žingsnių jos priklauso.
+Nieko neišgalvok.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-11">
+        <div class="ph"><span class="pnum">11</span><div><h3>Niša ir subniša</h3><p class="pst">Žingsnis 8. <a href="#p-11">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi pozicionavimo strategas. Pagal mano atsakymus pasiūlyk 5 vis siauresnes pozicijas: nuo plačios srities iki labai konkretaus klientų pogrupio.
+Prie kiekvienos parašyk: kam tiksliai, kokią užduotį sprendžiu, kodėl tai atitinka mano atsakymus, kiek čia maždaug konkurentų ir ką klientas jau gali gauti pigiau.
+Pasirink vieną poziciją, kuri labiausiai atitinka mano atsakymus, ir parašyk ją sakiniu: „Aš padedu [kam], kai [situacija], pasiekti [kas pasikeičia].“
+Patikrink: ar iš šio sakinio galima įsivaizduoti vieną konkretų žmogų? Jei ne, perrašyk konkrečiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-12">
+        <div class="ph"><span class="pnum">12</span><div><h3>Dvi sritys</h3><p class="pst">Žingsnis 9. <a href="#p-12">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Jei gali naršyti internete, įjunk paiešką. Patikrink, kaip šiandien atrodo ši sritis Lietuvoje ir užsienyje, ir nurodyk šaltinius. Jei paieškos nėra, pasakyk, kad remiesi tik mano atsakymais.
+
+Tu esi karjeros ir produktų strategas. Pasiūlyk 5 būdus, kaip galiu sujungti savo profesiją su DI. Kiekvienas būdas turi būti vienos iš trijų rūšių:
+A) aš savo darbe naudoju DI geriau nei kolegos ir klientas tai mato,
+B) aš sukuriu paruoštą įrankį ar instrukciją savo srities žmonėms,
+C) aš mokau savo srities žmones, kaip naudoti DI savo darbe.
+Prie kiekvieno parašyk: ką konkrečiai darysiu per pirmas 3 savaites, ko tam reikia, ko DI neatims, nes tai priklauso nuo žmogaus.
+Pasirink tą, kuris geriausiai tinka mano laisvam laikui ir patirčiai, ir paaiškink kodėl.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-13">
+        <div class="ph"><span class="pnum">13</span><div><h3>Pozicija ir manifestas</h3><p class="pst">Žingsnis 10. <a href="#p-13">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų redaktorius, kuris padeda ekspertams aiškiai pasakyti savo nuomonę. Pagal mano atsakymus pasiūlyk 3 pozicijas. Kiekviena turi turėti:
+1) patarimą ar įprotį savo srityje, prieš kurį esu (ne prieš konkretų žmogų ar kolegą),
+2) kodėl jis klientui kenkia, remiantis tik mano atsakymais,
+3) ką siūlau vietoj jo,
+4) vieną sakinį, kaip tai pasakyti ramiai, be užgauliojimo.
+Pasirink stipriausią poziciją ir parašyk manifestą: 5 trumpi sakiniai pirmuoju asmeniu, pradedant žodžiais „Aš tikiu, kad“.
+Patikrink: ar kolega galėtų su tuo nesutikti? Jei niekas negalėtų nesutikti, tai ne pozicija. Perrašyk drąsiau.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-14">
+        <div class="ph"><span class="pnum">14</span><div><h3>Tavo kelias</h3><p class="pst">Žingsnis 11. <a href="#p-14">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų redaktorius. Pagal mano atsakymus parašyk mano istoriją dviem ilgiais:
+1) 3 sakiniai,
+2) apie 120 žodžių.
+Tvarka: kokia buvo situacija, kas nesisekė, ką supratau, ką darau dabar, kam tai padeda.
+Rašyk pirmuoju asmeniu. Nieko nepridėk, ko aš nesakiau: jokių įvykių, skaičių ar jausmų, kurių nepaminėjau.
+Be pasididžiavimo ir be dramatizavimo. Pabaigoje parodyk, kurios vietos per silpnos ir kokią detalę iš manęs dar reikėtų.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-15">
+        <div class="ph"><span class="pnum">15</span><div><h3>Vertė ir įvaizdis: kaip skamba ir atrodo tavo turinys</h3><p class="pst">Žingsnis 12. <a href="#p-15">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi turinio ir prekės ženklo patarėjas. Pagal mano atsakymus pasiūlyk:
+1) dvi vertybes, kurias turi rodyti mano turinys. Prie kiekvienos parašyk po vieną pavyzdį, kaip tai matosi veiksmu, o ne žodžiais,
+2) tris žodžius, kaip turi skambėti mano tekstai, ir tris žodžius, kokių vengti,
+3) vizualinę kryptį: spalvų kryptis, kadrų tipai, šriftų tipai. Nenurodyk konkrečių prekės ženklų,
+4) penkis pavyzdinius sakinius mano balsu.
+Pabaigoje parašyk, kas mano dabartiniame profilyje neatitinka šio įvaizdžio.
+Nieko neišgalvok.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-16">
+        <div class="ph"><span class="pnum">16</span><div><h3>Piramidė ir metodas: tavo darbo būdas žingsniais</h3><p class="pst">Žingsnis 13. <a href="#p-16">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi metodikos redaktorius. Sudėk mano atsakymus į penkis sluoksnius: patirtis ir patvirtinti rezultatai, žinios, pozicija, įvaizdis, metodas. Parašyk po 1 iki 2 sakinius kiekvienam.
+Tada aprašyk mano metodą: paprastas, aprašomas pavadinimas (neišgalvok akronimų), 3 iki 5 žingsnių, o prie kiekvieno: ką daro klientas, ką darau aš ir ką klientas gauna.
+Žingsniai turi sutapti su tuo, kaip iš tikrųjų dirbu pagal mano atsakymus. Nieko nepridėk.
+Pabaigoje pažymėk silpniausią sluoksnį ir ką reikia papildyti.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-17">
+        <div class="ph"><span class="pnum">17</span><div><h3>Asmens prekės ženklo drobė: viskas viename lape</h3><p class="pst">Žingsnis 14. <a href="#p-17">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi pozicionavimo redaktorius. Sudėk mano atsakymus į vieną lapą su devyniais laukeliais: kam padedu, užduotis, kas pasikeitė rinkoje, pozicija, dvi sritys, metodas, istorija, įvaizdis, pasiūlymas.
+Kiekvieną laukelį užpildyk vienu ar dviem sakiniais.
+Po lapo pažymėk dvi vietas, kur laukeliai tarpusavyje nesutampa, ir pasiūlyk, kaip tai ištaisyti.
+Pabaigoje parašyk 40 žodžių pastraipą, kaip tai skambėtų, jei pasakočiau gyvai pažįstamam žmogui.
+Nieko neišgalvok.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+      <article class="pitem" id="prompt-18">
+        <div class="ph"><span class="pnum">18</span><div><h3>Galutinė suvestinė</h3><p class="pst">Žingsnis 15. <a href="#p-18">Eiti į klausimus</a></p></div></div>
+        <details class="pr"><summary>Parodyti promptą</summary><pre class="ptxt">Tu esi tekstų redaktorius. Iš mano atsakymų paruošk tris tekstus. Kiekvieną pateik dviem variantais.
+1) Vienas sakinys apie mane: kam padedu, kokią užduotį sprendžiu ir kuo mano požiūris skiriasi.
+2) Profilio aprašas iš trijų eilučių (iki 150 ženklų kiekviena): kas aš ir kam, kuo skiriuosi, ką daryti toliau.
+3) Skyrius „Apie mane“ (100 iki 130 žodžių): istorija, požiūris, kam padedu, vienas aiškus kvietimas.
+Tada pasiūlyk 3 temas, apie kurias rašyti artimiausią mėnesį, kad mano pozicija būtų aiški iš turinio.
+Naudok tik tai, ką pasakiau. Jei kažko trūksta, tai pažymėk skliaustuose.
+
+Taisyklės atsakymui:
+1. Rašyk lietuviškai, kasdiene šnekamąja kalba. Trumpi sakiniai.
+2. Nieko neišgalvok. Naudok tik mano atsakymus. Jei ko nors trūksta, parašyk „trūksta“ ir paklausk manęs.
+3. Venk šablonų ir svetimžodžių: „unikalus“, „transformacija“, „potencialo atskleidimas“, „šiuolaikiniame pasaulyje“, „holistinis“. Nenaudok palyginimų ir brūkšnelių sakinio viduryje.
+4. Nežadėk rezultatų, kurių aš neminėjau. Neįrašyk jokių skaičių, kurių nepateikiau aš.
+5. Pabaigoje užduok man du klausimus, kurie padėtų patikslinti atsakymą.</pre></details>
+        <button class="btn copy-only" type="button">Kopijuoti promptą</button>
+      </article>
+    </div>
+    <p class="back"><a href="#zemelapis">Į žemėlapį</a></p>
+  </section>
+
+  <section class="sec" id="atsakymai">
+    <h2>Mano atsakymai</h2>
+    <p>Viskas, ką įrašei, saugoma tik šiame įrenginyje ir šioje naršyklėje. Jei užsidarysi puslapį, atsakymai liks. Jei norėsi išsaugoti ar perkelti, atsisiųsk juos vienu failu.</p>
+    <div class="tools">
+      <button class="btn" id="dl" type="button">Atsisiųsti visus mano atsakymus (.txt)</button>
+      <button class="btn alt" id="pr" type="button">Spausdinti arba išsaugoti PDF</button>
+      <button class="btn ghost" id="clr" type="button">Išvalyti atsakymus</button>
+    </div>
+    <p class="fine" id="tmsg" role="status"></p>
+  </section>
+
+  <section class="cta">
+    <div class="eyebrow">Pagalba</div>
+    <h2>Užstrigai ties kuriuo nors žingsniu?</h2>
+    <p>Parašyk man Telegram žodį <span class="kw">POZICIJA</span> ir pasakyk, kuriame žingsnyje sustojai. Pažiūrėsiu, ką reikėtų patikslinti.</p>
+    <a class="btn block" href="https://t.me/ErikaKarta" target="_blank" rel="noopener">Rašyti Erikai Telegram</a>
+  </section>
+
+  <p class="sign">Erika Karta</p>
+</div>
+<script>
+(function(){
+  var KEY='pozicionavimas2027:';
+  function flash(btn){
+    var t=btn.getAttribute('data-t')||btn.textContent;btn.setAttribute('data-t',t);
+    btn.textContent='Nukopijuota. Įklijuok į Claude arba Gemini';btn.classList.add('done');
+    setTimeout(function(){btn.textContent=t;btn.classList.remove('done');},2600);
+  }
+  function fallback(txt,btn){
+    var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');flash(btn);}catch(e){}
+    document.body.removeChild(ta);
+  }
+  function copyText(txt,btn){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(function(){flash(btn)},function(){fallback(txt,btn)});
+    } else fallback(txt,btn);
+  }
+  var blocks=document.querySelectorAll('.qb');
+  blocks.forEach(function(b){
+    var id=b.getAttribute('data-bid');
+    var ans=b.querySelector('.ans');
+    try{var saved=localStorage.getItem(KEY+id);if(saved)ans.value=saved;}catch(e){}
+    ans.addEventListener('input',function(){try{localStorage.setItem(KEY+id,ans.value)}catch(e){}});
+    b.querySelector('.copy').addEventListener('click',function(){
+      var p=b.querySelector('.ptxt').textContent;
+      var a=ans.value.trim()||'[čia įrašyk savo atsakymus]';
+      copyText(p+'\n\nMano atsakymai:\n'+a,this);
+    });
+  });
+  document.querySelectorAll('.copy-only').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      copyText(btn.closest('.pitem').querySelector('.ptxt').textContent,btn);
+    });
+  });
+  function msg(t){document.getElementById('tmsg').textContent=t;}
+  document.getElementById('dl').addEventListener('click',function(){
+    var out='POZICIONAVIMAS 2027. MANO ATSAKYMAI\nErika Karta\n\n',n=0;
+    blocks.forEach(function(b){
+      var v=b.querySelector('.ans').value.trim();
+      if(v){n++;out+='=== '+b.getAttribute('data-bid')+'. '+b.getAttribute('data-title')+' ===\n'+v+'\n\n';}
+    });
+    if(!n){msg('Kol kas neįrašei nė vieno atsakymo.');return;}
+    var blob=new Blob([out],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Pozicionavimas_2027_mano_atsakymai.txt';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    msg('Failas atsisiųstas: '+n+' dalių.');
+  });
+  document.getElementById('pr').addEventListener('click',function(){
+    document.querySelectorAll('details.pr').forEach(function(d){d.open=false});window.print();
+  });
+  document.getElementById('clr').addEventListener('click',function(){
+    if(!confirm('Išvalyti visus atsakymus šiame įrenginyje? To atšaukti nebus galima.'))return;
+    blocks.forEach(function(b){b.querySelector('.ans').value='';try{localStorage.removeItem(KEY+b.getAttribute('data-bid'))}catch(e){}});
+    msg('Atsakymai išvalyti.');
+  });
+})();
+</script>
+</body>
+</html>
