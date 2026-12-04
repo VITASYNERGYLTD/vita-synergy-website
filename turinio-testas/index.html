@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodėl turinys neatveda klientų? Testas | Erika Karta</title>
+<meta name="description" content="10 klausimų testas ekspertams ir paslaugų specialistams. Atsakymai susideda į asmeninį rezultatą: kur stringa turinys ir pardavimai.">
+<link rel="icon" href="https://www.vita-synergy.com/favicon.svg" type="image/svg+xml">
+<meta name="author" content="Erika Karta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f4ee; --card:#ffffff; --ink:#1f2a27; --muted:#66706c; --line:#e6dfd4;
+  --green:#1f4d45; --green-2:#2b6a5f; --accent:#c4793f; --accent-soft:#f6e6d6; --warn:#a2452b; --warn-soft:#f9e4dd;
+  --ok:#2f7a5b; --ok-soft:#e1f1ea; --mid:#b98a2c; --mid-soft:#f7edd2;
+  --radius:18px; --shadow:0 10px 30px rgba(31,42,39,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--muted);padding:6px 0 18px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.view{display:none}
+.view.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,7.4vw,42px);margin-bottom:14px}
+.hero .lead{font-size:18px;color:#34413d;margin-bottom:26px}
+.pains{display:grid;gap:12px;margin:0 0 26px}
+@media(min-width:620px){.pains{grid-template-columns:1fr 1fr}}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 18px;box-shadow:var(--shadow)}
+.pain b{display:block;font-family:"Fraunces",Georgia,serif;color:var(--accent);font-size:15px;margin-bottom:6px}
+.pain span{font-size:16px}
+.note{background:var(--accent-soft);border-radius:var(--radius);padding:20px;margin-bottom:26px}
+.note h3{font-size:19px;margin-bottom:10px}
+.note p+p{margin-top:10px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:14px;padding:16px 24px;background:var(--green);color:#fff;font-size:17px;display:inline-block;text-align:center;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--green-2)}
+.btn:active{transform:scale(.98)}
+.btn.block{display:block;width:100%}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#b06a34}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.ghost:hover{background:rgba(31,77,69,.06)}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
+.sign{margin-top:18px;font-weight:600}
+.privacy{font-size:13.5px;color:var(--muted);margin-top:16px}
+.saved{margin-top:14px;display:none;gap:10px;flex-wrap:wrap}
+/* quiz */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.back{background:none;border:0;font:inherit;font-weight:600;color:var(--green);cursor:pointer;padding:8px 0}
+.back[disabled]{opacity:.35;cursor:default}
+.count{font-size:14px;color:var(--muted);font-weight:600}
+.bar{height:8px;background:#e8e1d6;border-radius:99px;overflow:hidden;margin-bottom:26px}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--accent));border-radius:99px;transition:width .35s ease}
+.q h2{font-size:clamp(23px,6vw,31px);margin-bottom:8px}
+.q .hint{color:var(--muted);font-size:15px;margin-bottom:20px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;font:inherit;font-size:16.5px;color:var(--ink);cursor:pointer;display:flex;gap:14px;align-items:flex-start;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--green-2)}
+.opt:active{transform:scale(.99)}
+.opt .dot{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #c9c1b3;margin-top:1px;position:relative}
+.opt.sel{border-color:var(--green);background:#eef5f2}
+.opt.sel .dot{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 4px #eef5f2}
+.opt.unk{color:#4d5753;border-style:dashed}
+/* results */
+.res-head{background:var(--green);color:#fff;border-radius:22px;padding:26px 22px;margin-bottom:22px}
+.res-head .eyebrow{color:#f0c9a3}
+.res-head h1{font-size:clamp(26px,6.8vw,38px);margin-bottom:12px}
+.res-head p{color:#dfece8;font-size:17px}
+.sec-title{font-size:22px;margin:30px 0 14px}
+.meter{display:grid;gap:12px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.m.weak{border:2px solid var(--warn);background:#fffaf8}
+.m-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px;font-weight:700}
+.m-row small{font-weight:600;color:var(--muted)}
+.track{height:10px;background:#eee7dc;border-radius:99px;overflow:hidden}
+.track>div{height:100%;border-radius:99px;width:0;transition:width .8s ease}
+.lv-high{background:var(--ok)}.lv-mid{background:var(--mid)}.lv-low{background:var(--warn)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;margin-left:6px;vertical-align:middle}
+.tag.high{background:var(--ok-soft);color:var(--ok)}
+.tag.mid{background:var(--mid-soft);color:#7d5d12}
+.tag.low{background:var(--warn-soft);color:var(--warn)}
+.tag.first{background:var(--warn);color:#fff}
+.area{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.area.weak{border:2px solid var(--warn)}
+.area h3{font-size:21px;margin-bottom:4px}
+.area .sub{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.area .txt{margin-bottom:14px}
+.ans{background:#f6f2ea;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.ans b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.ans li{margin:4px 0}
+.ans ul{margin:0;padding-left:18px}
+.unk-note{background:var(--mid-soft);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.step{border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin-bottom:12px}
+.step b{display:block;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.course b{color:var(--green)}
+details.sum{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:4px 18px;margin-top:6px}
+details.sum summary{cursor:pointer;font-weight:700;padding:14px 0}
+.sum-item{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.sum-item small{display:block;color:var(--muted);margin-bottom:2px}
+.cta{background:linear-gradient(160deg,#1f4d45,#173a34);color:#fff;border-radius:24px;padding:28px 22px;margin-top:30px}
+.cta .eyebrow{color:#f0c9a3}
+.cta h2{font-size:clamp(25px,6.4vw,34px);margin-bottom:12px}
+.cta p{color:#dfece8;margin-bottom:12px}
+.cta ul{margin:0 0 20px;padding-left:20px;color:#e9f2ef}
+.cta li{margin:6px 0}
+.cta .btn{background:var(--accent);color:#fff}
+.cta .btn:hover{background:#b06a34}
+.fine{font-size:13px;color:var(--muted);margin-top:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i></i> Erika Karta</div>
+
+  <!-- INTRO -->
+  <section id="v-intro" class="view on hero">
+    <div class="eyebrow">Testas · 10 klausimų · 3 minutės</div>
+    <h1>Kodėl tavo turinys neatveda klientų?</h1>
+    <p class="lead">Atsakyk į 10 klausimų. Gale pamatysi, kuri vieta stringa labiausiai: ką sakai, ką rodai, kaip dirbi su žmonėmis šalia ir kaip kvieti pirkti.</p>
+
+    <div class="pains">
+      <div class="pain"><b>01</b><span>Kuri turinį, o žinučių nėra. Įrašai sulaukia retų pliusiukų ir tylos.</span></div>
+      <div class="pain"><b>02</b><span>Žmonės žiūri, seka, bet neperka.</span></div>
+      <div class="pain"><b>03</b><span>Kiekvieną dieną klausi savęs: ką šiandien įkelti?</span></div>
+      <div class="pain"><b>04</b><span>Pasakai kainą ir žmogus nutyla arba parašo „Pagalvosiu“.</span></div>
+    </div>
+
+    <div class="note">
+      <h3>Kam šis testas</h3>
+      <p>Ekspertams, paslaugų specialistams ir smulkaus verslo savininkams, kurie turi ką parduoti ir kuria turinį.</p>
+      <p>Teisingų atsakymų nėra. Rink tą variantą, kuris arčiausiai tavo situacijos šiandien. Jei nežinai arba neturi duomenų, rinkis „Nežinau“. Tai irgi rezultatas.</p>
+    </div>
+
+    <button class="btn block" id="btn-start">Pradėti testą</button>
+    <div class="saved" id="saved-box">
+      <button class="btn ghost" id="btn-continue">Tęsti, kur sustojau</button>
+      <button class="btn ghost" id="btn-showres" style="display:none">Rodyti mano rezultatą</button>
+    </div>
+    <p class="sign">Erika</p>
+    <p class="privacy">Atsakymai saugomi tik šioje naršyklėje, tavo įrenginyje. Niekur nesiunčiami. Jei naudoji bendrą įrenginį, po testo paspausk „Ištrinti atsakymus“.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="v-quiz" class="view">
+    <div class="top">
+      <button class="back" id="btn-back">Atgal</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="q" id="q"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="v-res" class="view">
+    <div id="res"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="vs_turinio_testas_v1";
+var TG="https://t.me/ErikaKarta";
+var UNK="Nežinau / neturiu duomenų";
+
+var AREAS=[
+ {id:"A",name:"Strategija",q:"Kam ir kodėl kalbi",
+  levels:{
+   high:"Aiškiai žinai, kam padedi ir kodėl žmonės renkasi būtent tave. Svarbu, kad tai matytųsi turinyje, o ne tik tavo galvoje.",
+   mid:"Dalį atsakymo žinai, bet jis dar nesutelptas į vieną aiškų sakinį. Dėl to turinys keičia kryptį, o žmogus nesupranta, ką iš tavęs galima nusipirkti.",
+   low:"Dar neaišku, kodėl žmogus turėtų pirkti tavo pasiūlymą. Kol to nėra, kiekvienas įrašas pradedamas iš nulio. Daugiau įrašų situacijos nepakeis."},
+  step:"Paklausk trijų paskutinių klientų, kodėl pasirinko tave. Užsirašyk jų žodžius. Jie tiks ir pasiūlymui, ir įrašams.",
+  unk:"Kai nežinai, kodėl žmonės pasirenka tave, turinį tenka rašyti iš spėjimo. Tai pirmoji vieta, kurią verta išsiaiškinti."},
+ {id:"B",name:"Turinys",q:"Ką ir kada rodai",
+  levels:{
+   high:"Turinys sudėliotas pagal tikslą. Žmogus mato, kodėl tai jam aktualu, ir gauna atsakymus dar prieš nuspręsdamas pirkti.",
+   mid:"Dalis įrašų dirba, dalis tik užpildo tuščią vietą. Trūksta aiškios eilės: kas sudomina, kas paaiškina, kas pašalina abejonę, kas pakviečia.",
+   low:"Dažniausiai kuri todėl, kad reikia ką nors įkelti. Tada žmonės žiūri, bet neperka, nes tarp pirmos peržiūros ir sprendimo pirkti nieko nėra."},
+  step:"Išsirašyk 5 klausimus ar abejones, kurias klientai užduoda prieš pirkdami. Kiekvienam parašyk po vieną įrašą.",
+  unk:"Kai nežinai, ką turinys turi padaryti, sunku pasirinkti temą. Todėl ir kyla klausimas „ką šiandien įkelti“."},
+ {id:"C",name:"Šilta auditorija",q:"Pasitikėjimas žmonėmis šalia",
+  levels:{
+   high:"Žmonės šalia tavęs mato, ką darai, ir pasitiki. Tai stipriausia vieta pardavimui ir jai nereikia daug žmonių.",
+   mid:"Su žmonėmis šalia bendrauji, bet nereguliariai ir dažniausiai tada, kai turi ką parduoti. Pasitikėjimas dėl to auga lėčiau.",
+   low:"Dėmesys eina naujiems žmonėms, o tie, kurie jau yra šalia, lieka tyloje. Dažnai būtent jie yra didžiausias potencialas. Jie ne šiaip čia atėjo, dėl kažko tave pasirinko."},
+  step:"Išsirink 10 žmonių, kurie seka, skaito ar anksčiau pirko. Kiekvienam parašyk po vieną asmeninę žinutę be pardavimo.",
+  unk:"Kai nežinai, kas iš tavo žmonių skaito ir kodėl, sunku jiems padėti. Pradėk nuo to, kad pamatytum, kas jie."},
+ {id:"D",name:"Pardavimas",q:"Kvietimas ir atsakymai į abejones",
+  levels:{
+   high:"Aiškiai kvieti ir moki atsakyti, kai žmogus dvejoja. Susidomėję žmonės dažniau pasiekia sprendimą.",
+   mid:"Kvieti tik kartais arba atsakai ne kiekvienam. Dalis susidomėjusių žmonių dingsta ties kaina ar žinute „Pagalvosiu“.",
+   low:"Žmonės domisi, bet pasiūlymas pasirodo retai arba viskas nutyla po kainos. Čia prarandama daugiausia jau susidomėjusių žmonių."},
+  step:"Parašyk 3 atsakymus į dažniausias žinutes: „Kiek kainuoja?“, „Per brangu“, „Pagalvosiu“. Laikyk juos po ranka.",
+  unk:"Kai nežinai, kiek žmonių domisi ir kur jie dingsta, pardavimas vyksta pagal nuojautą. Verta pradėti nuo paprasto sąrašo."}
+];
+
+// kiekvienas klausimas turi pagrindinę sritį; atsakymų balai 3,2,1; paskutinis variantas visada „nežinau“ (0 balų)
+var QS=[
+ {a:"A",t:"Kai naujas žmogus paklausia, ką tu parduodi, ką atsakai?",s:"Atsakymas į klausimą „ką tu parduodi“",
+  o:["Vienu sakiniu pasakau, kokią problemą sprendžiu ir kam.","Papasakoju, ką darau ir kaip dirbu.","Pasakau savo profesiją ir išvardinu paslaugas."]},
+ {a:"A",t:"Kodėl tavo geriausi klientai pasirinko būtent tave?",s:"Kodėl klientai renkasi tave",
+  o:["Žinau, jie patys man pasakė.","Turiu spėjimą, bet niekada netikrinau.","Atrodo, kad tiesiog pasitaikė."]},
+ {a:"A",t:"Ar žinai, kurie tavo žmonės jau ieško sprendimo, o kuriems pirmiausia reikia sukelti norą?",s:"Skirtingi žmonės, skirtingos priežastys pirkti",
+  o:["Taip, ir kalbu su jais skirtingai.","Žinau, bet turinyje visiems kalbu vienodai.","Manau, kad visiems tinka tas pats turinys."]},
+ {a:"B",t:"Pažiūrėk į paskutinius 10 savo įrašų. Kiek iš jų turėjo aiškų tikslą: sudominti, paaiškinti ar pakviesti?",s:"Įrašai su aiškiu tikslu",
+  o:["Beveik visi.","Maždaug pusė.","Dauguma buvo parašyti todėl, kad reikėjo ką nors įkelti."]},
+ {a:"B",t:"Kaip pasirenki, ką šiandien įkelti?",s:"Kaip renkiesi temas",
+  o:["Turiu planą savaitei ar mėnesiui pagal tikslą.","Žiūriu, kas veikia kitiems, ir bandau.","Atsisėdu ir galvoju tą pačią dieną."]},
+ {a:"B",t:"Ar tavo turinys atsako į klausimus, kuriuos žmonės užduoda prieš pirkdami?",s:"Atsakymai į abejones turinyje",
+  o:["Taip, turiu įrašų apie dažniausias abejones.","Apie kai kurias, bet be sistemos.","Beveik nekalbu apie tai, dažniau rašau naudingus patarimus."]},
+ {a:"C",t:"Kaip dažnai žmonės patys tau parašo po įrašo?",s:"Kiek žmonės rašo patys",
+  o:["Kas savaitę, dažnai su klausimu apie paslaugą.","Retai. Dažniau paspaudžia pliusiuką ir tyli.","Beveik niekada."]},
+ {a:"C",t:"Ką darai su žmonėmis, kurie jau yra šalia: sekėjais, buvusiais klientais, pažįstamais?",s:"Darbas su žmonėmis šalia",
+  o:["Reguliariai bendrauju ir žinau, ko jiems reikia.","Prisimenu apie juos, kai turiu ką parduoti.","Daugiausia dėmesio skiriu naujiems žmonėms."]},
+ {a:"D",t:"Žmogus paklausė kainos ir nutilo arba parašė „Pagalvosiu“. Kas nutinka toliau?",s:"Kas po „Pagalvosiu“",
+  o:["Turiu, ką parašyti, ir dažniausiai žmogus apsisprendžia.","Parašau kartą ir daugiau nebeklausiu.","Nustoju rašyti, kad neatrodytų įkyru."]},
+ {a:"D",t:"Kaip dažnai savo turinyje aiškiai pakvieti pirkti ar užsiregistruoti?",s:"Kvietimas pirkti turinyje",
+  o:["Reguliariai ir aiškiai. Žmonės žino, ką pas mane galima pirkti.","Tik kai turiu akciją ar naują pasiūlymą.","Beveik niekada, nenoriu, kad atrodytų per daug reklamos."]}
+];
+var N=QS.length;
+
+var $=function(id){return document.getElementById(id)};
+var state={answers:new Array(N).fill(null),step:0};
+
+function load(){
+  try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);
+    if(d&&Array.isArray(d.answers)&&d.answers.length===N){state.answers=d.answers;state.step=d.step||0;}}}catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}state={answers:new Array(N).fill(null),step:0}}
+function answered(){return state.answers.filter(function(x){return x!==null}).length}
+
+function show(id){["v-intro","v-quiz","v-res"].forEach(function(v){$(v).classList.toggle("on",v===id)});window.scrollTo(0,0)}
+
+function intro(){
+  var n=answered();
+  var box=$("saved-box");
+  if(n>0&&n<N){box.style.display="flex";$("btn-continue").style.display="";$("btn-showres").style.display="none";$("btn-start").textContent="Pradėti iš naujo";}
+  else if(n===N){box.style.display="flex";$("btn-continue").style.display="none";$("btn-showres").style.display="";$("btn-start").textContent="Pradėti iš naujo";}
+  else{box.style.display="none";$("btn-start").textContent="Pradėti testą";}
+  show("v-intro");
+}
+
+function renderQ(){
+  var i=state.step,q=QS[i];
+  $("count").textContent=(i+1)+" / "+N;
+  $("bar").style.width=(i/N*100)+"%";
+  $("btn-back").disabled=false;
+  var h='<h2></h2><div class="opts">';
+  h+='</div>';
+  $("q").innerHTML='<h2 id="qt"></h2><p class="hint">Pasirink artimiausią variantą.</p><div class="opts" id="opts"></div>';
+  $("qt").textContent=q.t;
+  var all=q.o.concat([UNK]);
+  all.forEach(function(txt,k){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="opt"+(k===3?" unk":"")+(state.answers[i]===k?" sel":"");
+    b.innerHTML='<span class="dot"></span><span></span>';
+    b.lastChild.textContent=txt;
+    b.addEventListener("click",function(){pick(k,b)});
+    $("opts").appendChild(b);
+  });
+  show("v-quiz");
+}
+var lock=false;
+function pick(k,btn){
+  if(lock)return;lock=true;
+  state.answers[state.step]=k;
+  Array.prototype.forEach.call(document.querySelectorAll("#opts .opt"),function(o){o.classList.remove("sel")});
+  btn.classList.add("sel");
+  $("bar").style.width=((state.step+1)/N*100)+"%";
+  setTimeout(function(){
+    lock=false;
+    if(state.step<N-1){state.step++;save();renderQ();}
+    else{state.step=N-1;save();renderRes();}
+  },260);
+}
+
+function compute(){
+  var res={};
+  AREAS.forEach(function(a){res[a.id]={a:a,score:0,max:0,unk:0,count:0,items:[]}});
+  QS.forEach(function(q,i){
+    var r=res[q.a];var k=state.answers[i];
+    r.count++;r.max+=3;
+    if(k===3||k===null){r.unk++}else{r.score+=3-k}
+    r.items.push({q:q,k:k});
+  });
+  var list=AREAS.map(function(a){var r=res[a.id];r.pct=r.max?r.score/r.max:0;
+    r.level=r.pct>=0.75?"high":(r.pct>=0.5?"mid":"low");return r});
+  var order=list.slice().sort(function(x,y){
+    if(x.pct!==y.pct)return x.pct-y.pct;
+    if(x.unk!==y.unk)return y.unk-x.unk;
+    return AREAS.indexOf(x.a)-AREAS.indexOf(y.a);
+  });
+  return {list:list,weak:order[0],order:order};
+}
+var LV={high:"Tvirta",mid:"Dalinai veikia",low:"Silpna vieta"};
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function renderRes(){
+  var c=compute(),w=c.weak,unkTotal=0;
+  c.list.forEach(function(r){unkTotal+=r.unk});
+  var allHigh=c.list.every(function(r){return r.level==="high"});
+  var head,sub;
+  if(allHigh){
+    head="Visos keturios sritys tvirtos";
+    sub="Pagrindai sudėlioti gerai. Verta pažiūrėti, ar tai matosi tavo pardavimuose, o ne tik atsakymuose. Žemiau matai, ką atsakei.";
+  }else{
+    head="Daugiausia stringa čia: "+w.a.name.toLowerCase();
+    sub="„"+w.a.q+"“. Tai ta vieta, kur turinys šiuo metu praranda daugiausia pardavimų. Žemiau matai visas keturias sritis ir kodėl taip išėjo.";
+  }
+  var h='';
+  h+='<div class="res-head"><div class="eyebrow">Tavo rezultatas</div><h1>'+esc(head)+'</h1><p>'+esc(sub)+'</p></div>';
+
+  h+='<h2 class="sec-title">Keturios sritys pagal tavo atsakymus</h2><div class="meter">';
+  c.list.forEach(function(r){
+    var isW=(r===w&&!allHigh);
+    h+='<div class="m'+(isW?' weak':'')+'"><div class="m-row"><span>'+esc(r.a.name)+(isW?'<span class="tag first">Pirmiausia čia</span>':'')+'</span><small>'+Math.round(r.pct*100)+'% · '+LV[r.level]+'</small></div>';
+    h+='<div class="track"><div class="lv-'+r.level+'" data-w="'+Math.round(r.pct*100)+'"></div></div></div>';
+  });
+  h+='</div>';
+
+  if(unkTotal>=3){
+    h+='<div class="unk-note" style="margin-top:16px"><b>Atsakei „nežinau“ '+unkTotal+' kartus.</b> Tai taip pat rezultatas. Dažniausiai tai reiškia, kad sprendimai dabar daromi iš nuojautos, o ne iš aiškių duomenų apie savo žmones.</div>';
+  }
+
+  h+='<h2 class="sec-title">Ką tai reiškia tau</h2>';
+  c.order.forEach(function(r){
+    var isW=(r===w&&!allHigh);
+    h+='<div class="area'+(isW?' weak':'')+'">';
+    h+='<h3>'+esc(r.a.name)+'<span class="tag '+r.level+'">'+LV[r.level]+'</span></h3>';
+    h+='<div class="sub">'+esc(r.a.q)+' · '+r.score+' iš '+r.max+' balų</div>';
+    h+='<p class="txt">'+esc(r.a.levels[r.level])+'</p>';
+    h+='<div class="ans"><b>Ką atsakei</b><ul>';
+    r.items.forEach(function(it){
+      var t=(it.k===null)?"Neatsakyta":(it.k===3?UNK:it.q.o[it.k]);
+      h+='<li><small style="color:#66706c">'+esc(it.q.s)+':</small><br>'+esc(t)+'</li>';
+    });
+    h+='</ul></div>';
+    if(r.unk>0){
+      h+='<div class="unk-note">'+esc(r.a.unk)+'</div>';
+    }
+    if(r.level!=="high"){
+      h+='<div class="step"><b>Pirmas žingsnis</b>'+esc(r.a.step)+'</div>';
+    }
+    h+='</div>';
+  });
+
+  h+='<details class="sum"><summary>Visi mano atsakymai</summary>';
+  QS.forEach(function(q,i){
+    var k=state.answers[i];
+    var t=(k===null)?"Neatsakyta":(k===3?UNK:q.o[k]);
+    h+='<div class="sum-item"><small>'+(i+1)+'. '+esc(q.t)+'</small>'+esc(t)+'</div>';
+  });
+  h+='</details>';
+
+  var wc=w.a;
+  h+='<div class="cta"><div class="eyebrow">Kitas žingsnis</div>';
+  h+='<h2>Parašyk man, pažiūrėsiu tavo rezultatą</h2>';
+  if(allHigh){
+    h+='<p>Pagrindai tvirti. Jei nori, parašyk man Telegram ir atsiųsk savo rezultatą, duosiu tau papildomą sudėliojimą.</p>';
+  }else{
+    h+='<p>Tavo silpniausia vieta: <b>'+esc(wc.name.toLowerCase())+'</b>. Parašyk man Telegram ir atsiųsk savo silpniausią sritį, duosiu tau papildomą sudėliojimą.</p>';
+  }
+  h+='<a class="btn block" href="'+TG+'" target="_blank" rel="noopener">Parašyti Erikai Telegram</a></div>';
+
+  h+='<div class="actions"><button class="btn ghost" id="btn-restart">Pradėti testą iš naujo</button><button class="link" id="btn-wipe">Ištrinti atsakymus</button></div>';
+  h+='<p class="fine">Išvados paremtos tik tavo atsakymais. Tai ne profesionalus vertinimas ir ne pardavimų prognozė. Atsakymai saugomi tik šioje naršyklėje.</p>';
+
+  $("res").innerHTML=h;
+  show("v-res");
+  $("btn-restart").addEventListener("click",function(){wipe();startQuiz()});
+  $("btn-wipe").addEventListener("click",function(){wipe();intro()});
+  setTimeout(function(){Array.prototype.forEach.call(document.querySelectorAll(".track>div"),function(d){d.style.width=d.getAttribute("data-w")+"%"})},60);
+}
+
+function startQuiz(){state.step=0;renderQ()}
+
+$("btn-start").addEventListener("click",function(){wipe();startQuiz()});
+$("btn-continue").addEventListener("click",function(){
+  var s=state.answers.findIndex(function(x){return x===null});state.step=s<0?0:s;renderQ()});
+$("btn-showres").addEventListener("click",renderRes);
+$("btn-back").addEventListener("click",function(){
+  if(state.step===0){save();intro();return}
+  state.step--;save();renderQ();
+});
+
+load();
+intro();
+})();
+</script>
+</body>
+</html>
