@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="lt"><head><meta charset="utf-8"><title>28 minutės vertos mokamo kurso | Claude Code · Erika Karta</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="https://www.vita-synergy.com/favicon.svg" type="image/svg+xml"><meta name="description" content="Geriausia pamoka iš paties Claude Code kūrėjo Boriso Cherny. Lietuviškai, su paruoštais promptais ir variantu tiems, kurie neprogramuoja."><meta name="author" content="Erika Karta"><link rel="canonical" href="https://www.vita-synergy.com/claude-code-28min/"><meta property="og:title" content="28 minutės vertos mokamo kurso"><meta property="og:description" content="Geriausia pamoka iš paties Claude Code kūrėjo Boriso Cherny. Lietuviškai, su paruoštais promptais ir variantu tiems, kurie neprogramuoja."><meta property="og:image" content="https://www.vita-synergy.com/erika-karta.jpg"><meta property="og:type" content="article"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"><style>
+
+:root{--ink:#16161a;--mut:#5d5d66;--acc:#e0603f;--accs:#fdece6;--pan:#f3f3f5;--yel:#fff3c4;--term:#18181d}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Inter,sans-serif;color:var(--ink);font-size:14.5pt;line-height:1.5}
+p{margin:0 0 9pt}
+code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--pan);padding:1pt 4pt;border-radius:4pt}
+mark{background:none;color:#ffb199;font-weight:600}
+.cover{height:297mm;padding:20mm 17mm 18mm;background:var(--ink);color:#fff;display:flex;flex-direction:column;break-after:page;position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;right:-60mm;top:-60mm;width:170mm;height:170mm;border-radius:50%;background:radial-gradient(circle,#e0603f55,#e0603f00 70%)}
+.ctop{display:flex;justify-content:space-between;font-size:11pt;font-weight:600;letter-spacing:.02em;color:#ffffffb0;position:relative}
+.cover h1{font-size:58pt;line-height:1;margin:22mm 0 8mm;font-weight:800;letter-spacing:-.02em;position:relative}
+.cover h1 em{font-style:normal;color:var(--acc)}
+.csub{font-size:16pt;line-height:1.45;color:#ffffffd0;max-width:155mm;position:relative}
+.term{margin-top:12mm;background:#0d0d10;border:1px solid #ffffff22;border-radius:10pt;overflow:hidden;box-shadow:0 20pt 50pt #00000080;position:relative}
+.tb{display:flex;gap:6pt;align-items:center;padding:9pt 12pt;background:#222229}
+.tb i,.dots i{width:9pt;height:9pt;border-radius:50%;background:#ff5f57;display:inline-block}
+.tb i:nth-child(2),.dots i:nth-child(2){background:#febc2e}.tb i:nth-child(3),.dots i:nth-child(3){background:#28c840}
+.tb span{margin-left:auto;margin-right:auto;font-family:'JetBrains Mono';font-size:10pt;color:#ffffff80}
+.tbody{padding:14pt 16pt;font-family:'JetBrains Mono',monospace;font-size:12.5pt;line-height:1.75;color:#f2f2f2}
+.tbody .dim{color:#ffffff80}.pp{color:var(--acc);font-weight:700}
+.cur{display:inline-block;width:8pt;height:15pt;background:#f2f2f2;vertical-align:-2pt}
+.tfoot{display:flex;justify-content:space-between;padding:7pt 16pt;border-top:1px solid #ffffff18;font-family:'JetBrains Mono';font-size:10pt;color:#7fd1a8}
+.tfoot span+span{color:#ffffff60}
+.stats{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;position:relative}
+.stats div{border-top:2pt solid var(--acc);padding-top:7pt}
+.stats b{display:block;font-size:34pt;line-height:1;font-weight:800}
+.stats span{font-size:11pt;color:#ffffffb0}
+.sec{break-before:page}
+.sech{display:flex;gap:12pt;align-items:center;margin-bottom:10pt}
+.num{flex:none;width:44pt;height:44pt;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:21pt;display:flex;align-items:center;justify-content:center}
+.kick{font-size:11pt;font-weight:700;color:var(--acc);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2pt}
+h2{font-size:27pt;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.01em}
+.intro h2,.sum h2{margin-bottom:12pt}
+.lead{font-size:16pt;line-height:1.45;color:#33333a;margin:6pt 0 14pt}
+.tip{margin-top:16pt}
+.tiph{display:flex;align-items:baseline;justify-content:space-between;gap:10pt;border-bottom:1.5pt solid var(--ink);padding-bottom:4pt;margin-bottom:9pt;break-after:avoid}
+h3{font-size:18pt;margin:0;line-height:1.2}
+.h3{margin:16pt 0 6pt;break-after:avoid}
+.toc{break-inside:avoid}
+.time{flex:none;font-size:11pt;font-weight:600;color:var(--acc)}
+.how{background:var(--pan);border-radius:9pt;padding:10pt 13pt;margin:10pt 0;break-inside:avoid}
+.hh,.nh,.noh{font-size:10.5pt;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6pt;color:var(--mut)}
+.how ul{list-style:none;margin:0;padding:0}
+.how li{display:flex;flex-direction:column;gap:2pt;padding:5pt 0;border-top:1px solid #00000012}
+.how li:first-child{border-top:0}
+.how .k{align-self:flex-start;background:#fff;border:1px solid #00000018;font-weight:700;color:var(--ink)}
+.how li span{font-size:13.5pt;color:#33333a}
+.now{background:var(--yel);border-radius:9pt;padding:10pt 13pt;margin:10pt 0;break-inside:avoid}
+.now .nh{color:#8a6a00}.now p{margin:0;font-size:13.5pt}.now code{background:#ffffff90}
+.pr{background:var(--term);border-radius:9pt;margin:10pt 0;overflow:hidden;break-inside:avoid}
+.prh{display:flex;align-items:center;gap:8pt;padding:7pt 12pt;background:#26262d}
+.tag{font-size:9.5pt;font-weight:800;letter-spacing:.06em;color:var(--acc)}
+.prt{font-size:12pt;font-weight:600;color:#fff}
+.dots{margin-left:auto;display:flex;gap:4pt}.dots i{width:7pt;height:7pt}
+.pr pre{margin:0;padding:11pt 13pt 12pt;font-family:'JetBrains Mono',monospace;font-size:12.5pt;line-height:1.55;color:#f1f1f1;white-space:pre-wrap;word-break:break-word}
+.non{background:var(--accs);border-left:4pt solid var(--acc);border-radius:0 9pt 9pt 0;padding:11pt 13pt 4pt;margin:12pt 0}
+.non .noh{color:var(--acc)}
+.non>p{font-size:14pt}
+.flows{display:flex;flex-direction:column;gap:7pt;margin:10pt 0 12pt;break-inside:avoid}
+.fl{display:flex;gap:9pt;align-items:center}
+.fn{flex:none;width:28pt;height:28pt;border-radius:50%;border:2pt solid var(--acc);color:var(--acc);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13pt}
+.fs{display:flex;flex-wrap:wrap;gap:5pt;align-items:center}
+.fs span{background:var(--pan);border-radius:20pt;padding:4pt 10pt;font-size:12.5pt;font-weight:600}
+.fs span+span:before{content:"→ ";color:var(--acc)}
+.keys{margin:6pt 0 12pt}
+.kr{display:flex;gap:12pt;padding:8pt 0;border-bottom:1px solid #00000018;break-inside:avoid}
+.kk{flex:none;width:46mm}
+.kk code{display:inline-block;background:var(--ink);color:#fff;font-weight:700;padding:3pt 7pt;font-size:12pt}
+.kd b{display:block;font-size:13.5pt}.kd span{font-size:12.5pt;color:var(--mut)}
+.info{background:var(--pan);border-radius:9pt;padding:11pt 13pt;margin:10pt 0 12pt;font-size:13.5pt}
+.steps{display:flex;flex-direction:column;gap:7pt}
+.steps div{display:flex;gap:10pt;align-items:flex-start}
+.steps b{flex:none;width:26pt;height:26pt;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12pt}
+.steps mark{color:var(--acc)}
+.toc{list-style:none;counter-reset:t;margin:4pt 0 0;padding:0}
+.toc li{counter-increment:t;display:flex;gap:9pt;padding:6pt 0;border-bottom:1px dashed #00000025;font-size:13.5pt}
+.toc li:before{content:counter(t);font-weight:800;color:var(--acc);width:14pt}
+.toc i{margin-left:auto;font-style:normal;font-family:'JetBrains Mono';font-size:11.5pt;color:var(--mut)}
+.sum ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.sum li{counter-increment:s;display:flex;gap:12pt;padding:8pt 0;border-bottom:1px solid #00000015;font-size:15pt;line-height:1.4}
+.sum li:before{content:counter(s);flex:none;width:30pt;font-weight:800;font-size:20pt;color:var(--acc);line-height:1}
+.final{break-before:page;background:var(--ink);color:#fff;border-radius:14pt;padding:20pt 20pt 16pt}
+.final h2{margin-bottom:12pt;font-size:30pt}
+.final p{color:#ffffffd8;font-size:14.5pt}
+.kick.lt{color:var(--acc)}
+.cta{background:var(--acc);border-radius:11pt;padding:15pt 17pt;margin:16pt 0 14pt}
+.ctal{font-size:12pt;font-weight:700;opacity:.85}
+.ctab{font-size:21pt;font-weight:800;line-height:1.2;margin:4pt 0 6pt}
+.ctab .code{background:#fff;color:var(--ink);padding:1pt 8pt;border-radius:6pt;white-space:nowrap}
+.ctas{font-size:13pt}
+.ctabtn{display:inline-block;margin-top:12pt;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;border-radius:9pt;padding:10pt 18pt;font-size:14pt}
+.ctabtn:hover{opacity:.92}
+.sign{font-size:22pt;font-weight:800;margin:6pt 0 10pt}
+.src{font-size:11pt!important;color:#ffffff90!important;margin:0}
+@media screen{html{scroll-behavior:smooth}
+body{font-size:17px;background:#fff}
+.cover{height:auto;min-height:100vh;padding:clamp(28px,6vw,72px) max(5vw,18px) 40px}
+.cover>*{max-width:820px;width:100%;margin-left:auto;margin-right:auto}
+.cover h1{font-size:clamp(44px,9vw,84px);margin:clamp(40px,8vh,90px) auto 24px}
+.csub{font-size:clamp(17px,2.2vw,21px)}
+.term{margin-top:36px}
+.tbody{font-size:clamp(13px,1.8vw,16px)}
+.stats{margin-top:48px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats b{font-size:clamp(30px,6vw,48px)}.stats span{font-size:14px}
+.sec,.final{max-width:820px;margin:0 auto;padding:56px max(5vw,18px) 8px}
+.sec+.sec{border-top:1px solid #0000001a}
+.final{margin:56px auto 64px;max-width:780px;border-radius:20px;padding:36px clamp(20px,4vw,40px) 28px}
+.lead{font-size:19px}
+h2{font-size:clamp(28px,5vw,40px)}h3{font-size:22px}
+.num{width:54px;height:54px;font-size:25px}
+.kick,.time{font-size:13px}.hh,.nh,.noh{font-size:12.5px}
+.how li span,.now p,.info,.toc li,.kd b{font-size:16px}
+.kd span{font-size:15px}.non>p{font-size:17px}
+.pr pre{font-size:15px}.prt{font-size:14px}.tag{font-size:11px}
+.fs span{font-size:15px}
+.sum li{font-size:18px}
+.final p{font-size:17px}.ctab{font-size:clamp(21px,3.6vw,28px)}.ctas{font-size:15px}.ctal{font-size:14px}.ctabtn{font-size:16px;padding:12px 22px;border-radius:10px;margin-top:14px}
+.src{font-size:13px!important}
+.toc a{color:inherit;text-decoration:none}.toc a:hover{color:var(--acc)}
+.copy{margin-left:8px;font:600 13px Inter,sans-serif;color:#fff;background:#ffffff18;border:1px solid #ffffff30;border-radius:7px;padding:7px 12px;min-height:34px;cursor:pointer}
+.copy:hover{background:var(--acc);border-color:var(--acc)}
+.copy.ok{background:#28a86b;border-color:#28a86b}
+.dots{display:none}
+.prh{gap:10px}.prt{flex:1}
+.kk code{font-size:14px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.kr{flex-direction:column;gap:6px}.kk{width:auto}.tiph{flex-direction:column;gap:2px}.sech{align-items:flex-start}.tfoot span+span{display:none}}
+}
+@media print{.copy{display:none}.toc a{color:inherit;text-decoration:none}}
+.vid{position:relative;margin-top:30px}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 20px 50px #00000080;border:1px solid #ffffff22}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vthumb{display:none;position:absolute;inset:0;background:#000 center/cover no-repeat;text-decoration:none}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--acc);box-shadow:0 8px 24px #00000080}
+.vplay:after{content:"";position:absolute;left:26px;top:20px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vlbl{position:absolute;left:0;right:0;top:calc(50% + 46px);text-align:center;color:#fff;font-weight:700;font-size:15pt}
+.vcap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#ffffffa0}
+.vcap a{color:#ffb199;text-decoration:none;font-weight:600}
+.tools .tg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#229ED9;color:#fff;border-radius:14px;padding:18px 20px;margin:22px 0 8px;break-inside:avoid}
+.tg b{display:block;font-size:20px;line-height:1.25}.tg span{font-size:15px;opacity:.9}
+.tg a{flex:none;background:#fff;color:#16161a;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 18px;font-size:16px}
+.tl{list-style:none;margin:6px 0 12px;padding:0}
+.tl li{padding:9px 0;border-bottom:1px solid #00000018;break-inside:avoid}
+.tl b{display:block}.tl a{color:var(--acc);font-weight:600;text-decoration:none;word-break:break-word}
+.tl span{color:var(--mut)}
+@media screen{.tl li{font-size:16px}.tl span{font-size:15px}}
+@media print{.term{display:none}.vid{margin-top:9mm}.vbox iframe{display:none}.vthumb{display:block}.vlbl{position:absolute;left:0;right:0;top:calc(50% + 46px);text-align:center;color:#fff;font-weight:700;font-size:15pt}
+.vcap{font-size:10.5pt}.vbox{box-shadow:none}.tools .tg b{font-size:15pt}.tools .tg span{font-size:11.5pt}.tools .tg a{font-size:12pt}.tl li{font-size:13pt}.tl span{font-size:12pt}}
+@media screen{.term{display:none}}
+@page{size:A4;margin:14mm 16mm}@page:first{margin:0}
+</style></head><body><section class="cover">
+<div class="ctop"><span>Gidas · Claude Code</span><span>Erika Karta</span></div>
+<h1>28 minutės<br><em>vertos mokamo kurso</em></h1>
+<p class="csub"><strong style="color:#fff">Geriausia pamoka iš paties Claude Code kūrėjo.</strong> Viskas, ką Borisas Cherny papasakojo per savo mokymą – lietuviškai, su paruoštais promptais ir variantu tiems, kurie neprogramuoja.</p>
+<div class="vid"><div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/6eBSHbLKuN0?start=39&amp;rel=0" title="Mastering Claude Code in 30 minutes" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="vthumb" href="https://www.youtube.com/watch?v=6eBSHbLKuN0&amp;t=39s" style="background-image:url(https://i.ytimg.com/vi/6eBSHbLKuN0/hqdefault.jpg),radial-gradient(circle at 70% 20%,#e0603f66,#0d0d10 65%)"><span class="vplay"></span><span class="vlbl">Žiūrėti Boriso mokymą nuo 0:39</span></a></div>
+<div class="vcap"><span>▶ Boriso Cherny mokymas, nuo 0:39. Lietuviški subtitrai: ⚙ → Subtitrai → Automatinis vertimas.</span><a href="https://www.youtube.com/watch?v=6eBSHbLKuN0&amp;t=39s" target="_blank" rel="noopener">Atidaryti YouTube ↗</a></div></div>
+<div class="term"><div class="tb"><i></i><i></i><i></i><span>claude</span></div>
+<div class="tbody"><div><span class="pp">›</span> Prieš ką nors darydamas, sudaryk planą ir lauk mano „taip“.</div>
+<div class="dim">● Skaitau aplanką kurso-medziaga/ …</div>
+<div class="dim">● Planas paruoštas: 3 variantai. Kurį renkiesi?</div>
+<div><span class="pp">›</span> <span class="cur"></span></div></div>
+<div class="tfoot"><span>⏵⏵ plan mode</span><span>shift+tab perjungti</span></div></div>
+<div class="stats"><div><b>7</b><span>Boriso patarimai</span></div><div><b>28</b><span>promptai ir komandos</span></div><div><b>10</b><span>klavišų atmintinėje</span></div><div><b>2</b><span>CLAUDE.md šablonai</span></div></div>
+</section><section class="sec intro">
+<div class="kick">Prieš pradedant</div>
+<h2>Apie ką šis gidas</h2>
+<p>2025 m. gegužę Claude Code kūrėjas Borisas Cherny surengė 28 minučių mokymą „Mastering Claude Code in 30 minutes“. Jį rasi Anthropic YouTube kanale: 23 minutės patarimų ir 5 minutės atsakymų į klausimus.</p>
+<p>Mokymas skirtas programuotojams. Bet didelė dalis patarimų puikiai tinka ir mums, ekspertėms, kurios kuria turinį, veda kursus ir parduoda savo žinias. Todėl prie kiekvieno patarimo rasi bloką <b>„O jei nesi programuotoja?“</b> su promptu, kurį gali nusikopijuoti ir naudoti iškart.</p>
+<div class="info"><b>Kaip žiūrėti lietuviškai.</b> Video yra anglų kalba. YouTube spausk ⚙ → Subtitrai → Automatinis vertimas → Lietuvių. Lietuviško įgarsinimo kol kas nėra, bet subtitrų pakanka.</div>
+<p>Nuo mokymo praėjo pusantrų metų, ir dalis komandų pasikeitė. Ten, kur dabar veikia kitaip, rasi geltoną bloką <b>„Dabar veikia kitaip“</b>.</p>
+<h3 class="h3">Kas tas Claude Code</h3>
+<p>Tai Claude, kuris dirba su failais tavo kompiuteryje: skaito aplankus, kuria dokumentus, paleidžia programas. Jis veikia terminale (lange tekstinėms komandoms), Claude programėlėje kompiuteriui ir kodo redaktoriuose. Reikia mokamos Claude prenumeratos.</p>
+<h3 class="h3">Kaip naudotis</h3>
+<div class="steps"><div><b>1</b><span><strong>Perskaityk patarimą.</strong> Esmė per kelis sakinius ir minutė, nuo kurios žiūrėti video.</span></div>
+<div><b>2</b><span><strong>Nusikopijuok promptą.</strong> Tai, kas <mark>[skliaustuose]</mark>, pakeisk savo duomenimis.</span></div>
+<div><b>3</b><span><strong>Įklijuok į Claude Code.</strong> Komandas su pasviruoju brūkšniu rašyk ten pat.</span></div></div>
+<h3 class="h3">Kas viduje</h3>
+<ol class="toc"><li><span>Susitvarkyk Claude Code per 5 minutes</span><i>2:57</i></li><li><span>Pradėk nuo klausimų, ne nuo užduočių</span><i>4:14</i></li><li><span>Pirma planas, tada darbas</span><i>8:37</i></li><li><span>Prijunk savo įrankius</span><i>9:56</i></li><li><span>Duok Claude būdą pasitikrinti</span><i>11:02</i></li><li><span>CLAUDE.md failas ir atmintis</span><i>12:18</i></li><li><span>Klavišų atmintinė</span><i>18:46</i></li><li><span>Savos komandos, paleidimas be lango, kelios sesijos</span><i>14:17</i></li><li><span>Iš atsakymų į klausimus</span><i>23:24</i></li></ol></section><section class="sec"><div class="sech"><div class="num">1</div><div><div class="kick">Pirmi nustatymai</div><h2>Susitvarkyk Claude Code per 5 minutes</h2></div></div><p class="lead">Borisas pradeda nuo paprastų komandų, kurios padaro darbą patogesnį. Komandas su pasviruoju brūkšniu rašai tiesiai Claude Code lange.</p><div class="tip"><div class="tiph"><h3>Penkios komandos patogiam darbui</h3><span class="time">▶ video nuo 2:57</span></div><p>Iškart po įdiegimo Borisas pataria pereiti per nustatymus: nauja eilutė, tema, pranešimai, leidimai.</p><p>Ir dar vienas jo įprotis: daugumos promptų jis nerašo klaviatūra, o padiktuoja balsu.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">/terminal-setup</code><span>įjungia naują eilutę su Shift+Enter. Reikia VS Code, Cursor ir Zed, kituose terminaluose veikia savaime</span></li><li><code class="k">/theme</code><span>šviesi arba tamsi tema, yra ir temų tiems, kas blogai skiria spalvas</span></li><li><code class="k">/permissions</code><span>ką Claude gali daryti neklausdamas tavęs</span></li><li><code class="k">/install-github-app</code><span>sujungia Claude su GitHub, tada jį galima pakviesti užduotyje žodžiu @claude</span></li><li><code class="k">/voice</code><span>diktavimas balsu tiesiai Claude Code</span></li></ul></div><div class="now"><div class="nh">Dabar veikia kitaip</div><p>Video rodoma <code>/allowed-tools</code>, o pranešimai jungiami per <code>/config</code>. Dabar leidimai yra <code>/permissions</code>, o <code>/config</code> atidaro bendrus nustatymus. Savas diktavimas <code>/voice</code> atsirado vėliau, bet veikia ir kompiuterio diktavimas.</p></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Padėk susitvarkyti</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Padėk man susitvarkyti Claude Code. Paaiškink žingsnis po žingsnio ir paprastais žodžiais:
+1. Kaip mano terminale įjungti naują eilutę su Shift+Enter.
+2. Kaip pasirinkti šviesią temą.
+3. Kaip padaryti, kad duotum garso signalą, kai baigi užduotį.
+Pirmiausia paklausk, kokį kompiuterį turiu ir kur paleidžiu Claude Code.</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Sakyk promptą balsu, lyg siųstum balso žinutę draugei. Borisas būtent taip ir daro. Jis sako, kad konkretūs promptai labai padeda, o kalbant konkretumo atsiranda savaime: papasakoji daugiau, nei būtum parašiusi.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Balsu</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Užduotį diktuoju balsu, todėl tekste gali būti klaidų. Pirmiausia savais žodžiais papasakok, ką supratai, ir užduok vieną patikslinantį klausimą. Užduotis: <mark>[padiktuok, ką reikia padaryti]</mark></pre></div></div></div></section><section class="sec"><div class="sech"><div class="num">2</div><div><div class="kick">1 ir 2 patarimai</div><h2>Pradėk nuo klausimų, ne nuo užduočių</h2></div></div><p class="lead">Svarbiausias patarimas pradedančiai. Neprašyk iš karto ką nors padaryti, pirmiausia paklausinėk apie savo projektą. Greitai pamatysi, ką Claude supranta pats, o kur jam reikia daugiau informacijos.</p><div class="tip"><div class="tiph"><h3>Klausinėk apie savo projektą</h3><span class="time">▶ video nuo 4:14</span></div><p>Anthropic naujokai jau pirmą dieną klausinėja Claude Code apie kodą. Anot Boriso, įsivažiuoti į projektą anksčiau užtrukdavo 2–3 savaites, o dabar užtenka 2–3 dienų.</p><p>Failai niekur nekeliami ir neindeksuojami: Claude juos skaito tiesiai tavo kompiuteryje.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">@</code><span>prieš failo ar aplanko pavadinimą. Taip parodai Claude, apie ką klausi</span></li></ul></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Kaip tai veikia</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Kaip naudojamas @<mark>[failo pavadinimas]</mark>? Rask pavyzdžių ir paaiškink paprastais žodžiais.</pre></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Paklausk istorijos</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Kodėl <mark>[funkcija ar failas]</mark> padarytas būtent taip? Kad atsakytum, peržiūrėk git istoriją.</pre></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Savaitės ataskaita</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Ką nuveikiau per praėjusią savaitę?</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Atsidaryk Claude Code aplanke, kuriame laikai kurso medžiagą, įrašus ar užklausas, ir tiesiog klausinėk. Paprašyk nieko nekeisti, tada mokytis visiškai saugu.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Klausimai savo aplankui</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Išnagrinėk aplanką @<mark>[kurso medžiaga]</mark> ir atsakyk: kokias temas aš nagrinėju dažniausiai, o kokių trūksta? Nieko nekeisk ir nekurk, tik atsakyk.</pre></div></div></div><div class="tip"><div class="tiph"><h3>Treniruokis formuluoti</h3><span class="time">▶ video nuo 7:22</span></div><p>Kol klausinėji, mokaisi rašyti promptus ir pamatai ribą: ką Claude padaro iš pirmo karto, o kur jį reikia vesti už rankos.</p><p>Paskutinį pavyzdį Borisas kartoja kiekvieną pirmadienį. Paklausia, ką nuveikė per savaitę, ir atsakymą įklijuoja į ataskaitą komandos susitikimui.</p><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Susikurk savo pirmadienio ritualą: Claude peržiūri, kuriuos failus keitei per savaitę, ir sudaro trumpą ataskaitą.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Mano savaitės ataskaita</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Pažiūrėk, kuriuos failus šiame aplanke keičiau per pastarąsias 7 dienas, ir sudaryk trumpą ataskaitą: kas padaryta, kas daroma, kas įstrigo. Sąrašu, ne daugiau 10 punktų.</pre></div></div></div></section><section class="sec"><div class="sech"><div class="num">3</div><div><div class="kick">Pirma planas</div><h2>Pirma planas, tada darbas</h2></div></div><p class="lead">Jei iš karto paprašysi didelės užduoties, Claude gali padaryti visai ne tai, ko norėjai. Paprasčiausias būdas gauti norimą rezultatą yra paprašyti, kad jis pirma pagalvotų.</p><div class="tip"><div class="tiph"><h3>Paprašyk plano ir lauk savo „taip“</h3><span class="time">▶ video nuo 8:37</span></div><p>„Prieš rašydamas kodą, sudaryk planą“, ir tiek, sako Borisas. Specialaus režimo nebūtina, Claude supras ir taip.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">Shift+Tab</code><span>jei vis dėlto nori plano režimo, spausk, kol apačioje atsiras <b>plan mode</b>. Šiame režime Claude tik galvoja ir nieko nekeičia</span></li></ul></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Planas prieš darbą</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Prieš ką nors darydamas, išnagrinėk užduotį, pasiūlyk 2–3 sprendimo variantus ir sudaryk planą. Parodyk man ir lauk mano „taip“. Užduotis: <mark>[ką reikia padaryti]</mark></pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Tinka bet kokiai didelei užduočiai: turinio planui, paleidimui, nusileidimo puslapiui. Pirma planas ir klausimai, failai vėliau.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Turinio planas</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Man reikia <mark>[sausio turinio plano: 12 rilsų ir 8 karuselės]</mark>. Pirmiausia užduok man klausimus po vieną, tada pasiūlyk 2–3 būdus. Nieko nekurk, kol nepasirinksiu.</pre></div></div></div><div class="tip"><div class="tiph"><h3>Trumpos komandos žodžiais</h3><span class="time">▶ video nuo 9:25</span></div><p>Borisas parašo tris žodžius „commit, push, pr“, ir Claude pats išsaugo pakeitimus, išsiunčia juos ir GitHub atidaro sujungimo užklausą. Nieko aiškinti nereikia, formatą jis pasižiūri projekto istorijoje.</p><div class="pr"><div class="prh"><span class="tag">KOMANDA</span><span class="prt">Išsaugoti ir išsiųsti</span><span class="dots"><i></i><i></i><i></i></span></div><pre>commit, push, pr</pre></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Trys agentai vienu metu</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Paleisk 3 lygiagrečius agentus: tegul kiekvienas pasiūlo savo idėjų, kaip patobulinti @<mark>[failas]</mark>. Tada palygink idėjas ir išrink geriausias.</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Trumpi „burtažodžiai“ veikia ir turinyje, jei Claude žino tavo projektą. O trys agentai labai praverčia ieškant idėjų: kiekvienas galvoja atskirai, todėl variantų gauni daugiau.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Trys nuomonės apie tekstą</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Paleisk 3 lygiagrečius agentus. Tegul kiekvienas perskaito @<mark>[mano įrašas]</mark> mano auditorijos akimis ir pasiūlo, ką patobulinti. Tada sujunk patarimus į vieną sąrašą ir pažymėk, kur agentai sutaria.</pre></div></div></div></section><section class="sec"><div class="sech"><div class="num">4</div><div><div class="kick">3 patarimas</div><h2>Prijunk savo įrankius</h2></div></div><p class="lead">Savų įrankių Claude Code turi nedaug: skaityti ir taisyti failus, paleisti komandas, ieškoti. Tikroji jėga atsiranda tada, kai duodi jam įrankius, kuriais naudojasi tavo komanda.</p><div class="tip"><div class="tiph"><h3>Papasakok Claude apie savo programas</h3><span class="time">▶ video nuo 9:56</span></div><p>Įrankiai būna dviejų rūšių. Pirmi yra komandinės eilutės programos: įvardink programą ir paprašyk pasižiūrėti jos aprašymą.</p><p>Antri yra MCP serveriai, tokie tarpininkai, per kuriuos Claude dirba su kitomis paslaugomis. Jei kokiu nors įrankiu naudojiesi dažnai, įrašyk apie jį eilutę į CLAUDE.md, ir Claude jį prisimins visam laikui.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">claude mcp add</code><span>prijungia MCP serverį. Rašoma terminale, ne Claude lange</span></li></ul></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Nauja programa</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Naudok programą <mark>[pavadinimas]</mark>, kad <mark>[patikrintum klaidas loguose]</mark>. Pirmiausia paleisk ją su --help ir išsiaiškink, kaip ja naudotis.</pre></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Per MCP</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Naudok MCP serverį <mark>[pavadinimas]</mark>, kad <mark>[rastum klaidas paskutiniame paleidime]</mark>.</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Prijunk paslaugas, kuriose guli tavo darbas: Google Diską, Notion, kalendorių. Tada Claude pats susiras reikiamą lentelę ar dokumentą.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Darbas su paslauga</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Per MCP turiu prijungtą <mark>[Google Diską]</mark>. Rask ten <mark>[lapkričio užklausų lentelę]</mark> ir suskaičiuok, kiek užklausų atėjo iš Instagram, o kiek iš Facebook. Lentelėje nieko nekeisk.</pre></div></div></div></section><section class="sec"><div class="sech"><div class="num">5</div><div><div class="kick">4 patarimas</div><h2>Duok Claude būdą pasitikrinti</h2></div></div><p class="lead">Tai pagrindinė mokymo vidurio mintis. Kai Claude turi kuo patikrinti rezultatą, jis tobulina pats, ir po 2–3 ratų, anot Boriso, išeina beveik idealiai.</p><div class="tip"><div class="tiph"><h3>Trys darbo schemos</h3><span class="time">▶ video nuo 11:02</span></div><p>Schemą rinkis pagal užduotį. Antroji programuotojams reiškia testus, o tau tai gali būti čeklistas ar pavyzdys.</p><div class="flows">
+<div class="fl"><div class="fn">1</div><div class="fs"><span>Išnagrinėk</span><span>Suplanuok</span><span>Paklausk manęs</span><span>Padaryk</span></div></div>
+<div class="fl"><div class="fn">2</div><div class="fs"><span>Pirma patikros</span><span>Tada darbas</span><span>Kol patikros praeina</span></div></div>
+<div class="fl"><div class="fn">3</div><div class="fs"><span>Pagal maketą</span><span>Ekrano nuotrauka</span><span>Taisyk, kol panašu</span></div></div>
+</div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Išnagrinėk ir paklausk</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Išsiaiškink, kodėl <mark>[kas neveikia]</mark>, ir pasiūlyk kelis sprendimus. Prieš rašydamas kodą, leisk man pasirinkti būdą.</pre></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Pirma patikros</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Parašyk testus failui @<mark>[failas]</mark>, kurie tikrina, ar <mark>[nuorodos rodomos teisingai]</mark>. Kol kas testai nepraeis, tai normalu. Išsaugok juos. Tada keisk kodą, kol visi testai praeis.</pre></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Pagal maketą</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Padaryk puslapį pagal maketą @<mark>[maketas.png]</mark>. Tada padaryk rezultato ekrano nuotrauką ir taisyk, kol bus panašu į maketą.</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Tavo „testas“ yra čeklistas arba pavyzdys. Duok Claude reikalavimų sąrašą, ir jis pats patikrins tekstą bei taisys, kol bus įvykdyti visi punktai.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Patikra pagal čeklistą</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Parašyk <mark>[7 skaidrių karuselės tekstą]</mark> pagal pavyzdį @<mark>[pavyzdys]</mark>. Tada pasitikrink pagal čeklistą:
+– pirmoje eilutėje yra kabinanti frazė;
+– vienoje skaidrėje ne daugiau 25 žodžių;
+– pabaigoje vienas kvietimas veikti.
+Taisyk, kol bus įvykdyti visi punktai, ir parodyk, ką patikrinai.</pre></div></div></div></section><section class="sec"><div class="sech"><div class="num">6</div><div><div class="kick">5, 6 ir 7 patarimai</div><h2>CLAUDE.md failas ir atmintis</h2></div></div><p class="lead">Kuo daugiau Claude žino apie projektą, tuo protingesni jo sprendimai. Paprasčiausias būdas duoti jam kontekstą (viską, ką jis laiko galvoje dirbdamas) yra CLAUDE.md failas.</p><div class="tip"><div class="tiph"><h3>Susikurk CLAUDE.md</h3><span class="time">▶ video nuo 12:18</span></div><p>CLAUDE.md yra paprastas tekstinis failas projekto aplanke. Claude jį perskaito kiekvienos sesijos pradžioje.</p><p>Surašyk ten dažnas komandas, įrankius, pagrindinius sprendimus, svarbius failus ir stiliaus taisykles. Rašyk trumpai, nes ilgas failas užima atmintį ir mažai padeda.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">CLAUDE.md</code><span>projekto šaknyje: bendras, jį mato visa komanda</span></li><li><code class="k">CLAUDE.local.md</code><span>asmeninis, tik tau</span></li><li><code class="k">~/.claude/CLAUDE.md</code><span>visiems tavo projektams iš karto</span></li><li><code class="k">CLAUDE.md vidiniame aplanke</code><span>Claude jį perskaitys, kai pradės dirbti tame aplanke</span></li></ul></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Ekspertei CLAUDE.md yra atmintinė asistentui: kas tu, kaip rašai, kur guli pavyzdžiai ir ko daryti negalima. Šablonus rasi kitame puslapyje.</p></div></div><div class="tip"><div class="tiph"><h3>Įsimink eigoje</h3><span class="time">▶ video nuo 17:35</span></div><p>Jei Claude suklydo, nereikia to aiškinti kiekvienoje sesijoje iš naujo. Paprašyk įsiminti, ir taisyklė atsidurs atmintyje. Komanda <code>/memory</code> parodo visus atminties failus ir leidžia juos taisyti.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">/memory</code><span>atidaryti ir pataisyti atminties failus</span></li></ul></div><div class="now"><div class="nh">Dabar veikia kitaip</div><p>Video naudojamas ženklas # žinutės pradžioje. Dabartinėje dokumentacijoje jo nėra, tiesiog parašyk „įsimink…“ arba atsidaryk <code>/memory</code>.</p></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Įsimink taisyklę</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Įsimink: <mark>[kreipiuosi „tu“, rašau be jaustukų ir be žodžio „unikalus“]</mark>. Įrašyk tai į projekto CLAUDE.md.</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Kai pastebi, kad už Claude vis taisai tą patį, paversk tą pataisymą atminties taisykle.</p></div></div><div class="tip"><div class="tiph"><h3>Sutvarkyk kontekstą ir pasidalink su komanda</h3><span class="time">▶ video nuo 15:18</span></div><p>Pagalvok, kam skirtas kontekstas: tau ar komandai, ar jo reikia visada, ar tik kartais. Jei nežinai, nuo ko pradėti, Borisas pataria bendrą projekto CLAUDE.md: parašai kartą, ir naudojasi visa komanda.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">.claude/settings.json</code><span>bendri projekto leidimai ir draudimai</span></li><li><code class="k">.mcp.json</code><span>bendras MCP serverių sąrašas, kolegoms bus pasiūlyta juos prisijungti</span></li></ul></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Dirbi su asistente ar komanda? Įdėk CLAUDE.md į bendrą projekto aplanką, ir visi gaus tas pačias taisykles.</p></div></div><div class="tip"><div class="tiph"><h3>CLAUDE.md šablonai</h3></div><p>Nukopijuok, projekto aplanke sukurk failą CLAUDE.md ir [skliaustus] pakeisk savo duomenimis. Arba paprašyk Claude: „Sukurk CLAUDE.md pagal šį šabloną, užpildyk tai, ką žinai apie projektą, o ko nežinai, paklausk manęs.“</p><div class="pr"><div class="prh"><span class="tag">ŠABLONAS</span><span class="prt">CLAUDE.md ekspertei</span><span class="dots"><i></i><i></i><i></i></span></div><pre># Projektas: <mark>[mano tinklaraštis apie ...]</mark>
+
+## Kas aš ir kam rašau
+- <mark>[ekspertė ..., rašau ...]</mark>
+
+## Kaip rašau
+- kreipiuosi „tu“, trumpai, be kanceliarinės kalbos
+- <mark>[be jaustukų / ne daugiau vieno jaustuko]</mark>
+
+## Svarbūs failai
+- <mark>[balsas.md]</mark>: 10 mano geriausių įrašų
+- <mark>[turinio-planas.xlsx]</mark>: mėnesio temos
+
+## Dažnos užduotys
+- rilso scenarijus: kabinanti frazė, 3 punktai, kvietimas
+
+## Negalima
+- išgalvoti skaičių, atsiliepimų ir atvejų</pre></div><div class="pr"><div class="prh"><span class="tag">ŠABLONAS</span><span class="prt">CLAUDE.md kodo projektui, kaip video</span><span class="dots"><i></i><i></i><i></i></span></div><pre># Projektas: <mark>[pavadinimas]</mark>
+
+## Dažnos komandos
+- <mark>[npm run dev]</mark>: paleisti
+- <mark>[npm test]</mark>: testai
+- <mark>[npm run lint]</mark>: kodo patikra
+
+## Įrankiai
+- MCP <mark>[puppeteer]</mark>: ekrano nuotraukos maketui tikrinti
+
+## Architektūra
+- <mark>[2–3 eilutės apie pagrindinius sprendimus]</mark>
+
+## Svarbūs failai
+- <mark>[src/app.ts]</mark>: įėjimo taškas
+- <mark>[src/api/]</mark>: darbas su serveriu
+
+## Stilius
+- <mark>[TypeScript, be any, aiškūs pavadinimai]</mark></pre></div></div></section><section class="sec"><div class="sech"><div class="num">7</div><div><div class="kick">Klavišai</div><h2>Klavišų atmintinė</h2></div></div><p class="lead">Terminale mygtukų beveik nėra, todėl naudingiausi dalykai paslėpti klavišuose. Štai atmintinė iš Boriso skaidrės (video nuo 18:46), atnaujinta pagal dabartinę versiją.</p><div class="keys"><div class="kr"><div class="kk"><code>Shift+Tab</code></div><div class="kd"><b>Perjungia režimus: įprastas → priimti pataisas neklausiant → planas</b><span>Claude taiso daug failų, ir tu juo pasitiki. Arba nori, kad jis tik galvotų</span></div></div><div class="kr"><div class="kk"><code>Shift+Enter</code></div><div class="kd"><b>Nauja eilutė žinutėje</b><span>Rašai ilgą promptą punktais</span></div></div><div class="kr"><div class="kk"><code>!</code></div><div class="kd"><b>Paleidi komandą pati, o Claude mato ir komandą, ir rezultatą</b><span>Žinai, kokią komandą paleisti, ir nori parodyti rezultatą Claude</span></div></div><div class="kr"><div class="kk"><code>@</code></div><div class="kd"><b>Prideda failą ar aplanką į pokalbį</b><span>Klausi apie konkretų failą</span></div></div><div class="kr"><div class="kk"><code>Esc</code></div><div class="kd"><b>Sustabdo Claude, sesija nesugadinama</b><span>Matai, kad jis nuėjo ne ten: sustabdai ir pataisai</span></div></div><div class="kr"><div class="kk"><code>Esc Esc</code></div><div class="kd"><b>Atšaukimo meniu: grąžinti failus, pokalbį arba abu</b><span>Nori atšaukti paskutinius žingsnius</span></div></div><div class="kr"><div class="kk"><code>claude --continue</code></div><div class="kd"><b>Tęsia paskutinę sesiją</b><span>Uždarei langą ir nori grįžti</span></div></div><div class="kr"><div class="kk"><code>claude --resume</code></div><div class="kd"><b>Leidžia pasirinkti, kurią ankstesnę sesiją atidaryti</b><span>Grįžti prie savaitės senumo pokalbio</span></div></div><div class="kr"><div class="kk"><code>Ctrl+O</code></div><div class="kd"><b>Išsamus vaizdas: viskas, ką padarė Claude</b><span>Nori suprasti, ką tiksliai jis darė</span></div></div><div class="kr"><div class="kk"><code>„įsimink…“</code></div><div class="kd"><b>Prideda taisyklę į atmintį</b><span>Claude kartoja tą pačią klaidą</span></div></div></div><div class="now"><div class="nh">Dabar veikia kitaip</div><p>Video Shift+Tab įjungdavo tik „priimti pataisas“, dabar ratu sukasi 3 režimai. Esc Esc anksčiau buvo šuolis atgal istorijoje, dabar tai <code>/rewind</code> meniu. Išsamus vaizdas video buvo Ctrl+R, dabar Ctrl+O, o Ctrl+R ieško istorijoje. Ženklo # atmintyje nebėra.</p></div></section><section class="sec"><div class="sech"><div class="num">8</div><div><div class="kick">Pažengusioms</div><h2>Savos komandos, paleidimas be lango, kelios sesijos</h2></div></div><p class="lead">Šis skyrius toms, kurios jau apsiprato. Gali jį praleisti ir grįžti vėliau.</p><div class="tip"><div class="tiph"><h3>Savos komandos su /</h3><span class="time">▶ video nuo 14:17</span></div><p>Dažnai naudojamą promptą gali išsaugoti kaip komandą. Įdedi tekstinį failą į aplanką <code>.claude/commands</code>, ir jį iškvieti per pasvirąjį brūkšnį. Claude Code komanda taip automatiškai žymi užduotis GitHub.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">.claude/commands/[pavadinimas].md</code><span>failas su promptu, iškviečiamas kaip /[pavadinimas]</span></li></ul></div><div class="now"><div class="nh">Dabar veikia kitaip</div><p>Video komandos buvo kviečiamos kaip <code>/project:foo</code>. Dabar tiesiog <code>/foo</code>, o komandos sujungtos su skills (aplankas <code>.claude/skills</code>). Seni failai <code>.claude/commands</code> aplanke toliau veikia.</p></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Pasidaryk komandą užduočiai, kurią kartoji kas savaitę: rilso scenarijui, atsiliepimų analizei, įrašui iš tiesioginės transliacijos.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Mano komanda /rilsas</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Sukurk man komandą /rilsas: failą .claude/commands/rilsas.md. Jame turi būti promptas: „Parašyk 30 sekundžių rilso scenarijų mano duota tema: kabinanti pirma frazė, 3 punktai, kvietimas pabaigoje. Rašyk mano balsu pagal taisykles iš CLAUDE.md“. Tada parodyk, kaip ją iškviesti.</pre></div></div></div><div class="tip"><div class="tiph"><h3>Paleidimas be lango: claude -p</h3><span class="time">▶ video nuo 20:53</span></div><p>Vėliavėlė <code>-p</code> paleidžia Claude viena eilute: davei užduotį ir gavai atsakymą tekstu arba JSON formatu. Taip Claude galima įjungti į komandų grandinę, paduoti jam logą ar failą ir pasiimti rezultatą. Anthropic taip automatiškai nagrinėja gedimus ir tikrina kodą.</p><div class="now"><div class="nh">Dabar veikia kitaip</div><p>Video tai vadinosi Claude Code SDK. Dabar tai Claude Agent SDK, o <code>claude -p</code> veikia kaip anksčiau.</p></div><div class="pr"><div class="prh"><span class="tag">KOMANDA</span><span class="prt">Viena eilute</span><span class="dots"><i></i><i></i><i></i></span></div><pre>claude -p &quot;Ką nuveikiau šią savaitę?&quot; --allowedTools &quot;Bash(git log:*)&quot; --output-format json</pre></div><div class="pr"><div class="prh"><span class="tag">KOMANDA</span><span class="prt">Per vamzdį</span><span class="dots"><i></i><i></i><i></i></span></div><pre>git status | claude -p &quot;Kokie mano pakeitimai?&quot;</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Duok Claude failą su atsiliepimais ir gauk santrauką net neatsidariusi lango.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Atsiliepimų santrauka</span><span class="dots"><i></i><i></i><i></i></span></div><pre>cat <mark>[atsiliepimai.txt]</mark> | claude -p &quot;Išrašyk 5 pagrindines klientų problemas ir prie kiekvienos po vieną citatą&quot;</pre></div></div></div><div class="tip"><div class="tiph"><h3>Keli Claude vienu metu</h3><span class="time">▶ video nuo 22:38</span></div><p>Pats Borisas dažniausiai dirba su vienu Claude, bet patyrę naudotojai paleidžia kelis: skirtinguose skirtukuose, skirtingose projekto kopijose, serveryje per SSH ir tmux, GitHub Actions.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">claude --worktree [pavadinimas]</code><span>atskira projekto kopija lygiagrečiai sesijai, kad pataisos netrukdytų viena kitai</span></li></ul></div><div class="now"><div class="nh">Dabar veikia kitaip</div><p>Video projekto kopijos buvo kuriamos rankiniu būdu per git worktree. Dabar yra vėliavėlė <code>--worktree</code> (trumpai <code>-w</code>).</p></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Turiniui užtenka dviejų skirtukų: viename Claude rašo tekstus, kitame renka paveikslėlius ar pildo lentelę.</p></div></div></section><section class="sec"><div class="sech"><div class="num">9</div><div><div class="kick">Klausimai iš salės</div><h2>Iš atsakymų į klausimus</h2></div></div><p class="lead">Pabaigoje Borisą klausinėjo apie paveikslėlius, saugumą ir apie tai, kodėl Claude Code gyvena terminale.</p><div class="tip"><div class="tiph"><h3>Paveikslėliai</h3><span class="time">▶ video nuo 25:05</span></div><p>Claude Code paveikslėlius supranta nuo pat pradžių. Nutempk failą į langą, nurodyk kelią iki jo arba įklijuok iš iškarpinės. Borisas dažnai įmeta maketą, paprašo padaryti taip pat ir tada patikrinti pagal ekrano nuotraukas.</p><div class="how"><div class="hh">Kaip tai padaryti</div><ul><li><code class="k">Ctrl+V</code><span>įklijuoti paveikslėlį Mac ir Linux kompiuteryje</span></li><li><code class="k">Alt+V</code><span>įklijuoti paveikslėlį Windows kompiuteryje</span></li></ul></div><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Pagal paveikslėlį</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Pažiūrėk į paveikslėlį @<mark>[ekrano-nuotrauka.png]</mark> ir padaryk <mark>[skaidrę]</mark> tokiu pačiu stiliumi: spalvos, šriftai, išdėstymas. Tada palygink su ekrano nuotrauka ir pataisyk skirtumus.</pre></div><div class="non"><div class="noh">O jei nesi programuotoja?</div><p>Įmesk tau patinkančios svetimos karuselės ar puslapio ekrano nuotrauką ir paprašyk išnagrinėti, kodėl jis veikia.</p><div class="pr"><div class="prh"><span class="tag">PROMPTAS</span><span class="prt">Svetimo pavyzdžio analizė</span><span class="dots"><i></i><i></i><i></i></span></div><pre>Pažiūrėk į @<mark>[ekrano-nuotrauka.png]</mark>. Išnagrinėk, kodėl šis <mark>[įrašas]</mark> kabina: antraštė, struktūra, vizualas. Tada pasiūlyk, kaip padaryti panašų mano temai: <mark>[tema]</mark>.</pre></div></div></div><div class="tip"><div class="tiph"><h3>Dar trys atsakymai</h3><span class="time">▶ video nuo 24:01</span></div><p>Sunkiausia kuriant Claude Code buvo padaryti komandas saugias. Dalis komandų tik skaito, dalį Claude patikrina iš anksto, o leidimus galima nustatyti skirtingais lygiais.</p><p>Kodėl terminalas? Anthropic kiekvienas naudoja vis kitą redaktorių, o terminalą turi visi.</p><p>Kas juo naudojasi? Anot Boriso, apie 80 % Anthropic techninių darbuotojų Claude Code dirba kasdien.</p></div></section><section class="sec tools"><div class="kick">Papildomai</div><h2>Įrankių dėžė</h2>
+<p class="lead">Mokyme to nebuvo, bet šių dalykų prireiks jau pirmą savaitę.</p>
+<h3 class="h3">Dar 8 komandos, kurias verta žinoti</h3>
+<div class="keys">
+<div class="kr"><div class="kk"><code>/init</code></div><div class="kd"><b>Sukuria CLAUDE.md</b><span>Claude perskaito tavo aplanką ir pats surašo, ką rado. Tau lieka pataisyti.</span></div></div>
+<div class="kr"><div class="kk"><code>/memory</code></div><div class="kd"><b>Atidaro atmintį redaguoti</b><span>Įrašyk savo stilių, draudžiamus žodžius ir mėgstamas formuluotes.</span></div></div>
+<div class="kr"><div class="kk"><code>/clear</code></div><div class="kd"><b>Pradeda pokalbį iš naujo</b><span>Kai pereini prie kitos užduoties, kad sena nemaišytų naujai.</span></div></div>
+<div class="kr"><div class="kk"><code>/compact</code></div><div class="kd"><b>Suspaudžia ilgą pokalbį</b><span>Kai Claude ima pamiršti, dėl ko susitarėte pradžioje.</span></div></div>
+<div class="kr"><div class="kk"><code>/resume</code></div><div class="kd"><b>Grąžina į ankstesnį pokalbį</b><span>Vakar pradėtą darbą tęsi nuo tos pačios vietos.</span></div></div>
+<div class="kr"><div class="kk"><code>/model</code></div><div class="kd"><b>Pakeičia modelį</b><span>Sudėtingam tekstui rinkis stipresnį, paprastiems darbams greitesnį.</span></div></div>
+<div class="kr"><div class="kk"><code>/mcp</code></div><div class="kd"><b>Parodo prijungtas paslaugas</b><span>Čia matai, ar Claude pasiekia tavo Google Drive, Gmail ar kitą įrankį.</span></div></div>
+<div class="kr"><div class="kk"><code>/agents</code></div><div class="kd"><b>Sukuria pagalbinį agentą</b><span>Pavyzdžiui, tokį, kuris tik tikrina tekstą pagal tavo čeklistą.</span></div></div>
+</div>
+<h3 class="h3">Įrankiai šalia Claude Code</h3>
+<ul class="tl">
+<li><b>Claude programėlė kompiuteriui</b><span>Claude Code be terminalo: aplanką pasirenki pele, rezultatus matai kaip įprastame pokalbyje. </span><a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a></li>
+<li><b>Įgūdžiai (Skills)</b><span>Aplankas su instrukcija, pavyzdžiui, kaip tu rašai karuseles. Claude pats jį pasiima, kai užduotis tinka, ir nebereikia kaskart aiškinti iš naujo.</span></li>
+<li><b>Jungtys (MCP)</b><span>Google Drive, Gmail, Canva, kalendorius. Prijungi vieną kartą, ir Claude pats pasiima medžiagą, užuot laukęs, kol ją įklijuosi.</span></li>
+<li><b>Wispr Flow</b><span>Diktavimas balsu bet kurioje programoje, palaiko per 100 kalbų. Tinka tam Boriso patarimui sakyti promptus balsu. </span><a href="https://wisprflow.ai" target="_blank" rel="noopener">wisprflow.ai</a></li>
+</ul>
+<h3 class="h3">Kur mokytis toliau</h3>
+<ul class="tl">
+<li><b>Boriso mokymas YouTube</b><span>Visas video anglų kalba, su automatiniais lietuviškais subtitrais. </span><a href="https://www.youtube.com/watch?v=6eBSHbLKuN0&amp;t=39s" target="_blank" rel="noopener">Žiūrėti nuo 0:39</a></li>
+<li><b>Nemokamas Anthropic kursas „Claude Code in Action“</b><span>Oficialus kursas su sertifikatu, anglų kalba. </span><a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">anthropic.skilljar.com</a></li>
+<li><b>Visų komandų sąrašas</b><span>Oficiali dokumentacija, kai norisi pasitikrinti, kas dar yra. </span><a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">code.claude.com/docs</a></li>
+</ul>
+<div class="tg"><div><b>Dar daugiau įrankių ir promptų mano Telegram kanale</b><span>Ten dalinuosi tuo, kas netelpa į Instagram: nauji įrankiai, promptai ir agentų pavyzdžiai.</span></div><a href="https://t.me/erikamarketingas" target="_blank" rel="noopener">Prisijungti ↗</a></div>
+</section><section class="sec sum"><div class="kick">Svarbiausia per minutę</div><h2>10 minčių iš mokymo</h2><ol><li>Pradėk nuo klausimų apie savo projektą, užduotys vėliau.</li><li>Treniruokis formuluoti, tada suprasi, ką Claude padaro pats, o kur jį reikia vesti.</li><li>Prieš didelę užduotį paprašyk plano ir lauk savo „taip“.</li><li>Papasakok Claude apie savo įrankius ir prijunk paslaugas per MCP.</li><li>Duok būdą patikrinti rezultatą: testus, ekrano nuotrauką, čeklistą. Po 2–3 ratų išeina beveik idealiai.</li><li>Susikurk trumpą CLAUDE.md: komandos, failai, stilius, draudimai.</li><li>Jei Claude suklydo, paprašyk įsiminti taisyklę.</li><li>Esc sustabdo, Esc Esc atšaukia, Shift+Tab perjungia režimus.</li><li>Sakyk promptus balsu, taip jie išeina konkretesni.</li><li>Pasidalink nustatymais su komanda: bendras CLAUDE.md ir .mcp.json projekte.</li></ol></section><section class="final">
+<div class="kick lt">Ką daryti toliau</div>
+<h2>Pradėk nuo vieno patarimo</h2>
+<p>Atsidaryk Claude Code savo aplanke ir užduok jam pirmą klausimą. Po savaitės tokio darbo pastebėsi, kad promptus rašai greičiau, o Claude vis rečiau reikia taisyti.</p>
+<p>Tik vienas dalykas lieka tas pats. Kiekvieną kartą tu sėdi, sugalvoji užduotį, primeni savo stilių ir tikrini rezultatą. Claude padeda, bet visą procesą vis dar vedi tu.</p>
+<p>Kitas žingsnis yra agentai: paruošti projektai, kurie jau žino tavo balsą ir taisykles. Duodi temą, o atgal gauni gatavą rilso scenarijų, karuselę ar lead magnetą, panašų į šį.</p>
+<div class="cta"><div class="ctal">Nori tokio agento savo turiniui?</div><div class="ctab">Parašyk man tiesiogiai į Telegram</div><div class="ctas">Atsiųsiu, kaip jie veikia ir nuo ko pradėti. Nieko pirkti nereikia.</div><a class="ctabtn" href="https://t.me/ErikaKarta" target="_blank" rel="noopener">Parašyti į Telegram ↗</a></div>
+<div class="sign">Erika</div>
+<p class="src">Santrauka parengta pagal viešą Boriso Cherny pranešimą „Mastering Claude Code in 30 minutes“ (Anthropic YouTube kanalas, 2025 m. gegužės 22 d.). Leidinys nesusijęs su Anthropic.</p>
+</section><script>{let n=0;document.querySelectorAll('section.sec:not(.intro):not(.sum):not(.tools)').forEach(s=>{n++;s.id='s'+n});
+document.querySelectorAll('.toc li').forEach((li,i)=>{const sp=li.querySelector('span');const a=document.createElement('a');a.href='#s'+(i+1);a.textContent=sp.textContent;sp.textContent='';sp.appendChild(a)});
+document.querySelectorAll('.pr').forEach(p=>{const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Kopijuoti';p.querySelector('.prh').appendChild(b);
+b.addEventListener('click',async()=>{const t=p.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(p.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
+b.textContent='Nukopijuota';b.classList.add('ok');setTimeout(()=>{b.textContent='Kopijuoti';b.classList.remove('ok')},1600)})})}</script></body></html>
